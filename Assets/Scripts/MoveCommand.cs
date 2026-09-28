@@ -3,17 +3,19 @@ using UnityEngine;
 
 public class MoveCommand : ICommand
 {
-    private readonly IMovement _movementStrategy;
-    private readonly Func<Vector3> _direction;
+    private readonly GridMovement movement;
+    private readonly GridDirection direction;
 
-    public MoveCommand(IMovement movementStrategy, Func<Vector3> direction)
+    public MoveCommand(
+        GridMovement movement,
+        GridDirection direction)
     {
-        _movementStrategy = movementStrategy;
-        _direction = direction;
+        this.movement = movement;
+        this.direction = direction;
     }
 
     public void Execute()
     {
-        _movementStrategy.Move(_direction());
+        movement.Move(direction);
     }
 }

@@ -845,12 +845,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1150873715}
   - component: {fileID: 1150873716}
-  - component: {fileID: 1150873723}
-  - component: {fileID: 1150873722}
   - component: {fileID: 1150873721}
   - component: {fileID: 1150873724}
   - component: {fileID: 1150873720}
   - component: {fileID: 1150873719}
+  - component: {fileID: 1150873725}
   m_Layer: 0
   m_Name: MainCharacter
   m_TagString: Untagged
@@ -886,10 +885,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a5817aef0bddfb49a0bb9bb8130272b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveForward: 119
-  moveBack: 115
-  turnLeft: 97
-  turnRight: 100
+  moveUp: 273
+  moveDown: 274
+  moveLeft: 276
+  moveRight: 275
 --- !u!54 &1150873719
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -953,30 +952,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   stats: {fileID: 11400000, guid: fb4cafd695707284c9ffeea32ba71f67, type: 2}
---- !u!114 &1150873722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1150873714}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f56ad0a74e7ac2429267a08e9e2397e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Turn
---- !u!114 &1150873723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1150873714}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a2060a26a984ac4488d0df93b67ede2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Walk
 --- !u!114 &1150873724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -990,6 +965,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficLightInteractor
   interactionKey: 32
+--- !u!114 &1150873725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150873714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfb1cc14a161104284f30c9a0070623, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridMovement
+  topLeft: {fileID: 1497683160}
+  topRight: {fileID: 2019176303}
+  bottomLeft: {fileID: 197942941}
+  bottomRight: {fileID: 902425907}
+  moveSpeed: 5
 --- !u!1 &1497683159
 GameObject:
   m_ObjectHideFlags: 0

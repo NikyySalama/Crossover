@@ -2,79 +2,103 @@ using UnityEngine;
 
 public class PlayerInputManager : MonoBehaviour
 {
-
     #region Key Bindings
+
     [Header("Movement Controls")]
-    [SerializeField]
-    private KeyCode moveForward = KeyCode.W;
 
     [SerializeField]
-    private KeyCode moveBack = KeyCode.S;
+    private KeyCode moveUp = KeyCode.UpArrow;
 
     [SerializeField]
-    private KeyCode turnLeft = KeyCode.A;
+    private KeyCode moveDown = KeyCode.DownArrow;
 
     [SerializeField]
-    private KeyCode turnRight = KeyCode.D;
+    private KeyCode moveLeft = KeyCode.LeftArrow;
+
+    [SerializeField]
+    private KeyCode moveRight = KeyCode.RightArrow;
+
     #endregion
 
-    #region Strategies
-    private IMovement walkStrategy;
-    private IMovement turnStrategy;
-    #endregion
 
     #region Commands
-    private ICommand moveForwardCommand;
-    private ICommand moveBackwardCommand;
-    private ICommand turnLeftCommand;
-    private ICommand turnRightCommand;
+
+    private ICommand moveUpCommand;
+    private ICommand moveDownCommand;
+    private ICommand moveLeftCommand;
+    private ICommand moveRightCommand;
+
     #endregion
 
+
     #region Unity Methods
-    void Start()
+
+    private void Start()
     {
-        walkStrategy = GetComponent<Walk>();
-        turnStrategy = GetComponent<Turn>();
+        GridMovement movement =
+            GetComponent<GridMovement>();
 
-        moveForwardCommand =
-            new MoveCommand(walkStrategy, () => transform.forward);
+        moveUpCommand =
+            new MoveCommand(
+                movement,
+                GridDirection.Up
+            );
 
-        moveBackwardCommand =
-            new MoveCommand(walkStrategy, () => -transform.forward);
+        moveDownCommand =
+            new MoveCommand(
+                movement,
+                GridDirection.Down
+            );
 
-        turnRightCommand =
-            new MoveCommand(turnStrategy, () => Vector3.up);
+        moveLeftCommand =
+            new MoveCommand(
+                movement,
+                GridDirection.Left
+            );
 
-        turnLeftCommand =
-            new MoveCommand(turnStrategy, () => Vector3.down);
+        moveRightCommand =
+            new MoveCommand(
+                movement,
+                GridDirection.Right
+            );
     }
 
-    void Update()
+    private void Update()
     {
         HandleInput();
     }
+
     #endregion
 
+
     #region Actions
+
     private void HandleInput()
     {
-        if (Input.GetKey(moveForward))
+        if (Input.GetKeyDown(moveUp))
         {
-            EventQueueManager.Instance.AddMoveCommand(moveForwardCommand);
-        }
-        else if (Input.GetKey(moveBack))
-        {
-            EventQueueManager.Instance.AddMoveCommand(moveBackwardCommand);
+            EventQueueManager.Instance
+                .AddMoveCommand(moveUpCommand);
         }
 
-        if (Input.GetKey(turnRight))
+        if (Input.GetKeyDown(moveDown))
         {
-            EventQueueManager.Instance.AddMoveCommand(turnRightCommand);
+            EventQueueManager.Instance
+                .AddMoveCommand(moveDownCommand);
         }
-        else if (Input.GetKey(turnLeft))
+
+        if (Input.GetKeyDown(moveLeft))
         {
-            EventQueueManager.Instance.AddMoveCommand(turnLeftCommand);
+            EventQueueManager.Instance
+                .AddMoveCommand(moveLeftCommand);
+        }
+
+        if (Input.GetKeyDown(moveRight))
+        {
+            EventQueueManager.Instance
+                .AddMoveCommand(moveRightCommand);
         }
     }
+
     #endregion
 }
