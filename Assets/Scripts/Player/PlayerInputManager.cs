@@ -18,6 +18,11 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField]
     private KeyCode moveRight = KeyCode.RightArrow;
 
+    [Header("Jump Control")]
+
+    [SerializeField]
+    private KeyCode jumpKey = KeyCode.Space;
+
     #endregion
 
 
@@ -27,6 +32,8 @@ public class PlayerInputManager : MonoBehaviour
     private ICommand moveDownCommand;
     private ICommand moveLeftCommand;
     private ICommand moveRightCommand;
+
+    private ICommand jumpCommand;
 
     #endregion
 
@@ -61,6 +68,9 @@ public class PlayerInputManager : MonoBehaviour
                 movement,
                 GridDirection.Right
             );
+
+        jumpCommand =
+            new JumpCommand(movement);
     }
 
     private void Update()
@@ -97,6 +107,12 @@ public class PlayerInputManager : MonoBehaviour
         {
             EventQueueManager.Instance
                 .AddMoveCommand(moveRightCommand);
+        }
+
+        if (Input.GetKeyDown(jumpKey))
+        {
+            EventQueueManager.Instance
+                .AddMoveCommand(jumpCommand);
         }
     }
 
