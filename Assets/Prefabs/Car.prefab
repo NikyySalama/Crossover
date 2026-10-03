@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: -4945847296033342928}
   m_Layer: 6
   m_Name: Car
-  m_TagString: Untagged
+  m_TagString: Car
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -104,8 +104,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.77, y: 0.8, z: 1.3}
-  m_Center: {x: -0.3, y: 0.5, z: -1}
+  m_Size: {x: 0.6, y: 0.5, z: 1.2}
+  m_Center: {x: -0.33, y: 0.4, z: -1}
 --- !u!54 &-4945847296033342928
 Rigidbody:
   m_ObjectHideFlags: 0

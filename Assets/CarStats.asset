@@ -12,5 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 393d5474035f88e408a75f0bcbcbffb5, type: 3}
   m_Name: CarStats
   m_EditorClassIdentifier: Assembly-CSharp::CarStats
-  speed: 5
-  lifeTime: 4
+  speed: 6

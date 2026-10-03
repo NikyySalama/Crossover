@@ -1,39 +1,49 @@
 using UnityEngine;
-using System.Collections;
 
 public class CarSpawner : MonoBehaviour
 {
+    #region Properties
+
+    [SerializeField]
+    private TrafficLane lane;
+
     [SerializeField]
     private GameObject carPrefab;
 
     [SerializeField]
-    private SpawnStats stats;
-    [SerializeField]
     private float spawnCheckRadius = 1.5f;
+
     [SerializeField]
     private LayerMask carLayer;
 
-    void Start()
-    {
-        StartCoroutine(SpawnRoutine());
-    }
+    #endregion
 
-    IEnumerator SpawnRoutine()
+
+    #region Getters
+
+    public TrafficLane Lane => lane;
+
+    #endregion
+
+
+    #region Methods
+
+    public bool TrySpawn()
     {
-        while (true)
+        if (!CanSpawnCar())
         {
-            if (CanSpawnCar())
-            {
-                Instantiate(
-                    carPrefab,
-                    transform.position,
-                    transform.rotation
-                );
-            }
-
-            yield return new WaitForSeconds(stats.SpawnInterval);
+            return false;
         }
+
+        Instantiate(
+            carPrefab,
+            transform.position,
+            transform.rotation
+        );
+
+        return true;
     }
+
     private bool CanSpawnCar()
     {
         return !Physics.CheckSphere(
@@ -42,6 +52,12 @@ public class CarSpawner : MonoBehaviour
             carLayer
         );
     }
+
+    #endregion
+
+
+    #region Gizmos
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(
@@ -49,4 +65,6 @@ public class CarSpawner : MonoBehaviour
             spawnCheckRadius
         );
     }
+
+    #endregion
 }

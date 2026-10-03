@@ -5,6 +5,7 @@ public class ScenesAdministrator : MonoBehaviour
 {
     private const string MENU = "Menu";
     private const string GAME = "Game";
+    private const string GAME_OVER = "GameOver";
 
     public void LoadMenu()
     {
@@ -21,5 +22,10 @@ public class ScenesAdministrator : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    public void LoadGameOver()
+    {
+        SceneManager.LoadScene(GAME_OVER);
     }
 }
