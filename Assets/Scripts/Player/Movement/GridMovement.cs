@@ -146,6 +146,7 @@ public class GridMovement : MonoBehaviour
 
         targetPosition = GetCellPosition();
         isMoving = true;
+        ActionsManager.Instance?.PlayerMoved();
     }
 
     private void HandleHorizontalMovement(

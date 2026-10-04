@@ -47,6 +47,15 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioClip levelCompleteSound;
 
+    [SerializeField]
+    private AudioClip moveSound;
+
+    [SerializeField]
+    private AudioClip buttonClickSound;
+
+    [SerializeField]
+    private AudioClip buttonHoverSound;
+
     #endregion
 
 
@@ -59,6 +68,8 @@ public class AudioManager : MonoBehaviour
             Instance = this;
 
             DontDestroyOnLoad(gameObject);
+
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
@@ -68,7 +79,7 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        SubscribeEvents();
+        SubscribeActions();
 
         PlayMusicForScene(
             SceneManager.GetActiveScene()
@@ -77,7 +88,16 @@ public class AudioManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        UnsubscribeEvents();
+        if (Instance != this)
+        {
+            return;
+        }
+
+        UnsubscribeActions();
+
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+
+        Instance = null;
     }
 
     #endregion
@@ -85,30 +105,42 @@ public class AudioManager : MonoBehaviour
 
     #region Subscriptions
 
-    private void SubscribeEvents()
+    private void SubscribeActions()
+    {
+        if (ActionsManager.Instance == null)
+        {
+            Debug.LogWarning(
+                "AudioManager: ActionsManager not found."
+            );
+
+            return;
+        }
+
+        ActionsManager.Instance.OnPlayerJump += PlayJumpSound;
+        ActionsManager.Instance.OnPlayerMoved += PlayMoveSound;
+
+        ActionsManager.Instance.OnGameOver += PlayGameOverSound;
+        ActionsManager.Instance.OnLevelCompleted += PlayLevelCompleteSound;
+        
+        ActionsManager.Instance.OnButtonClicked += PlayButtonClickSound;
+        ActionsManager.Instance.OnButtonHovered += PlayButtonHoverSound;
+    }
+
+    private void UnsubscribeActions()
     {
         if (ActionsManager.Instance == null)
         {
             return;
         }
 
-        ActionsManager.Instance.OnPlayerJump += PlayJumpSound;
-        ActionsManager.Instance.OnGameOver += PlayGameOverSound;
-        ActionsManager.Instance.OnLevelCompleted += PlayLevelCompleteSound;
+        ActionsManager.Instance.OnPlayerJump -= PlayJumpSound;
+        ActionsManager.Instance.OnPlayerMoved -= PlayMoveSound;
 
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
+        ActionsManager.Instance.OnGameOver -= PlayGameOverSound;
+        ActionsManager.Instance.OnLevelCompleted -= PlayLevelCompleteSound;
 
-    private void UnsubscribeEvents()
-    {
-        if (ActionsManager.Instance != null)
-        {
-            ActionsManager.Instance.OnPlayerJump -= PlayJumpSound;
-            ActionsManager.Instance.OnGameOver -= PlayGameOverSound;
-            ActionsManager.Instance.OnLevelCompleted -= PlayLevelCompleteSound;
-        }
-
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        ActionsManager.Instance.OnButtonClicked -= PlayButtonClickSound;
+        ActionsManager.Instance.OnButtonHovered -= PlayButtonHoverSound;
     }
 
     #endregion
@@ -138,6 +170,21 @@ public class AudioManager : MonoBehaviour
         PlayMusicForScene(scene);
     }
 
+    private void PlayMoveSound()
+    {
+        PlaySoundEffect(moveSound);
+    }
+
+    private void PlayButtonClickSound()
+    {
+        PlaySoundEffect(buttonClickSound);
+    }
+
+    private void PlayButtonHoverSound()
+    {
+        PlaySoundEffect(buttonHoverSound);
+    }
+
     #endregion
 
 
@@ -147,23 +194,28 @@ public class AudioManager : MonoBehaviour
     {
         AudioClip music = null;
 
-        switch (scene.name)
+        if (scene.name == "Menu")
         {
-            case "Menu":
-                music = menuMusic;
-                break;
-
-            case "GameOver":
-                music = gameOverMusic;
-                break;
-
-            case "Game":
-                music = gameMusic;
-                break;
+            music = menuMusic;
+        }
+        else if (scene.name == "GameOver")
+        {
+            music = gameOverMusic;
+        }
+        else if (
+            scene.name == "Game" ||
+            scene.name.StartsWith("Level"))
+        {
+            music = gameMusic;
         }
 
         if (music == null)
         {
+            Debug.LogWarning(
+                "AUDIO: No music configured for scene "
+                + scene.name
+            );
+
             return;
         }
 
@@ -173,8 +225,11 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
+        musicSource.Stop();
+
         musicSource.clip = music;
         musicSource.loop = true;
+
         musicSource.Play();
     }
 
@@ -187,6 +242,10 @@ public class AudioManager : MonoBehaviour
     {
         if (clip == null)
         {
+            Debug.LogWarning(
+                "AUDIO: Sound effect is null."
+            );
+
             return;
         }
 

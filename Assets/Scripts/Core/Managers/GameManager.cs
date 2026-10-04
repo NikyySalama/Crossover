@@ -70,6 +70,8 @@ public class GameManager : MonoBehaviour
         GameSession.CurrentLevelScene =
             SceneManager.GetActiveScene().name;
 
+        ActionsManager.Instance?.GameOver();
+
         Time.timeScale = 1f;
 
         scenesAdministrator.LoadGameOver();

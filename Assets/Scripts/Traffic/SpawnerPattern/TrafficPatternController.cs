@@ -90,6 +90,8 @@ public class TrafficPatternController : MonoBehaviour
         }
 
         Debug.Log("Traffic pattern completed.");
+
+        ActionsManager.Instance?.LevelCompleted();
     }
 
     private void SpawnStep(TrafficStep step)

@@ -8,6 +8,13 @@ public class ActionsManager : MonoBehaviour
     #region Actions
 
     public event Action OnPlayerJump;
+    public event Action OnPlayerMoved;
+
+    public event Action OnCarPassed;
+
+    public event Action OnButtonClicked;
+    public event Action OnButtonHovered;
+
     public event Action OnGameOver;
     public event Action OnLevelCompleted;
 
@@ -38,6 +45,26 @@ public class ActionsManager : MonoBehaviour
     public void PlayerJump()
     {
         OnPlayerJump?.Invoke();
+    }
+
+    public void PlayerMoved()
+    {
+        OnPlayerMoved?.Invoke();
+    }
+
+    public void CarPassed()
+    {
+        OnCarPassed?.Invoke();
+    }
+
+    public void ButtonClicked()
+    {
+        OnButtonClicked?.Invoke();
+    }
+
+    public void ButtonHovered()
+    {
+        OnButtonHovered?.Invoke();
     }
 
     public void GameOver()
