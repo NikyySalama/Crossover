@@ -12,10 +12,13 @@ public class TrafficPatternController : MonoBehaviour
     [SerializeField]
     private List<CarSpawner> spawners;
 
-    private Dictionary<TrafficLane, CarSpawner> spawnerByLane;
-
     [SerializeField]
     private int repetitions = 1;
+
+    [SerializeField]
+    private LevelHUD levelHUD;
+
+    private Dictionary<TrafficLane, CarSpawner> spawnerByLane;
 
     #endregion
 
@@ -35,11 +38,12 @@ public class TrafficPatternController : MonoBehaviour
     #endregion
 
 
-    #region Methods
+    #region Initialization
 
     private void InitializeSpawners()
     {
-        spawnerByLane = new Dictionary<TrafficLane, CarSpawner>();
+        spawnerByLane =
+            new Dictionary<TrafficLane, CarSpawner>();
 
         foreach (CarSpawner spawner in spawners)
         {
@@ -50,9 +54,23 @@ public class TrafficPatternController : MonoBehaviour
         }
     }
 
+    #endregion
+
+
+    #region Pattern
+
     private IEnumerator PlayPattern()
     {
-        for (int repetition = 0; repetition < repetitions; repetition++)
+        int totalSteps =
+            trafficPattern.Steps.Count * repetitions;
+
+        int completedSteps = 0;
+
+        levelHUD.SetProgress(0f);
+
+        for (int repetition = 0;
+             repetition < repetitions;
+             repetition++)
         {
             foreach (TrafficStep step in trafficPattern.Steps)
             {
@@ -61,8 +79,16 @@ public class TrafficPatternController : MonoBehaviour
                 yield return new WaitForSeconds(
                     step.delayAfterStep
                 );
+
+                completedSteps++;
+
+                float progress =
+                    (float)completedSteps / totalSteps;
+
+                levelHUD.SetProgress(progress);
             }
         }
+
         Debug.Log("Traffic pattern completed.");
     }
 
@@ -72,8 +98,7 @@ public class TrafficPatternController : MonoBehaviour
         {
             if (spawnerByLane.TryGetValue(
                 lane,
-                out CarSpawner spawner
-            ))
+                out CarSpawner spawner))
             {
                 spawner.TrySpawn();
             }

@@ -5,11 +5,21 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    #region Properties
+
+    [SerializeField]
+    private ScenesAdministrator scenesAdministrator;
+
     public bool IsGamePaused { get; private set; } = false;
 
     private bool isGameOver = false;
 
-    void Awake()
+    #endregion
+
+
+    #region Unity Methods
+
+    private void Awake()
     {
         if (Instance == null)
         {
@@ -21,7 +31,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void Update()
+    private void Update()
     {
         if (Input.GetKeyDown(KeyCode.P))
         {
@@ -32,9 +42,14 @@ public class GameManager : MonoBehaviour
         {
             Time.timeScale = 1f;
 
-            GetComponent<ScenesAdministrator>().LoadMenu();
+            scenesAdministrator.LoadMenu();
         }
     }
+
+    #endregion
+
+
+    #region Game State
 
     public void TogglePause()
     {
@@ -57,6 +72,8 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        GetComponent<ScenesAdministrator>().LoadGameOver();
+        scenesAdministrator.LoadGameOver();
     }
+
+    #endregion
 }

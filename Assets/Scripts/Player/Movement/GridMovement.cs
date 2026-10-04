@@ -192,6 +192,8 @@ public class GridMovement : MonoBehaviour
 
         isJumping = true;
         jumpTimer = 0f;
+
+        ActionsManager.Instance?.PlayerJump();
     }
 
     private void HandleJump(ref Vector3 newPosition)
