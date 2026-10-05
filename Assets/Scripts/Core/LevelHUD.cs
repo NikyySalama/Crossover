@@ -76,6 +76,9 @@ public class LevelHUD : MonoBehaviour
     public void SetLevel(int level)
     {
         levelNumber = level;
+
+        levelText.text =
+                "LEVEL " + levelNumber;
     }
 
     #endregion

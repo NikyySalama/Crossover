@@ -51,6 +51,15 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private GameObject transitionCamera;
 
+    [Header("HUD")]
+
+    [SerializeField]
+    private LevelHUD levelHUD;
+
+
+    private int level1CompletedSteps;
+    private int transition1To2CompletedSteps;
+
     #endregion
 
 
@@ -78,6 +87,12 @@ public class LevelFlowManager : MonoBehaviour
         level1Traffic.PatternCompleted +=
             OnLevel1PatternCompleted;
 
+        level1Traffic.ProgressChanged +=
+            OnLevel1ProgressChanged;
+
+        transition1To2Traffic.ProgressChanged +=
+            OnTransition1To2ProgressChanged;
+
         transitionMovement.TransitionCompleted +=
             OnTransition1To2Completed;
     }
@@ -86,6 +101,12 @@ public class LevelFlowManager : MonoBehaviour
     {
         level1Traffic.PatternCompleted -=
             OnLevel1PatternCompleted;
+
+        level1Traffic.ProgressChanged -=
+            OnLevel1ProgressChanged;
+
+        transition1To2Traffic.ProgressChanged -=
+            OnTransition1To2ProgressChanged;
 
         transitionMovement.TransitionCompleted -=
             OnTransition1To2Completed;
@@ -110,6 +131,12 @@ public class LevelFlowManager : MonoBehaviour
         level2DestroyZones.SetActive(false);
 
         transition1To2DestroyZones.SetActive(false);
+
+
+        level1CompletedSteps = 0;
+        transition1To2CompletedSteps = 0;
+
+        UpdateLevel1Progress();
     }
 
     private void StartLevel1()
@@ -129,6 +156,16 @@ public class LevelFlowManager : MonoBehaviour
         );
     }
 
+    private void OnLevel1ProgressChanged(
+        int completedSteps,
+        int totalSteps)
+    {
+        level1CompletedSteps =
+            completedSteps;
+
+        UpdateLevel1Progress();
+    }
+
     #endregion
 
 
@@ -146,6 +183,14 @@ public class LevelFlowManager : MonoBehaviour
 
         level2DestroyZones.SetActive(false);
         transition1To2DestroyZones.SetActive(true);
+
+
+        level1CompletedSteps =
+            level1Traffic.TotalSteps;
+
+        transition1To2CompletedSteps = 0;
+
+        UpdateLevel1Progress();
     }
 
     private void StartTransition1To2()
@@ -193,6 +238,16 @@ public class LevelFlowManager : MonoBehaviour
         StartTransition1To2();
     }
 
+    private void OnTransition1To2ProgressChanged(
+        int completedSteps,
+        int totalSteps)
+    {
+        transition1To2CompletedSteps =
+            completedSteps;
+
+        UpdateLevel1Progress();
+    }
+
     #endregion
 
     #region State Management
@@ -219,4 +274,21 @@ public class LevelFlowManager : MonoBehaviour
     }
 
     #endregion
+
+    private void UpdateLevel1Progress()
+    {
+        int totalSteps =
+            level1Traffic.TotalSteps +
+            transition1To2Traffic.TotalSteps;
+
+        int completedSteps =
+            level1CompletedSteps +
+            transition1To2CompletedSteps;
+
+        float progress =
+            (float)completedSteps /
+            totalSteps;
+
+        levelHUD.SetProgress(progress);
+    }
 }

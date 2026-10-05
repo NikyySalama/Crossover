@@ -239,7 +239,6 @@ MonoBehaviour:
   - {fileID: 1466645255}
   - {fileID: 851094706}
   repetitions: 2
-  levelHUD: {fileID: 0}
 --- !u!1 &134670227
 GameObject:
   m_ObjectHideFlags: 0
@@ -1743,7 +1742,6 @@ MonoBehaviour:
   - {fileID: 1637598886}
   - {fileID: 373657081}
   repetitions: 1
-  levelHUD: {fileID: 1375009324}
 --- !u!4 &888080656
 Transform:
   m_ObjectHideFlags: 0
@@ -2786,7 +2784,6 @@ MonoBehaviour:
   - {fileID: 687584110}
   - {fileID: 908823141}
   repetitions: 2
-  levelHUD: {fileID: 1375009324}
 --- !u!1 &1362666996
 GameObject:
   m_ObjectHideFlags: 0
@@ -3148,6 +3145,7 @@ MonoBehaviour:
   transition1To2Route: {fileID: 2069077529}
   level1Camera: {fileID: 1021694771}
   transitionCamera: {fileID: 134670227}
+  levelHUD: {fileID: 1375009324}
 --- !u!1 &1459904381
 GameObject:
   m_ObjectHideFlags: 0

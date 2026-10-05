@@ -16,9 +16,6 @@ public class TrafficPatternController : MonoBehaviour
     [SerializeField]
     private int repetitions = 2;
 
-    [SerializeField]
-    private LevelHUD levelHUD;
-
     private Dictionary<TrafficLane, CarSpawner> spawnerByLane;
 
     private Coroutine patternCoroutine;
@@ -26,9 +23,19 @@ public class TrafficPatternController : MonoBehaviour
     #endregion
 
 
+    #region Public Properties
+
+    public int TotalSteps =>
+        trafficPattern.Steps.Count * repetitions;
+
+    #endregion
+
+
     #region Events
 
     public event Action PatternCompleted;
+
+    public event Action<int, int> ProgressChanged;
 
     #endregion
 
@@ -89,21 +96,19 @@ public class TrafficPatternController : MonoBehaviour
 
     private IEnumerator PlayPattern()
     {
-        int totalSteps =
-            trafficPattern.Steps.Count * repetitions;
-
         int completedSteps = 0;
 
-        if (levelHUD != null)
-        {
-            levelHUD.SetProgress(0f);
-        }
+        ProgressChanged?.Invoke(
+            completedSteps,
+            TotalSteps
+        );
 
         for (int repetition = 0;
              repetition < repetitions;
              repetition++)
         {
-            foreach (TrafficStep step in trafficPattern.Steps)
+            foreach (TrafficStep step
+                     in trafficPattern.Steps)
             {
                 SpawnStep(step);
 
@@ -113,13 +118,10 @@ public class TrafficPatternController : MonoBehaviour
 
                 completedSteps++;
 
-                if (levelHUD != null)
-                {
-                    float progress =
-                        (float)completedSteps / totalSteps;
-
-                    levelHUD.SetProgress(progress);
-                }
+                ProgressChanged?.Invoke(
+                    completedSteps,
+                    TotalSteps
+                );
             }
         }
 
