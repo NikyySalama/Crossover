@@ -5,5 +5,8 @@ public enum TrafficLane
     NorthToSouth,
     SouthToNorth,
     WestToEast,
-    EastToWest
+    EastToWest,
+
+    TransitionLeft,
+    TransitionRight
 }

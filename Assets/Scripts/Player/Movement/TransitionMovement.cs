@@ -17,6 +17,14 @@ public class TransitionMovement : MonoBehaviour
 
     #region Properties
 
+    [Header("Visual")]
+
+    [SerializeField]
+    private Transform characterVisual;
+
+    [SerializeField]
+    private float visualRotationOffsetY = 90f;
+
     [Header("Camera Target")]
 
     [SerializeField]
@@ -368,28 +376,22 @@ public class TransitionMovement : MonoBehaviour
         Vector3 forward =
             GetCurrentDirection();
 
-        if (forward.sqrMagnitude <
-            0.001f)
+        if (forward.sqrMagnitude < 0.001f)
         {
-            forward =
-                transform.forward;
+            forward = transform.forward;
         }
 
-        Vector3 right =
-            GetRightDirection(forward);
+        Vector3 right = GetRightDirection(forward);
 
-        Vector3 newPosition =
-            pathPosition +
-            right *
-            currentLateralOffset;
+        Vector3 newPosition = pathPosition + right * currentLateralOffset;
 
-        newPosition.y =
-            groundY +
-            jumpOffset;
+        newPosition.y = groundY + jumpOffset;
 
         rb.MovePosition(
             newPosition
         );
+
+        UpdateVisualRotation(forward);
     }
 
     private Vector3 GetCurrentDirection()
@@ -470,6 +472,35 @@ public class TransitionMovement : MonoBehaviour
             Quaternion.LookRotation(
                 forward,
                 Vector3.up
+            );
+    }
+
+    #endregion
+
+    #region Visual
+    private void UpdateVisualRotation(
+        Vector3 forward)
+    {
+        if (characterVisual == null)
+        {
+            return;
+        }
+
+        if (forward.sqrMagnitude < 0.001f)
+        {
+            return;
+        }
+
+        characterVisual.rotation =
+            Quaternion.LookRotation(
+                forward,
+                Vector3.up
+            )
+            *
+            Quaternion.Euler(
+                0f,
+                visualRotationOffsetY,
+                0f
             );
     }
 

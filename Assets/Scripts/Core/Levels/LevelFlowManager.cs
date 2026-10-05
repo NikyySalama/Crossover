@@ -10,6 +10,18 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private TrafficPatternController level1Traffic;
 
+    [Header("Transition 1 to 2")]
+
+    [SerializeField]
+    private TrafficPatternController transition1To2Traffic;
+
+    [SerializeField]
+    private GameObject transition1To2DestroyZones;
+
+    [Header("Level 2")]
+
+    [SerializeField]
+    private GameObject level2DestroyZones;
 
     [Header("Player")]
 
@@ -48,9 +60,7 @@ public class LevelFlowManager : MonoBehaviour
     {
         SubscribeEvents();
 
-        PrepareLevel1();
-
-        StartLevel1();
+        StartCurrentState();
     }
 
     private void OnDestroy()
@@ -96,20 +106,23 @@ public class LevelFlowManager : MonoBehaviour
 
         level1Camera.SetActive(true);
         transitionCamera.SetActive(false);
+
+        level2DestroyZones.SetActive(false);
+
+        transition1To2DestroyZones.SetActive(false);
     }
 
     private void StartLevel1()
     {
-        Debug.Log("Starting Level 1");
+        GameSession.CurrentState =
+            GameplayState.Level1;
 
         level1Traffic.StartPattern();
     }
 
     private void OnLevel1PatternCompleted()
     {
-        Debug.Log("Level 1 completed");
-
-        ActionsManager.Instance?.LevelCompleted();
+        Debug.Log("Level 1 intersection completed");
 
         StartCoroutine(
             StartTransitionWhenPlayerIsReady()
@@ -121,48 +134,88 @@ public class LevelFlowManager : MonoBehaviour
 
     #region Transition 1 To 2
 
-    private void StartTransition1To2()
+    private void PrepareTransition1To2()
     {
-        Debug.Log(
-            "Starting transition 1 -> 2"
-        );
-
+        playerInputManager.enabled = false;
         gridMovement.enabled = false;
 
         transitionInputController.enabled = true;
+
+        level1Camera.SetActive(false);
+        transitionCamera.SetActive(true);
+
+        level2DestroyZones.SetActive(false);
+        transition1To2DestroyZones.SetActive(true);
+    }
+
+    private void StartTransition1To2()
+    {
+        GameSession.CurrentState =
+            GameplayState.Transition1To2;
 
         transitionMovement.StartTransition(
             transition1To2Route
         );
 
-        transitionCamera.SetActive(true);
-        level1Camera.SetActive(false);
+        transition1To2Traffic.StartPattern();
     }
 
     private void OnTransition1To2Completed()
     {
         Debug.Log(
-            "Transition 1 -> 2 completed"
+            "Level 1 completed"
         );
 
         transitionInputController.enabled = false;
 
+        transition1To2Traffic.StopPattern();
+
+        transition1To2DestroyZones.SetActive(false);
+
+        level2DestroyZones.SetActive(true);
+
+        ActionsManager.Instance?.LevelCompleted();
+
         // Próximo paso:
+        // PrepareLevel2();
         // StartLevel2();
     }
 
     private IEnumerator StartTransitionWhenPlayerIsReady()
     {
-        // Bloqueamos nuevos comandos del jugador.
         playerInputManager.enabled = false;
 
-        // Pero GridMovement sigue activo para poder
-        // terminar un salto o movimiento ya iniciado.
         yield return new WaitUntil(
             () => !gridMovement.IsBusy
         );
 
+        PrepareTransition1To2();
         StartTransition1To2();
+    }
+
+    #endregion
+
+    #region State Management
+
+    private void StartCurrentState()
+    {
+        switch (GameSession.CurrentState)
+        {
+            case GameplayState.Level1:
+                PrepareLevel1();
+                StartLevel1();
+                break;
+
+            case GameplayState.Transition1To2:
+                PrepareTransition1To2();
+                StartTransition1To2();
+                break;
+
+            case GameplayState.Level2:
+                //PrepareLevel2();
+                //StartLevel2();
+                break;
+        }
     }
 
     #endregion

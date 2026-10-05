@@ -75,6 +75,18 @@ public class TrafficPatternController : MonoBehaviour
             StartCoroutine(PlayPattern());
     }
 
+    public void StopPattern()
+    {
+        if (patternCoroutine == null)
+        {
+            return;
+        }
+
+        StopCoroutine(patternCoroutine);
+
+        patternCoroutine = null;
+    }
+
     private IEnumerator PlayPattern()
     {
         int totalSteps =
@@ -82,7 +94,10 @@ public class TrafficPatternController : MonoBehaviour
 
         int completedSteps = 0;
 
-        levelHUD.SetProgress(0f);
+        if (levelHUD != null)
+        {
+            levelHUD.SetProgress(0f);
+        }
 
         for (int repetition = 0;
              repetition < repetitions;
@@ -98,10 +113,13 @@ public class TrafficPatternController : MonoBehaviour
 
                 completedSteps++;
 
-                float progress =
-                    (float)completedSteps / totalSteps;
+                if (levelHUD != null)
+                {
+                    float progress =
+                        (float)completedSteps / totalSteps;
 
-                levelHUD.SetProgress(progress);
+                    levelHUD.SetProgress(progress);
+                }
             }
         }
 
