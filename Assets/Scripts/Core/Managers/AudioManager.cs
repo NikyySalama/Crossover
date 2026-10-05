@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField]
     private AudioSource sfxSource;
+
+    [SerializeField]
+    private AudioMixer audioMixer;
 
     #endregion
 
@@ -80,6 +84,8 @@ public class AudioManager : MonoBehaviour
     private void Start()
     {
         SubscribeActions();
+
+        LoadVolumeSettings();
 
         PlayMusicForScene(
             SceneManager.GetActiveScene()
@@ -250,6 +256,75 @@ public class AudioManager : MonoBehaviour
         }
 
         sfxSource.PlayOneShot(clip);
+    }
+
+    #endregion
+
+    #region Volume
+
+    public float MusicVolume { get; private set; } = 1f;
+    public float SFXVolume { get; private set; } = 1f;
+
+    public void SetMusicVolume(float volume)
+    {
+        MusicVolume = Mathf.Clamp01(volume);
+
+        float volumeDB =
+            Mathf.Log10(
+                Mathf.Max(MusicVolume, 0.0001f)
+            ) * 20f;
+
+        audioMixer.SetFloat(
+            "MusicVolume",
+            volumeDB
+        );
+
+        PlayerPrefs.SetFloat(
+            "MusicVolume",
+            MusicVolume
+        );
+
+        PlayerPrefs.Save();
+    }
+
+    public void SetSFXVolume(float volume)
+    {
+        SFXVolume = Mathf.Clamp01(volume);
+
+        float volumeDB =
+            Mathf.Log10(
+                Mathf.Max(SFXVolume, 0.0001f)
+            ) * 20f;
+
+        audioMixer.SetFloat(
+            "SFXVolume",
+            volumeDB
+        );
+
+        PlayerPrefs.SetFloat(
+            "SFXVolume",
+            SFXVolume
+        );
+
+        PlayerPrefs.Save();
+    }
+
+    private void LoadVolumeSettings()
+    {
+        MusicVolume =
+            PlayerPrefs.GetFloat(
+                "MusicVolume",
+                1f
+            );
+
+        SFXVolume =
+            PlayerPrefs.GetFloat(
+                "SFXVolume",
+                1f
+            );
+
+        SetMusicVolume(MusicVolume);
+        SetSFXVolume(SFXVolume);
     }
 
     #endregion
