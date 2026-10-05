@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,12 +14,21 @@ public class TrafficPatternController : MonoBehaviour
     private List<CarSpawner> spawners;
 
     [SerializeField]
-    private int repetitions = 1;
+    private int repetitions = 2;
 
     [SerializeField]
     private LevelHUD levelHUD;
 
     private Dictionary<TrafficLane, CarSpawner> spawnerByLane;
+
+    private Coroutine patternCoroutine;
+
+    #endregion
+
+
+    #region Events
+
+    public event Action PatternCompleted;
 
     #endregion
 
@@ -28,11 +38,6 @@ public class TrafficPatternController : MonoBehaviour
     private void Awake()
     {
         InitializeSpawners();
-    }
-
-    private void Start()
-    {
-        StartCoroutine(PlayPattern());
     }
 
     #endregion
@@ -58,6 +63,17 @@ public class TrafficPatternController : MonoBehaviour
 
 
     #region Pattern
+
+    public void StartPattern()
+    {
+        if (patternCoroutine != null)
+        {
+            return;
+        }
+
+        patternCoroutine =
+            StartCoroutine(PlayPattern());
+    }
 
     private IEnumerator PlayPattern()
     {
@@ -89,9 +105,9 @@ public class TrafficPatternController : MonoBehaviour
             }
         }
 
-        Debug.Log("Traffic pattern completed.");
+        patternCoroutine = null;
 
-        ActionsManager.Instance?.LevelCompleted();
+        PatternCompleted?.Invoke();
     }
 
     private void SpawnStep(TrafficStep step)

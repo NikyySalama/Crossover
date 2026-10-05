@@ -13,6 +13,9 @@ public class LevelHUD : MonoBehaviour
     private Image progressBarFill;
 
     [SerializeField]
+    private GameObject levelCompletePanel;
+
+    [SerializeField]
     private int levelNumber = 1;
 
     #endregion
@@ -25,16 +28,63 @@ public class LevelHUD : MonoBehaviour
         levelText.text = "LEVEL " + levelNumber;
 
         SetProgress(0f);
+
+        levelCompletePanel.SetActive(false);
+
+        SubscribeEvents();
+    }
+    private void OnDestroy()
+    {
+        UnsubscribeEvents();
     }
 
     #endregion
 
+    #region Subscriptions
 
-    #region Methods
+    private void SubscribeEvents()
+    {
+        if (ActionsManager.Instance == null)
+        {
+            return;
+        }
+
+        ActionsManager.Instance.OnLevelCompleted +=
+            ShowLevelComplete;
+    }
+
+    private void UnsubscribeEvents()
+    {
+        if (ActionsManager.Instance == null)
+        {
+            return;
+        }
+
+        ActionsManager.Instance.OnLevelCompleted -=
+            ShowLevelComplete;
+    }
+
+    #endregion
+
+    #region Progress
 
     public void SetProgress(float progress)
     {
         progressBarFill.fillAmount = Mathf.Clamp01(progress);
+    }
+
+    public void SetLevel(int level)
+    {
+        levelNumber = level;
+    }
+
+    #endregion
+
+    #region Level Complete
+
+    private void ShowLevelComplete()
+    {
+        levelCompletePanel.SetActive(true);
     }
 
     #endregion

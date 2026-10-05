@@ -50,6 +50,7 @@ public class GridMovement : MonoBehaviour
 
     #endregion
 
+    public bool IsBusy => isMoving || isJumping;
 
     #region Unity Methods
 
