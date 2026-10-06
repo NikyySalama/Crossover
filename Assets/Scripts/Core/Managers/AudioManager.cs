@@ -82,14 +82,20 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
+        LoadVolumeValues();
+
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void Start()
     {
+        ApplyVolumeSettings();
+
         SubscribeActions();
-        LoadVolumeSettings();
-        PlayMusicForScene(SceneManager.GetActiveScene().name);
+
+        PlayMusicForScene(
+            SceneManager.GetActiveScene().name
+        );
     }
 
     private void OnDestroy()
@@ -251,21 +257,16 @@ public class AudioManager : MonoBehaviour
     }
 
     private float SetVolume(
-        string mixerParameter,
-        string playerPrefKey,
-        float volume)
+    string mixerParameter,
+    string playerPrefKey,
+    float volume)
     {
         float normalizedVolume =
             Mathf.Clamp01(volume);
 
-        float volumeDB =
-            Mathf.Log10(
-                Mathf.Max(normalizedVolume, 0.0001f)
-            ) * 20f;
-
-        audioMixer.SetFloat(
+        ApplyMixerVolume(
             mixerParameter,
-            volumeDB
+            normalizedVolume
         );
 
         PlayerPrefs.SetFloat(
@@ -273,23 +274,55 @@ public class AudioManager : MonoBehaviour
             normalizedVolume
         );
 
+        PlayerPrefs.Save();
+
         return normalizedVolume;
     }
 
-    private void LoadVolumeSettings()
+    private void LoadVolumeValues()
     {
-        SetMusicVolume(
-            PlayerPrefs.GetFloat(
-                MUSIC_VOLUME_PREF,
-                1f
-            )
+        MusicVolume = PlayerPrefs.GetFloat(
+            MUSIC_VOLUME_PREF,
+            1f
         );
 
-        SetSFXVolume(
-            PlayerPrefs.GetFloat(
-                SFX_VOLUME_PREF,
-                1f
-            )
+        SFXVolume = PlayerPrefs.GetFloat(
+            SFX_VOLUME_PREF,
+            1f
+        );
+    }
+
+    private void ApplyVolumeSettings()
+    {
+        ApplyMixerVolume(
+            MUSIC_VOLUME_PARAMETER,
+            MusicVolume
+        );
+
+        ApplyMixerVolume(
+            SFX_VOLUME_PARAMETER,
+            SFXVolume
+        );
+    }
+
+    private void ApplyMixerVolume(
+    string mixerParameter,
+    float volume)
+    {
+        float normalizedVolume =
+            Mathf.Clamp01(volume);
+
+        float volumeDB =
+            Mathf.Log10(
+                Mathf.Max(
+                    normalizedVolume,
+                    0.0001f
+                )
+            ) * 20f;
+
+        audioMixer.SetFloat(
+            mixerParameter,
+            volumeDB
         );
     }
 

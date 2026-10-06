@@ -153,22 +153,33 @@ public class TrafficPatternController : MonoBehaviour
 
     private void SpawnStep(TrafficStep step)
     {
+        List<CarSpawner> spawnersToSpawn =
+            new List<CarSpawner>();
+
         foreach (TrafficLane lane in step.Lanes)
         {
-            if (spawnerByLane.TryGetValue(
+            if (!spawnerByLane.TryGetValue(
                     lane,
                     out CarSpawner spawner
                 ))
-            {
-                spawner.TrySpawn();
-            }
-            else
             {
                 Debug.LogWarning(
                     "No spawner configured for lane: " + lane,
                     this
                 );
+
+                continue;
             }
+
+            if (spawner.CanSpawn())
+            {
+                spawnersToSpawn.Add(spawner);
+            }
+        }
+
+        foreach (CarSpawner spawner in spawnersToSpawn)
+        {
+            spawner.Spawn();
         }
     }
 

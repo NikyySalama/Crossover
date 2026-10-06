@@ -23,12 +23,26 @@ public class CarSpawner : MonoBehaviour
 
     #region Spawn
 
-    public bool TrySpawn()
+    public bool CanSpawn()
     {
-        if (carPrefab == null ||
-            !CanSpawnCar())
+        if (carPrefab == null)
         {
             return false;
+        }
+
+        return !Physics.CheckSphere(
+            transform.position,
+            spawnCheckRadius,
+            carLayer,
+            QueryTriggerInteraction.Ignore
+        );
+    }
+
+    public void Spawn()
+    {
+        if (carPrefab == null)
+        {
+            return;
         }
 
         Instantiate(
@@ -36,18 +50,18 @@ public class CarSpawner : MonoBehaviour
             transform.position,
             transform.rotation
         );
-
-        return true;
     }
 
-    private bool CanSpawnCar()
+    public bool TrySpawn()
     {
-        return !Physics.CheckSphere(
-            transform.position,
-            spawnCheckRadius,
-            carLayer,
-            QueryTriggerInteraction.Ignore
-        );
+        if (!CanSpawn())
+        {
+            return false;
+        }
+
+        Spawn();
+
+        return true;
     }
 
     #endregion
