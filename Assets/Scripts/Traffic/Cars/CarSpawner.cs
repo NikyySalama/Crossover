@@ -16,21 +16,17 @@ public class CarSpawner : MonoBehaviour
     [SerializeField]
     private LayerMask carLayer;
 
-    #endregion
-
-
-    #region Getters
-
     public TrafficLane Lane => lane;
 
     #endregion
 
 
-    #region Methods
+    #region Spawn
 
     public bool TrySpawn()
     {
-        if (!CanSpawnCar())
+        if (carPrefab == null ||
+            !CanSpawnCar())
         {
             return false;
         }
@@ -49,7 +45,8 @@ public class CarSpawner : MonoBehaviour
         return !Physics.CheckSphere(
             transform.position,
             spawnCheckRadius,
-            carLayer
+            carLayer,
+            QueryTriggerInteraction.Ignore
         );
     }
 

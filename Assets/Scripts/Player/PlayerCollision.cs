@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerCollision : MonoBehaviour
 {
+    #region Unity Methods
+
     private void OnCollisionEnter(Collision collision)
     {
         CarMovement car =
@@ -12,4 +14,6 @@ public class PlayerCollision : MonoBehaviour
             GameManager.Instance.GameOver();
         }
     }
+
+    #endregion
 }

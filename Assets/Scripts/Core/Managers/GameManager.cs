@@ -1,18 +1,22 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    #region Singleton
+
     public static GameManager Instance { get; private set; }
+
+    #endregion
+
 
     #region Properties
 
     [SerializeField]
     private ScenesAdministrator scenesAdministrator;
 
-    public bool IsGamePaused { get; private set; } = false;
+    public bool IsGamePaused { get; private set; }
 
-    private bool isGameOver = false;
+    private bool isGameOver;
 
     #endregion
 
@@ -21,29 +25,51 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+
+        Instance = this;
     }
 
     private void Update()
+    {
+        HandlePauseInput();
+        HandleMenuInput();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    #endregion
+
+
+    #region Input
+
+    private void HandlePauseInput()
     {
         if (Input.GetKeyDown(KeyCode.P))
         {
             TogglePause();
         }
+    }
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+    private void HandleMenuInput()
+    {
+        if (!Input.GetKeyDown(KeyCode.Escape))
         {
-            Time.timeScale = 1f;
-
-            scenesAdministrator.LoadMenu();
+            return;
         }
+
+        ResumeGame();
+        scenesAdministrator.LoadMenu();
     }
 
     #endregion
@@ -54,7 +80,6 @@ public class GameManager : MonoBehaviour
     public void TogglePause()
     {
         IsGamePaused = !IsGamePaused;
-
         Time.timeScale = IsGamePaused ? 0f : 1f;
     }
 
@@ -66,15 +91,16 @@ public class GameManager : MonoBehaviour
         }
 
         isGameOver = true;
-
-        GameSession.CurrentLevelScene =
-            SceneManager.GetActiveScene().name;
+        ResumeGame();
 
         ActionsManager.Instance?.GameOver();
-
-        Time.timeScale = 1f;
-
         scenesAdministrator.LoadGameOver();
+    }
+
+    private void ResumeGame()
+    {
+        IsGamePaused = false;
+        Time.timeScale = 1f;
     }
 
     #endregion

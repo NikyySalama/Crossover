@@ -2177,6 +2177,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5378050570782754045, guid: 8bd8c2ce174a31140967bdb35e320cbd, type: 3}
   m_PrefabInstance: {fileID: 3507511397796628903}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1136840139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1136840140}
+  - component: {fileID: 1136840141}
+  m_Layer: 0
+  m_Name: LevelProgressController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1136840140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136840139}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1140483713}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1136840141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136840139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aa54e2b1ed130040829ec71c6efeaa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelProgressController
+  levelHUD: {fileID: 1375009324}
+  levelNumber: 1
+  trafficSegments:
+  - {fileID: 888080655}
+  - {fileID: 132188034}
 --- !u!1 &1137021928
 GameObject:
   m_ObjectHideFlags: 0
@@ -2241,6 +2290,7 @@ Transform:
   - {fileID: 525891218}
   - {fileID: 840571858}
   - {fileID: 1459279461}
+  - {fileID: 1136840140}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1150873714
@@ -2258,8 +2308,8 @@ GameObject:
   - component: {fileID: 1150873726}
   - component: {fileID: 1150873727}
   - component: {fileID: 1150873728}
-  - component: {fileID: 1150873720}
   - component: {fileID: 1150873719}
+  - component: {fileID: 1150873720}
   m_Layer: 0
   m_Name: MainCharacter
   m_TagString: Untagged
@@ -2408,12 +2458,7 @@ MonoBehaviour:
   cameraTarget: {fileID: 311533412}
   cameraTargetHeight: 1
   cameraLookAhead: 1.5
-  forwardSpeed: 2
   waypointReachDistance: 0.1
-  laneOffset: 0.5
-  laneChangeSpeed: 7
-  jumpHeight: 1.5
-  jumpDuration: 0.8
 --- !u!114 &1150873728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2421,11 +2466,11 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1150873714}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a490cd361c0c93d4daebc926a1d240d7, type: 3}
+  m_Script: {fileID: 11500000, guid: 68ccadbe31b50aa40a8a6eb25415f634, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TransitionInputController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementContext
 --- !u!1001 &1163644806
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2927,7 +2972,6 @@ MonoBehaviour:
   levelText: {fileID: 1818907426}
   progressBarFill: {fileID: 1711278112}
   levelCompletePanel: {fileID: 1818904364}
-  levelNumber: 1
 --- !u!1001 &1378813801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3135,17 +3179,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelFlowManager
   level1Traffic: {fileID: 888080655}
+  level1Progress: {fileID: 1136840141}
   transition1To2Traffic: {fileID: 132188034}
   transition1To2DestroyZones: {fileID: 1858088169}
-  level2DestroyZones: {fileID: 857708780}
-  playerInputManager: {fileID: 1150873716}
-  gridMovement: {fileID: 1150873725}
-  transitionInputController: {fileID: 1150873728}
-  transitionMovement: {fileID: 1150873727}
   transition1To2Route: {fileID: 2069077529}
+  level2DestroyZones: {fileID: 857708780}
+  movementContext: {fileID: 1150873728}
+  gridMovement: {fileID: 1150873725}
+  transitionMovement: {fileID: 1150873727}
   level1Camera: {fileID: 1021694771}
   transitionCamera: {fileID: 134670227}
-  levelHUD: {fileID: 1375009324}
 --- !u!1 &1459904381
 GameObject:
   m_ObjectHideFlags: 0

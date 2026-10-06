@@ -3,48 +3,104 @@ using UnityEngine;
 
 public class EventQueueManager : MonoBehaviour
 {
+    #region Singleton
+
     public static EventQueueManager Instance { get; private set; }
 
-    private Queue<ICommand> commands = new Queue<ICommand>();
-    private Queue<ICommand> moveCommands = new Queue<ICommand>();
+    #endregion
 
-    void Awake()
+
+    #region Queues
+
+    private readonly Queue<ICommand> commands =
+        new Queue<ICommand>();
+
+    private readonly Queue<ICommand> movementCommands =
+        new Queue<ICommand>();
+
+    #endregion
+
+
+    #region Unity Methods
+
+    private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+
+    private void Update()
+    {
+        ProcessGeneralCommands();
+        ProcessMovementCommands();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
         }
     }
 
+    #endregion
+
+
+    #region Queue API
+
     public void AddCommand(ICommand command)
     {
-        commands.Enqueue(command);
+        if (command != null)
+        {
+            commands.Enqueue(command);
+        }
     }
 
     public void AddMoveCommand(ICommand command)
     {
-        moveCommands.Enqueue(command);
+        if (command != null)
+        {
+            movementCommands.Enqueue(command);
+        }
     }
 
-    void Update()
+    #endregion
+
+
+    #region Processing
+
+    private void ProcessGeneralCommands()
     {
         while (commands.Count > 0)
         {
             commands.Dequeue().Execute();
         }
+    }
 
-        while (moveCommands.Count > 0)
+    private void ProcessMovementCommands()
+    {
+        while (movementCommands.Count > 0)
         {
-            ICommand moveCmd = moveCommands.Dequeue();
+            ICommand command =
+                movementCommands.Dequeue();
 
-            if (GameManager.Instance != null && !GameManager.Instance.IsGamePaused)
+            if (CanExecuteMovement())
             {
-                moveCmd.Execute();
+                command.Execute();
             }
         }
     }
+
+    private bool CanExecuteMovement()
+    {
+        return GameManager.Instance == null ||
+               !GameManager.Instance.IsGamePaused;
+    }
+
+    #endregion
 }

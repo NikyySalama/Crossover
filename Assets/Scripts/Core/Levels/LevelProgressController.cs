@@ -1,0 +1,154 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class LevelProgressController : MonoBehaviour
+{
+    #region Properties
+
+    [SerializeField]
+    private LevelHUD levelHUD;
+
+    [SerializeField]
+    private int levelNumber = 1;
+
+    [SerializeField]
+    private List<TrafficPatternController> trafficSegments;
+
+    private readonly Dictionary<TrafficPatternController, int>
+        completedStepsBySegment =
+            new Dictionary<TrafficPatternController, int>();
+
+    #endregion
+
+
+    #region Unity Methods
+
+    private void Awake()
+    {
+        InitializeSegments();
+    }
+
+    private void OnEnable()
+    {
+        SubscribeEvents();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeEvents();
+    }
+
+    #endregion
+
+
+    #region Initialization
+
+    private void InitializeSegments()
+    {
+        completedStepsBySegment.Clear();
+
+        foreach (TrafficPatternController segment in trafficSegments)
+        {
+            if (segment != null &&
+                !completedStepsBySegment.ContainsKey(segment))
+            {
+                completedStepsBySegment.Add(segment, 0);
+            }
+        }
+    }
+
+    #endregion
+
+
+    #region Subscriptions
+
+    private void SubscribeEvents()
+    {
+        foreach (TrafficPatternController segment in trafficSegments)
+        {
+            if (segment != null)
+            {
+                segment.ProgressChanged += OnSegmentProgressChanged;
+            }
+        }
+    }
+
+    private void UnsubscribeEvents()
+    {
+        foreach (TrafficPatternController segment in trafficSegments)
+        {
+            if (segment != null)
+            {
+                segment.ProgressChanged -= OnSegmentProgressChanged;
+            }
+        }
+    }
+
+    #endregion
+
+
+    #region Progress
+
+    public void ResetFromSegment(int segmentIndex)
+    {
+        for (int i = 0; i < trafficSegments.Count; i++)
+        {
+            TrafficPatternController segment = trafficSegments[i];
+
+            if (segment == null)
+            {
+                continue;
+            }
+
+            completedStepsBySegment[segment] =
+                i < segmentIndex
+                    ? segment.TotalSteps
+                    : 0;
+        }
+
+        levelHUD.Prepare(levelNumber);
+        UpdateHUD();
+    }
+
+    private void OnSegmentProgressChanged(
+        TrafficPatternController segment,
+        int completedSteps,
+        int totalSteps)
+    {
+        if (!completedStepsBySegment.ContainsKey(segment))
+        {
+            return;
+        }
+
+        completedStepsBySegment[segment] =
+            completedSteps;
+
+        UpdateHUD();
+    }
+
+    private void UpdateHUD()
+    {
+        int totalSteps = 0;
+        int completedSteps = 0;
+
+        foreach (TrafficPatternController segment in trafficSegments)
+        {
+            if (segment == null)
+            {
+                continue;
+            }
+
+            totalSteps += segment.TotalSteps;
+            completedSteps += completedStepsBySegment[segment];
+        }
+
+        float progress =
+            totalSteps > 0
+                ? (float)completedSteps / totalSteps
+                : 0f;
+
+        levelHUD.SetProgress(progress);
+    }
+
+    #endregion
+}

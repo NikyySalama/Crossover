@@ -23,15 +23,44 @@ public class CarMovement : MonoBehaviour
 
     private void Update()
     {
-        if (IsCarAhead())
+        if (stats == null ||
+            IsCarAhead())
         {
             return;
         }
 
         transform.Translate(
-            Vector3.forward * stats.Speed * Time.deltaTime
+            Vector3.forward *
+            stats.Speed *
+            Time.deltaTime
         );
     }
+
+    #endregion
+
+
+    #region Detection
+
+    private bool IsCarAhead()
+    {
+        if (carDetectionOrigin == null)
+        {
+            return false;
+        }
+
+        return Physics.Raycast(
+            carDetectionOrigin.position,
+            carDetectionOrigin.forward,
+            carDetectionDistance,
+            carLayer,
+            QueryTriggerInteraction.Ignore
+        );
+    }
+
+    #endregion
+
+
+    #region Gizmos
 
     private void OnDrawGizmosSelected()
     {
@@ -47,28 +76,15 @@ public class CarMovement : MonoBehaviour
 
         Gizmos.DrawRay(
             carDetectionOrigin.position,
-            carDetectionOrigin.forward * carDetectionDistance
+            carDetectionOrigin.forward *
+            carDetectionDistance
         );
 
         Gizmos.DrawWireSphere(
             carDetectionOrigin.position +
-            carDetectionOrigin.forward * carDetectionDistance,
-            0.08f
-        );
-    }
-
-    #endregion
-
-
-    #region Methods
-
-    private bool IsCarAhead()
-    {
-        return Physics.Raycast(
-            carDetectionOrigin.position,
-            carDetectionOrigin.forward,
+            carDetectionOrigin.forward *
             carDetectionDistance,
-            carLayer
+            0.08f
         );
     }
 

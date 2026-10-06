@@ -1,11 +1,20 @@
 using UnityEngine;
 
-public class GridMovement : MonoBehaviour
+[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Player))]
+public class GridMovement : MonoBehaviour, IPlayerMovement
 {
+    #region Constants
+
+    private const int MIN_INDEX = 0;
+    private const int MAX_INDEX = 1;
+
+    #endregion
+
+
     #region Grid Positions
 
     [Header("Grid Positions")]
-
     [SerializeField]
     private Transform topLeft;
 
@@ -31,26 +40,31 @@ public class GridMovement : MonoBehaviour
 
     #region Movement State
 
-    private int currentRow = 0;
-    private int currentColumn = 0;
+    private int currentRow;
+    private int currentColumn;
 
     private Vector3 targetPosition;
-
-    private bool isMoving = false;
+    private bool isMoving;
 
     #endregion
 
 
     #region Jump State
 
-    private bool isJumping = false;
-    private float jumpTimer = 0f;
-
+    private bool isJumping;
+    private float jumpTimer;
     private float groundY;
 
     #endregion
 
-    public bool IsBusy => isMoving || isJumping;
+
+    #region Public Properties
+
+    public bool IsBusy =>
+        isMoving || isJumping;
+
+    #endregion
+
 
     #region Unity Methods
 
@@ -63,7 +77,6 @@ public class GridMovement : MonoBehaviour
     private void Start()
     {
         groundY = rb.position.y;
-
         targetPosition = GetCellPosition();
 
         rb.position = new Vector3(
@@ -77,13 +90,10 @@ public class GridMovement : MonoBehaviour
     {
         Vector3 currentPosition = rb.position;
 
-        HandleHorizontalMovement(
-            currentPosition,
-            out Vector3 newPosition
-        );
+        Vector3 newPosition =
+            GetHorizontalPosition(currentPosition);
 
-        HandleJump(ref newPosition);
-
+        ApplyJump(ref newPosition);
         rb.MovePosition(newPosition);
     }
 
@@ -94,65 +104,66 @@ public class GridMovement : MonoBehaviour
 
     public void Move(GridDirection direction)
     {
-        if (isMoving)
+        if (isMoving ||
+            !TryUpdateGridIndex(direction))
         {
             return;
         }
 
-        switch (direction)
-        {
-            case GridDirection.Up:
-
-                if (currentRow == 0)
-                {
-                    return;
-                }
-
-                currentRow--;
-                break;
-
-
-            case GridDirection.Down:
-
-                if (currentRow == 1)
-                {
-                    return;
-                }
-
-                currentRow++;
-                break;
-
-
-            case GridDirection.Left:
-
-                if (currentColumn == 0)
-                {
-                    return;
-                }
-
-                currentColumn--;
-                break;
-
-
-            case GridDirection.Right:
-
-                if (currentColumn == 1)
-                {
-                    return;
-                }
-
-                currentColumn++;
-                break;
-        }
-
         targetPosition = GetCellPosition();
         isMoving = true;
+
         ActionsManager.Instance?.PlayerMoved();
     }
 
-    private void HandleHorizontalMovement(
-        Vector3 currentPosition,
-        out Vector3 newPosition)
+    private bool TryUpdateGridIndex(
+        GridDirection direction)
+    {
+        switch (direction)
+        {
+            case GridDirection.Up:
+                return TrySetRow(currentRow - 1);
+
+            case GridDirection.Down:
+                return TrySetRow(currentRow + 1);
+
+            case GridDirection.Left:
+                return TrySetColumn(currentColumn - 1);
+
+            case GridDirection.Right:
+                return TrySetColumn(currentColumn + 1);
+
+            default:
+                return false;
+        }
+    }
+
+    private bool TrySetRow(int newRow)
+    {
+        if (newRow < MIN_INDEX ||
+            newRow > MAX_INDEX)
+        {
+            return false;
+        }
+
+        currentRow = newRow;
+        return true;
+    }
+
+    private bool TrySetColumn(int newColumn)
+    {
+        if (newColumn < MIN_INDEX ||
+            newColumn > MAX_INDEX)
+        {
+            return false;
+        }
+
+        currentColumn = newColumn;
+        return true;
+    }
+
+    private Vector3 GetHorizontalPosition(
+        Vector3 currentPosition)
     {
         Vector3 horizontalTarget = new Vector3(
             targetPosition.x,
@@ -160,24 +171,32 @@ public class GridMovement : MonoBehaviour
             targetPosition.z
         );
 
-        newPosition = Vector3.MoveTowards(
+        Vector3 newPosition = Vector3.MoveTowards(
             currentPosition,
             horizontalTarget,
-            player.Stats.MoveSpeed * Time.fixedDeltaTime
+            player.Stats.GridMoveSpeed *
+            Time.fixedDeltaTime
         );
 
-        float distanceToTarget = Vector2.Distance(
-            new Vector2(newPosition.x, newPosition.z),
-            new Vector2(targetPosition.x, targetPosition.z)
-        );
-
-        if (distanceToTarget < 0.01f)
+        if (HasReachedTarget(newPosition))
         {
             newPosition.x = targetPosition.x;
             newPosition.z = targetPosition.z;
-
             isMoving = false;
         }
+
+        return newPosition;
+    }
+
+    private bool HasReachedTarget(
+        Vector3 position)
+    {
+        float distance = Vector2.Distance(
+            new Vector2(position.x, position.z),
+            new Vector2(targetPosition.x, targetPosition.z)
+        );
+
+        return distance < 0.01f;
     }
 
     #endregion
@@ -198,32 +217,31 @@ public class GridMovement : MonoBehaviour
         ActionsManager.Instance?.PlayerJump();
     }
 
-    private void HandleJump(ref Vector3 newPosition)
+    private void ApplyJump(ref Vector3 position)
     {
         if (!isJumping)
         {
-            newPosition.y = groundY;
+            position.y = groundY;
             return;
         }
 
         jumpTimer += Time.fixedDeltaTime;
 
-        float progress =
-            jumpTimer / player.Stats.JumpDuration;
+        float progress = Mathf.Clamp01(
+            jumpTimer / player.Stats.JumpDuration
+        );
 
         float jumpOffset =
-            Mathf.Sin(progress * Mathf.PI)
-            * player.Stats.JumpHeight;
+            Mathf.Sin(progress * Mathf.PI) *
+            player.Stats.JumpHeight;
 
-        newPosition.y =
-            groundY + jumpOffset;
+        position.y = groundY + jumpOffset;
 
         if (progress >= 1f)
         {
             isJumping = false;
             jumpTimer = 0f;
-
-            newPosition.y = groundY;
+            position.y = groundY;
         }
     }
 

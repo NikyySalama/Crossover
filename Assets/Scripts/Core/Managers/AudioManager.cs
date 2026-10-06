@@ -1,15 +1,30 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
+    #region Singleton
+
     public static AudioManager Instance { get; private set; }
 
-    #region Audio Sources
+    #endregion
+
+
+    #region Constants
+
+    private const string MUSIC_VOLUME_PARAMETER = "MusicVolume";
+    private const string SFX_VOLUME_PARAMETER = "SFXVolume";
+
+    private const string MUSIC_VOLUME_PREF = "MusicVolume";
+    private const string SFX_VOLUME_PREF = "SFXVolume";
+
+    #endregion
+
+
+    #region Properties
 
     [Header("Audio Sources")]
-
     [SerializeField]
     private AudioSource musicSource;
 
@@ -19,13 +34,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioMixer audioMixer;
 
-    #endregion
-
-
-    #region Music
-
     [Header("Music")]
-
     [SerializeField]
     private AudioClip menuMusic;
 
@@ -35,13 +44,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioClip gameOverMusic;
 
-    #endregion
-
-
-    #region Sound Effects
-
     [Header("Sound Effects")]
-
     [SerializeField]
     private AudioClip jumpSound;
 
@@ -60,6 +63,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioClip buttonHoverSound;
 
+    public float MusicVolume { get; private set; } = 1f;
+    public float SFXVolume { get; private set; } = 1f;
+
     #endregion
 
 
@@ -67,29 +73,23 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-
-            DontDestroyOnLoad(gameObject);
-
-            SceneManager.sceneLoaded += OnSceneLoaded;
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void Start()
     {
         SubscribeActions();
-
         LoadVolumeSettings();
-
-        PlayMusicForScene(
-            SceneManager.GetActiveScene()
-        );
+        PlayMusicForScene(SceneManager.GetActiveScene().name);
     }
 
     private void OnDestroy()
@@ -100,9 +100,7 @@ public class AudioManager : MonoBehaviour
         }
 
         UnsubscribeActions();
-
         SceneManager.sceneLoaded -= OnSceneLoaded;
-
         Instance = null;
     }
 
@@ -115,19 +113,14 @@ public class AudioManager : MonoBehaviour
     {
         if (ActionsManager.Instance == null)
         {
-            Debug.LogWarning(
-                "AudioManager: ActionsManager not found."
-            );
-
+            Debug.LogWarning("AudioManager: ActionsManager not found.");
             return;
         }
 
         ActionsManager.Instance.OnPlayerJump += PlayJumpSound;
         ActionsManager.Instance.OnPlayerMoved += PlayMoveSound;
-
         ActionsManager.Instance.OnGameOver += PlayGameOverSound;
         ActionsManager.Instance.OnLevelCompleted += PlayLevelCompleteSound;
-        
         ActionsManager.Instance.OnButtonClicked += PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered += PlayButtonHoverSound;
     }
@@ -141,10 +134,8 @@ public class AudioManager : MonoBehaviour
 
         ActionsManager.Instance.OnPlayerJump -= PlayJumpSound;
         ActionsManager.Instance.OnPlayerMoved -= PlayMoveSound;
-
         ActionsManager.Instance.OnGameOver -= PlayGameOverSound;
         ActionsManager.Instance.OnLevelCompleted -= PlayLevelCompleteSound;
-
         ActionsManager.Instance.OnButtonClicked -= PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered -= PlayButtonHoverSound;
     }
@@ -154,74 +145,42 @@ public class AudioManager : MonoBehaviour
 
     #region Listeners
 
-    private void PlayJumpSound()
-    {
-        PlaySoundEffect(jumpSound);
-    }
-
-    private void PlayGameOverSound()
-    {
-        PlaySoundEffect(crashSound);
-    }
-
-    private void PlayLevelCompleteSound()
-    {
-        PlaySoundEffect(levelCompleteSound);
-    }
-
     private void OnSceneLoaded(
         Scene scene,
         LoadSceneMode mode)
     {
-        PlayMusicForScene(scene);
+        PlayMusicForScene(scene.name);
     }
 
-    private void PlayMoveSound()
-    {
+    private void PlayJumpSound() =>
+        PlaySoundEffect(jumpSound);
+
+    private void PlayMoveSound() =>
         PlaySoundEffect(moveSound);
-    }
 
-    private void PlayButtonClickSound()
-    {
+    private void PlayGameOverSound() =>
+        PlaySoundEffect(crashSound);
+
+    private void PlayLevelCompleteSound() =>
+        PlaySoundEffect(levelCompleteSound);
+
+    private void PlayButtonClickSound() =>
         PlaySoundEffect(buttonClickSound);
-    }
 
-    private void PlayButtonHoverSound()
-    {
+    private void PlayButtonHoverSound() =>
         PlaySoundEffect(buttonHoverSound);
-    }
 
     #endregion
 
 
     #region Music
 
-    private void PlayMusicForScene(Scene scene)
+    private void PlayMusicForScene(string sceneName)
     {
-        AudioClip music = null;
-
-        if (scene.name == "Menu")
-        {
-            music = menuMusic;
-        }
-        else if (scene.name == "GameOver")
-        {
-            music = gameOverMusic;
-        }
-        else if (
-            scene.name == "Game" ||
-            scene.name.StartsWith("Level"))
-        {
-            music = gameMusic;
-        }
+        AudioClip music = GetMusicForScene(sceneName);
 
         if (music == null)
         {
-            Debug.LogWarning(
-                "AUDIO: No music configured for scene "
-                + scene.name
-            );
-
             return;
         }
 
@@ -232,11 +191,27 @@ public class AudioManager : MonoBehaviour
         }
 
         musicSource.Stop();
-
         musicSource.clip = music;
         musicSource.loop = true;
-
         musicSource.Play();
+    }
+
+    private AudioClip GetMusicForScene(string sceneName)
+    {
+        switch (sceneName)
+        {
+            case SceneNames.Menu:
+                return menuMusic;
+
+            case SceneNames.Game:
+                return gameMusic;
+
+            case SceneNames.GameOver:
+                return gameOverMusic;
+
+            default:
+                return null;
+        }
     }
 
     #endregion
@@ -246,85 +221,76 @@ public class AudioManager : MonoBehaviour
 
     private void PlaySoundEffect(AudioClip clip)
     {
-        if (clip == null)
+        if (clip != null)
         {
-            Debug.LogWarning(
-                "AUDIO: Sound effect is null."
-            );
-
-            return;
+            sfxSource.PlayOneShot(clip);
         }
-
-        sfxSource.PlayOneShot(clip);
     }
 
     #endregion
 
-    #region Volume
 
-    public float MusicVolume { get; private set; } = 1f;
-    public float SFXVolume { get; private set; } = 1f;
+    #region Volume
 
     public void SetMusicVolume(float volume)
     {
-        MusicVolume = Mathf.Clamp01(volume);
-
-        float volumeDB =
-            Mathf.Log10(
-                Mathf.Max(MusicVolume, 0.0001f)
-            ) * 20f;
-
-        audioMixer.SetFloat(
-            "MusicVolume",
-            volumeDB
+        MusicVolume = SetVolume(
+            MUSIC_VOLUME_PARAMETER,
+            MUSIC_VOLUME_PREF,
+            volume
         );
-
-        PlayerPrefs.SetFloat(
-            "MusicVolume",
-            MusicVolume
-        );
-
-        PlayerPrefs.Save();
     }
 
     public void SetSFXVolume(float volume)
     {
-        SFXVolume = Mathf.Clamp01(volume);
+        SFXVolume = SetVolume(
+            SFX_VOLUME_PARAMETER,
+            SFX_VOLUME_PREF,
+            volume
+        );
+    }
+
+    private float SetVolume(
+        string mixerParameter,
+        string playerPrefKey,
+        float volume)
+    {
+        float normalizedVolume =
+            Mathf.Clamp01(volume);
 
         float volumeDB =
             Mathf.Log10(
-                Mathf.Max(SFXVolume, 0.0001f)
+                Mathf.Max(normalizedVolume, 0.0001f)
             ) * 20f;
 
         audioMixer.SetFloat(
-            "SFXVolume",
+            mixerParameter,
             volumeDB
         );
 
         PlayerPrefs.SetFloat(
-            "SFXVolume",
-            SFXVolume
+            playerPrefKey,
+            normalizedVolume
         );
 
-        PlayerPrefs.Save();
+        return normalizedVolume;
     }
 
     private void LoadVolumeSettings()
     {
-        MusicVolume =
+        SetMusicVolume(
             PlayerPrefs.GetFloat(
-                "MusicVolume",
+                MUSIC_VOLUME_PREF,
                 1f
-            );
+            )
+        );
 
-        SFXVolume =
+        SetSFXVolume(
             PlayerPrefs.GetFloat(
-                "SFXVolume",
+                SFX_VOLUME_PREF,
                 1f
-            );
-
-        SetMusicVolume(MusicVolume);
-        SetSFXVolume(SFXVolume);
+            )
+        );
     }
 
     #endregion
