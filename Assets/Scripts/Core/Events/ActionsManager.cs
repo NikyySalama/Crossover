@@ -21,6 +21,9 @@ public class ActionsManager : MonoBehaviour
     public event Action OnGameOver;
     public event Action OnLevelCompleted;
 
+    public event Action OnCountdownTick;
+    public event Action OnCountdownGo;
+
     #endregion
 
 
@@ -68,6 +71,12 @@ public class ActionsManager : MonoBehaviour
 
     public void LevelCompleted() =>
         OnLevelCompleted?.Invoke();
+
+    public void CountdownTick() =>
+        OnCountdownTick?.Invoke();
+
+    public void CountdownGo() =>
+        OnCountdownGo?.Invoke();
 
     #endregion
 }

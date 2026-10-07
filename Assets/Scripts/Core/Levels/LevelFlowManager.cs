@@ -36,12 +36,19 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private TransitionMovement transitionMovement;
 
+    [SerializeField]
+    private PlayerInputManager playerInputManager;
+
     [Header("Cameras")]
     [SerializeField]
     private GameObject level1Camera;
 
     [SerializeField]
     private GameObject transitionCamera;
+
+    [Header("Counrdown")]
+    [SerializeField]
+    private CountdownController countdownController;
 
     private bool transitionRouteCompleted;
     private bool transitionTrafficCompleted;
@@ -145,7 +152,23 @@ public class LevelFlowManager : MonoBehaviour
 
     private void StartLevel1()
     {
-        GameSession.SetState(GameplayState.Level1);
+        StartCoroutine(
+            StartLevel1Sequence()
+        );
+    }
+
+    private IEnumerator StartLevel1Sequence()
+    {
+        GameSession.SetState(
+            GameplayState.Level1
+        );
+
+        playerInputManager.enabled = false;
+
+        yield return countdownController.PlayCountdown();
+
+        playerInputManager.enabled = true;
+
         level1Traffic.StartPattern();
     }
 

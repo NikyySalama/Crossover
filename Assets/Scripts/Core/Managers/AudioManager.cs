@@ -63,6 +63,12 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioClip buttonHoverSound;
 
+    [SerializeField]
+    private AudioClip countdownTickSound;
+
+    [SerializeField]
+    private AudioClip countdownGoSound;
+
     public float MusicVolume { get; private set; } = 1f;
     public float SFXVolume { get; private set; } = 1f;
 
@@ -129,6 +135,8 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnLevelCompleted += PlayLevelCompleteSound;
         ActionsManager.Instance.OnButtonClicked += PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered += PlayButtonHoverSound;
+        ActionsManager.Instance.OnCountdownTick += PlayCountdownTickSound;
+        ActionsManager.Instance.OnCountdownGo += PlayCountdownGoSound;
     }
 
     private void UnsubscribeActions()
@@ -144,6 +152,8 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnLevelCompleted -= PlayLevelCompleteSound;
         ActionsManager.Instance.OnButtonClicked -= PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered -= PlayButtonHoverSound;
+        ActionsManager.Instance.OnCountdownTick -= PlayCountdownTickSound;
+        ActionsManager.Instance.OnCountdownGo -= PlayCountdownGoSound;
     }
 
     #endregion
@@ -175,6 +185,12 @@ public class AudioManager : MonoBehaviour
 
     private void PlayButtonHoverSound() =>
         PlaySoundEffect(buttonHoverSound);
+
+    private void PlayCountdownTickSound() =>
+        PlaySoundEffect(countdownTickSound);
+
+    private void PlayCountdownGoSound() =>
+        PlaySoundEffect(countdownGoSound);
 
     #endregion
 

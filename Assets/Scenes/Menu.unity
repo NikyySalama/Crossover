@@ -4150,6 +4150,8 @@ MonoBehaviour:
   moveSound: {fileID: 8300000, guid: 9c820368d90cb0f43b42f4b265489592, type: 3}
   buttonClickSound: {fileID: 8300000, guid: ee8e6ef0bbe43924bb57d146e138ac1e, type: 3}
   buttonHoverSound: {fileID: 8300000, guid: 42dadf64fdc47ae41bb446984423be86, type: 3}
+  countdownTickSound: {fileID: 8300000, guid: ac621c5800063534886351a00c27e997, type: 3}
+  countdownGoSound: {fileID: 8300000, guid: 8a29abd62b6537f42a25841917497b57, type: 3}
 --- !u!4 &1699502883
 Transform:
   m_ObjectHideFlags: 0
