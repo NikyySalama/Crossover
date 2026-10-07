@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CarSpawner : MonoBehaviour
+public class VehicleSpawner : MonoBehaviour
 {
     #region Properties
 
@@ -8,13 +8,13 @@ public class CarSpawner : MonoBehaviour
     private TrafficLane lane;
 
     [SerializeField]
-    private GameObject carPrefab;
+    private VehicleCatalog vehicleCatalog;
 
     [SerializeField]
     private float spawnCheckRadius = 1.5f;
 
     [SerializeField]
-    private LayerMask carLayer;
+    private LayerMask vehicleLayer;
 
     public TrafficLane Lane => lane;
 
@@ -25,41 +25,42 @@ public class CarSpawner : MonoBehaviour
 
     public bool CanSpawn()
     {
-        if (carPrefab == null)
-        {
-            return false;
-        }
-
         return !Physics.CheckSphere(
             transform.position,
             spawnCheckRadius,
-            carLayer,
+            vehicleLayer,
             QueryTriggerInteraction.Ignore
         );
     }
 
-    public void Spawn()
+    public void Spawn(VehicleType vehicleType)
     {
-        if (carPrefab == null)
+        GameObject vehiclePrefab =
+            vehicleCatalog.GetPrefab(
+                vehicleType
+            );
+
+        if (vehiclePrefab == null)
         {
             return;
         }
 
         Instantiate(
-            carPrefab,
+            vehiclePrefab,
             transform.position,
             transform.rotation
         );
     }
 
-    public bool TrySpawn()
+    public bool TrySpawn(
+        VehicleType vehicleType)
     {
         if (!CanSpawn())
         {
             return false;
         }
 
-        Spawn();
+        Spawn(vehicleType);
 
         return true;
     }

@@ -11,14 +11,14 @@ public class TrafficPatternController : MonoBehaviour
     private TrafficPattern trafficPattern;
 
     [SerializeField]
-    private List<CarSpawner> spawners;
+    private List<VehicleSpawner> spawners;
 
     [SerializeField]
     private int repetitions = 2;
 
-    private readonly Dictionary<TrafficLane, CarSpawner>
+    private readonly Dictionary<TrafficLane, VehicleSpawner>
         spawnerByLane =
-            new Dictionary<TrafficLane, CarSpawner>();
+            new Dictionary<TrafficLane, VehicleSpawner>();
 
     private Coroutine patternCoroutine;
 
@@ -64,7 +64,7 @@ public class TrafficPatternController : MonoBehaviour
     {
         spawnerByLane.Clear();
 
-        foreach (CarSpawner spawner in spawners)
+        foreach (VehicleSpawner spawner in spawners)
         {
             if (spawner == null)
             {
@@ -78,6 +78,7 @@ public class TrafficPatternController : MonoBehaviour
                     spawner.Lane,
                     this
                 );
+
                 continue;
             }
 
@@ -153,33 +154,44 @@ public class TrafficPatternController : MonoBehaviour
 
     private void SpawnStep(TrafficStep step)
     {
-        List<CarSpawner> spawnersToSpawn =
-            new List<CarSpawner>();
+        List<PendingVehicleSpawn> pendingSpawns =
+            new List<PendingVehicleSpawn>();
 
-        foreach (TrafficLane lane in step.Lanes)
+        foreach (TrafficSpawnRequest request in step.Spawns)
         {
             if (!spawnerByLane.TryGetValue(
-                    lane,
-                    out CarSpawner spawner
+                    request.Lane,
+                    out VehicleSpawner spawner
                 ))
             {
                 Debug.LogWarning(
-                    "No spawner configured for lane: " + lane,
+                    "No spawner configured for lane: " +
+                    request.Lane,
                     this
                 );
 
                 continue;
             }
 
-            if (spawner.CanSpawn())
+            if (!spawner.CanSpawn())
             {
-                spawnersToSpawn.Add(spawner);
+                continue;
             }
+
+            pendingSpawns.Add(
+                new PendingVehicleSpawn(
+                    spawner,
+                    request.VehicleType
+                )
+            );
         }
 
-        foreach (CarSpawner spawner in spawnersToSpawn)
+        foreach (PendingVehicleSpawn pendingSpawn
+                 in pendingSpawns)
         {
-            spawner.Spawn();
+            pendingSpawn.Spawner.Spawn(
+                pendingSpawn.VehicleType
+            );
         }
     }
 
@@ -190,6 +202,30 @@ public class TrafficPatternController : MonoBehaviour
             CompletedSteps,
             TotalSteps
         );
+    }
+
+    private class PendingVehicleSpawn
+    {
+        #region Properties
+
+        public VehicleSpawner Spawner { get; }
+
+        public VehicleType VehicleType { get; }
+
+        #endregion
+
+
+        #region Constructor
+
+        public PendingVehicleSpawn(
+            VehicleSpawner spawner,
+            VehicleType vehicleType)
+        {
+            Spawner = spawner;
+            VehicleType = vehicleType;
+        }
+
+        #endregion
     }
 
     #endregion

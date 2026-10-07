@@ -13,73 +13,155 @@ MonoBehaviour:
   m_Name: Level1TrafficPattern
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPattern
   steps:
-  - lanes: 0000000001000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 0.8
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.8
-  - lanes: 03000000
+  - spawns:
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 0.5
-  - lanes: 0200000003000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 00000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.25
-  - lanes: 00000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.25
-  - lanes: 00000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.5
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.4
-  - lanes: 03000000
+  - spawns:
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 0.6
-  - lanes: 0100000000000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.8
-  - lanes: 03000000
+  - spawns:
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 00000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.6
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 0.8
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.4
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.4
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.4
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 0.4
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 0.4
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 0.8
-  - lanes: 00000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 03000000
+  - spawns:
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 00000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 03000000
+  - spawns:
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 1
-  - lanes: 0200000003000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 1
-  - lanes: 00000000
+  - spawns:
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.3
-  - lanes: 02000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
     delayAfterStep: 0.5
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 1.5
-  - lanes: 0200000003000000
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    - lane: 3
+      vehicleType: 0
     delayAfterStep: 1.5
-  - lanes: 0100000000000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    - lane: 0
+      vehicleType: 0
     delayAfterStep: 0.7
-  - lanes: 01000000
+  - spawns:
+    - lane: 1
+      vehicleType: 0
     delayAfterStep: 1

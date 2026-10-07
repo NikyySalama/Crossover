@@ -6,8 +6,8 @@ public class PlayerCollision : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        CarMovement car =
-            collision.gameObject.GetComponentInParent<CarMovement>();
+        VehicleMovement car =
+            collision.gameObject.GetComponentInParent<VehicleMovement>();
 
         if (car != null)
         {

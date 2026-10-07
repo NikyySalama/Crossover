@@ -1,13 +1,13 @@
 using UnityEngine;
 
-public class CarDestroyZone : MonoBehaviour
+public class VehicleDestroyZone : MonoBehaviour
 {
     #region Unity Methods
 
     private void OnTriggerEnter(Collider other)
     {
-        CarMovement car =
-            other.GetComponentInParent<CarMovement>();
+        VehicleMovement car =
+            other.GetComponentInParent<VehicleMovement>();
 
         if (car != null)
         {

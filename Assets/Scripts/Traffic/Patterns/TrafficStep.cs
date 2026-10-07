@@ -8,12 +8,13 @@ public class TrafficStep
     #region Properties
 
     [SerializeField]
-    private List<TrafficLane> lanes;
+    private List<TrafficSpawnRequest> spawns;
 
     [SerializeField]
-    private float delayAfterStep = 1f;
+    private float delayAfterStep;
 
-    public IReadOnlyList<TrafficLane> Lanes => lanes;
+    public IReadOnlyList<TrafficSpawnRequest> Spawns => spawns;
+
     public float DelayAfterStep => delayAfterStep;
 
     #endregion

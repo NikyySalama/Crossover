@@ -13,23 +13,47 @@ MonoBehaviour:
   m_Name: Transition1To2TrafficPattern
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPattern
   steps:
-  - lanes: 04000000
+  - spawns:
+    - lane: 4
+      vehicleType: 0
     delayAfterStep: 0.6
-  - lanes: 05000000
-    delayAfterStep: 0.6
-  - lanes: 05000000
+  - spawns:
+    - lane: 5
+      vehicleType: 1
+    delayAfterStep: 0.7
+  - spawns:
+    - lane: 4
+      vehicleType: 1
+    - lane: 5
+      vehicleType: 0
     delayAfterStep: 1
-  - lanes: 0400000005000000
+  - spawns:
+    - lane: 5
+      vehicleType: 1
     delayAfterStep: 0.6
-  - lanes: 04000000
+  - spawns:
+    - lane: 4
+      vehicleType: 0
     delayAfterStep: 0.6
-  - lanes: 05000000
+  - spawns:
+    - lane: 5
+      vehicleType: 0
     delayAfterStep: 0.6
-  - lanes: 04000000
+  - spawns:
+    - lane: 4
+      vehicleType: 1
     delayAfterStep: 0.6
-  - lanes: 04000000
-    delayAfterStep: 0.6
-  - lanes: 05000000
+  - spawns:
+    - lane: 4
+      vehicleType: 0
+    delayAfterStep: 0.7
+  - spawns:
+    - lane: 4
+      vehicleType: 1
+    - lane: 5
+      vehicleType: 0
     delayAfterStep: 1
-  - lanes: 0500000004000000
+  - spawns:
+    - lane: 4
+      vehicleType: 0
     delayAfterStep: 0.6

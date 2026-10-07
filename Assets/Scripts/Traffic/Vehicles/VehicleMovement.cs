@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CarMovement : MonoBehaviour
+public class VehicleMovement : MonoBehaviour
 {
     #region Properties
 

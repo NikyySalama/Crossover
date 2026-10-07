@@ -1304,6 +1304,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarSpawner (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.51
@@ -1610,6 +1614,10 @@ PrefabInstance:
       propertyPath: lane
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -12.221341
@@ -1835,6 +1843,10 @@ PrefabInstance:
       propertyPath: lane
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.8359404
@@ -2127,6 +2139,10 @@ PrefabInstance:
       propertyPath: lane
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.58406
@@ -2660,6 +2676,10 @@ PrefabInstance:
       propertyPath: lane
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.13
@@ -2733,6 +2753,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarSpawner (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.51
@@ -3267,6 +3291,10 @@ PrefabInstance:
       propertyPath: lane
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -12.221341
@@ -3437,6 +3465,10 @@ PrefabInstance:
       propertyPath: lane
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.58406
@@ -3669,6 +3701,10 @@ PrefabInstance:
       propertyPath: lane
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.8359404
@@ -4576,6 +4612,10 @@ PrefabInstance:
       propertyPath: lane
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6411452463624739636, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+      propertyPath: vehicleCatalog
+      value: 
+      objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.13
