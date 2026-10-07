@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ScenesAdministrator : MonoBehaviour
 {
@@ -7,13 +8,13 @@ public class ScenesAdministrator : MonoBehaviour
 
     public void LoadMenu()
     {
-        LoadScene(SceneNames.Menu);
+        StartCoroutine(LoadSceneAsync(SceneNames.Menu));
     }
 
     public void StartNewGame()
     {
         GameSession.StartNewGame();
-        LoadScene(SceneNames.Game);
+        StartCoroutine(LoadSceneAsync(SceneNames.Game));
     }
 
     // Kept so an existing Play button can continue calling LoadGame().
@@ -24,12 +25,12 @@ public class ScenesAdministrator : MonoBehaviour
 
     public void RetryGame()
     {
-        LoadScene(SceneNames.Game);
+        StartCoroutine(LoadSceneAsync(SceneNames.Game));
     }
 
     public void LoadGameOver()
     {
-        LoadScene(SceneNames.GameOver);
+        StartCoroutine(LoadSceneAsync(SceneNames.GameOver));
     }
 
     public void QuitGame()
@@ -42,10 +43,16 @@ public class ScenesAdministrator : MonoBehaviour
 
     #region Helpers
 
-    private static void LoadScene(string sceneName)
+    private IEnumerator LoadSceneAsync(string sceneName)
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(sceneName);
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+
+        while (!operation.isDone)
+        {
+            yield return null;
+        }
     }
 
     #endregion
