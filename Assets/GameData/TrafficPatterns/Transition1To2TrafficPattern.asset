@@ -16,44 +16,32 @@ MonoBehaviour:
   - spawns:
     - lane: 4
       vehicleType: 0
-    delayAfterStep: 0.6
-  - spawns:
-    - lane: 5
-      vehicleType: 1
     delayAfterStep: 0.7
   - spawns:
+    - lane: 5
+      vehicleType: 2
+    delayAfterStep: 0.8
+  - spawns:
     - lane: 4
-      vehicleType: 1
+      vehicleType: 2
     - lane: 5
       vehicleType: 0
     delayAfterStep: 1
   - spawns:
     - lane: 5
-      vehicleType: 1
-    delayAfterStep: 0.6
+      vehicleType: 2
+    delayAfterStep: 0.8
   - spawns:
     - lane: 4
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.8
   - spawns:
+    - lane: 4
+      vehicleType: 2
     - lane: 5
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.9
   - spawns:
     - lane: 4
       vehicleType: 1
-    delayAfterStep: 0.6
-  - spawns:
-    - lane: 4
-      vehicleType: 0
-    delayAfterStep: 0.7
-  - spawns:
-    - lane: 4
-      vehicleType: 1
-    - lane: 5
-      vehicleType: 0
-    delayAfterStep: 1
-  - spawns:
-    - lane: 4
-      vehicleType: 0
     delayAfterStep: 0.6

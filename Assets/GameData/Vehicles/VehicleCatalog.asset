@@ -15,5 +15,7 @@ MonoBehaviour:
   vehicles:
   - type: 0
     prefab: {fileID: 1160346572532790653, guid: 9c5f66c34cae7324bb8ace177a3bb95e, type: 3}
-  - type: 1
+  - type: 2
     prefab: {fileID: 3771941721285781694, guid: 31627ddcbbaaf40498ae9d213c7e4b1e, type: 3}
+  - type: 1
+    prefab: {fileID: 1082418162338495883, guid: 688ac07a80946204abb2ca66a1694164, type: 3}
