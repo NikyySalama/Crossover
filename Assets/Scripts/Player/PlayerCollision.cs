@@ -1,18 +1,37 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerLives))]
 public class PlayerCollision : MonoBehaviour
 {
+    #region Properties
+
+    private PlayerLives playerLives;
+
+    #endregion
+
+
     #region Unity Methods
 
-    private void OnCollisionEnter(Collision collision)
+    private void Awake()
     {
-        VehicleMovement car =
-            collision.gameObject.GetComponentInParent<VehicleMovement>();
+        playerLives =
+            GetComponent<PlayerLives>();
+    }
 
-        if (car != null)
+    private void OnTriggerEnter(
+        Collider other)
+    {
+        VehicleMovement vehicle =
+            other.GetComponentInParent<
+                VehicleMovement
+            >();
+
+        if (vehicle == null)
         {
-            GameManager.Instance.GameOver();
+            return;
         }
+
+        playerLives.TakeHit();
     }
 
     #endregion

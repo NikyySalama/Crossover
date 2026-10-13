@@ -29,7 +29,7 @@ public class VehicleSpawner : MonoBehaviour
             transform.position,
             spawnCheckRadius,
             vehicleLayer,
-            QueryTriggerInteraction.Ignore
+            QueryTriggerInteraction.Collide
         );
     }
 

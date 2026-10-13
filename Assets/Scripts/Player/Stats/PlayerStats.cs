@@ -14,7 +14,7 @@ public class PlayerStats : ScriptableObject
     private float gridMoveSpeed = 5f;
 
     #endregion
-
+    
 
     #region Transition Movement
 
@@ -41,6 +41,15 @@ public class PlayerStats : ScriptableObject
     #endregion
 
 
+    #region Lives
+
+    [Min(1)]
+    [SerializeField]
+    private int maxLives = 3;
+
+    #endregion
+
+
     #region Getters
 
     public float GridMoveSpeed => gridMoveSpeed;
@@ -49,6 +58,7 @@ public class PlayerStats : ScriptableObject
     public float TransitionLaneChangeSpeed => transitionLaneChangeSpeed;
     public float JumpHeight => jumpHeight;
     public float JumpDuration => jumpDuration;
+    public int MaxLives => maxLives;
 
     #endregion
 }

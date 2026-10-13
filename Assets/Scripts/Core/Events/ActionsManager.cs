@@ -24,6 +24,8 @@ public class ActionsManager : MonoBehaviour
     public event Action OnCountdownTick;
     public event Action OnCountdownGo;
 
+    public event Action<int, int> OnPlayerLivesChanged;
+
     #endregion
 
 
@@ -77,6 +79,9 @@ public class ActionsManager : MonoBehaviour
 
     public void CountdownGo() =>
         OnCountdownGo?.Invoke();
+
+    public void PlayerLivesChanged(int currentLives, int maxLives) =>
+        OnPlayerLivesChanged?.Invoke(currentLives, maxLives);
 
     #endregion
 }

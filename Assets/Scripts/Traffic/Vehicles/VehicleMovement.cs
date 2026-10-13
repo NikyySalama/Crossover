@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class VehicleMovement : MonoBehaviour
 {
     #region Properties
@@ -16,12 +17,19 @@ public class VehicleMovement : MonoBehaviour
     [SerializeField]
     private Transform carDetectionOrigin;
 
+    private Rigidbody rb;
+
     #endregion
 
 
     #region Unity Methods
 
-    private void Update()
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    private void FixedUpdate()
     {
         if (stats == null ||
             IsCarAhead())
@@ -29,10 +37,13 @@ public class VehicleMovement : MonoBehaviour
             return;
         }
 
-        transform.Translate(
-            Vector3.forward *
+        Vector3 movement =
+            transform.forward *
             stats.Speed *
-            Time.deltaTime
+            Time.fixedDeltaTime;
+
+        rb.MovePosition(
+            rb.position + movement
         );
     }
 
@@ -53,7 +64,7 @@ public class VehicleMovement : MonoBehaviour
             carDetectionOrigin.forward,
             carDetectionDistance,
             carLayer,
-            QueryTriggerInteraction.Ignore
+            QueryTriggerInteraction.Collide
         );
     }
 
