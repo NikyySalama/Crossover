@@ -1708,7 +1708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: 6ff76ba4b55c9d64eb932acfe2bcc86c, type: 2}
+  trafficPattern: {fileID: 11400000, guid: eed5ee6a00ee1644bbbe89262a6f892d, type: 2}
   spawners:
   - {fileID: 963227590}
   - {fileID: 417495454}

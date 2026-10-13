@@ -14,10 +14,13 @@ public class ScenesAdministrator : MonoBehaviour
     public void StartNewGame()
     {
         GameSession.StartNewGame();
-        StartCoroutine(LoadSceneAsync(SceneNames.Game));
+
+        LoadThroughLoading(
+            SceneNames.Game,
+            true
+        );
     }
 
-    // Kept so an existing Play button can continue calling LoadGame().
     public void LoadGame()
     {
         StartNewGame();
@@ -25,7 +28,12 @@ public class ScenesAdministrator : MonoBehaviour
 
     public void RetryGame()
     {
-        StartCoroutine(LoadSceneAsync(SceneNames.Game));
+        GameSession.StartNewGame();
+
+        LoadThroughLoading(
+            SceneNames.Game,
+            false
+        );
     }
 
     public void LoadGameOver()
@@ -36,6 +44,26 @@ public class ScenesAdministrator : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    #endregion
+
+    #region Loading Scene
+
+    private void LoadThroughLoading(
+        string targetScene,
+        bool waitForConfirmation)
+    {
+        Time.timeScale = 1f;
+
+        LoadingSceneData.SetTargetScene(
+            targetScene,
+            waitForConfirmation
+        );
+
+        SceneManager.LoadScene(
+            SceneNames.Loading
+        );
     }
 
     #endregion
