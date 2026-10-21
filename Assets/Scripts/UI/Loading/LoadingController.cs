@@ -44,29 +44,66 @@ public class LoadingController : MonoBehaviour
         if (string.IsNullOrEmpty(targetScene))
         {
             Debug.LogError(
-                "LoadingController: " +
-                "no target scene was configured.",
+                "LoadingController: no target scene was configured.",
                 this
             );
 
             yield break;
         }
 
+        UpdateProgress(0f);
+
+        if (targetScene == SceneNames.Game)
+        {
+            AudioManager audioManager = AudioManager.Instance;
+
+            if (audioManager == null)
+            {
+                Debug.LogError(
+                    "LoadingController: AudioManager not found. " +
+                    "Iniciá el juego desde Menu.",
+                    this
+                );
+
+                yield break;
+            }
+
+            // Primera mitad de la barra: música.
+            IEnumerator audioLoading =
+                audioManager.LoadGameMusicAsync();
+
+            while (audioLoading.MoveNext())
+            {
+                UpdateProgress(
+                    audioManager.MusicLoadingProgress * 0.5f
+                );
+
+                yield return audioLoading.Current;
+            }
+
+            if (!audioManager.IsGameMusicReady)
+            {
+                progressText.text = "Error al cargar el audio";
+                yield break;
+            }
+        }
+
+        UpdateProgress(0.5f);
+
+        // Segunda mitad de la barra: escena.
         AsyncOperation operation =
-            SceneManager.LoadSceneAsync(
-                targetScene
-            );
+            SceneManager.LoadSceneAsync(targetScene);
 
         operation.allowSceneActivation = false;
 
         while (operation.progress < 0.9f)
         {
-            float progress =
-                Mathf.Clamp01(
-                    operation.progress / 0.9f
-                );
+            float sceneProgress =
+                Mathf.Clamp01(operation.progress / 0.9f);
 
-            UpdateProgress(progress);
+            UpdateProgress(
+                0.5f + sceneProgress * 0.5f
+            );
 
             yield return null;
         }

@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
+using System;
+using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
@@ -34,15 +36,13 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioMixer audioMixer;
 
-    [Header("Music")]
-    [SerializeField]
+    // Music
     private AudioClip menuMusic;
-
-    [SerializeField]
     private AudioClip gameMusic;
-
-    [SerializeField]
     private AudioClip gameOverMusic;
+
+    public float MusicLoadingProgress { get; private set; }
+    public bool IsGameMusicReady { get; private set; }
 
     [Header("Sound Effects")]
     [SerializeField]
@@ -99,9 +99,7 @@ public class AudioManager : MonoBehaviour
 
         SubscribeActions();
 
-        PlayMusicForScene(
-            SceneManager.GetActiveScene().name
-        );
+        StartCoroutine(LoadMenuMusic());
     }
 
     private void OnDestroy()
@@ -340,6 +338,101 @@ public class AudioManager : MonoBehaviour
             mixerParameter,
             volumeDB
         );
+    }
+
+    #endregion
+
+    #region Async Music Loading
+
+    private IEnumerator LoadMenuMusic()
+    {
+        yield return LoadMusicClip(
+            "Audio/Music/menu_loop",
+            clip => menuMusic = clip
+        );
+
+        // Consultamos la escena actual porque pudo cambiar
+        // mientras se cargaba la música.
+        PlayMusicForScene(
+            SceneManager.GetActiveScene().name
+        );
+    }
+
+    public IEnumerator LoadGameMusicAsync()
+    {
+        IsGameMusicReady = false;
+        MusicLoadingProgress = 0f;
+
+        if (gameMusic == null)
+        {
+            yield return LoadMusicClip(
+                "Audio/Music/gameplay_loop",
+                clip => gameMusic = clip
+            );
+        }
+
+        if (gameMusic == null)
+            yield break;
+
+        MusicLoadingProgress = 0.5f;
+
+        if (gameOverMusic == null)
+        {
+            yield return LoadMusicClip(
+                "Audio/Music/game_over",
+                clip => gameOverMusic = clip
+            );
+        }
+
+        if (gameOverMusic == null)
+            yield break;
+
+        MusicLoadingProgress = 1f;
+        IsGameMusicReady = true;
+    }
+
+    private IEnumerator LoadMusicClip(
+        string resourcePath,
+        Action<AudioClip> onLoaded)
+    {
+        ResourceRequest request =
+            Resources.LoadAsync<AudioClip>(resourcePath);
+
+        yield return request;
+
+        AudioClip clip = request.asset as AudioClip;
+
+        if (clip == null)
+        {
+            Debug.LogError(
+                "AudioManager: no se encontró " + resourcePath,
+                this
+            );
+
+            yield break;
+        }
+
+        if (clip.loadState == AudioDataLoadState.Unloaded)
+        {
+            clip.LoadAudioData();
+        }
+
+        while (clip.loadState == AudioDataLoadState.Loading)
+        {
+            yield return null;
+        }
+
+        if (clip.loadState != AudioDataLoadState.Loaded)
+        {
+            Debug.LogError(
+                "AudioManager: no se pudo cargar " + resourcePath,
+                this
+            );
+
+            yield break;
+        }
+
+        onLoaded(clip);
     }
 
     #endregion
