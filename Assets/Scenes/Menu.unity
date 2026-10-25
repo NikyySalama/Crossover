@@ -2277,7 +2277,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1155742242}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.84225196
+  m_Size: 0.842252
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -4714,11 +4714,9 @@ MonoBehaviour:
   musicSource: {fileID: 1699502881}
   sfxSource: {fileID: 1699502880}
   audioMixer: {fileID: 24100000, guid: d3a2e6bd7280ccf4680bdf33f218a501, type: 2}
-  menuMusic: {fileID: 8300000, guid: e1f027c728c7da24e94dabccbf3f3373, type: 3}
-  gameMusic: {fileID: 8300000, guid: 91176c5b59bfe0848894b763adfc5bf3, type: 3}
-  gameOverMusic: {fileID: 8300000, guid: 8d15ccc86e476654da07eb51e755c29a, type: 3}
   jumpSound: {fileID: 8300000, guid: e07025b6282f93842a45bd9074ce5717, type: 3}
-  crashSound: {fileID: 8300000, guid: f2e78600218e79043b698c9728ead3d3, type: 3}
+  crashSound: {fileID: 8300000, guid: cbaba5aade691774c8653ec6fbcd3014, type: 3}
+  playerHitSound: {fileID: 8300000, guid: da22d623a7ba69349b5cf422cef56cc9, type: 3}
   levelCompleteSound: {fileID: 8300000, guid: ff378ba69b8384d47be4c36ae4639420, type: 3}
   moveSound: {fileID: 8300000, guid: 9c820368d90cb0f43b42f4b265489592, type: 3}
   buttonClickSound: {fileID: 8300000, guid: ee8e6ef0bbe43924bb57d146e138ac1e, type: 3}

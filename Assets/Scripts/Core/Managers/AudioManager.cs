@@ -52,6 +52,9 @@ public class AudioManager : MonoBehaviour
     private AudioClip crashSound;
 
     [SerializeField]
+    private AudioClip playerHitSound;
+
+    [SerializeField]
     private AudioClip levelCompleteSound;
 
     [SerializeField]
@@ -130,6 +133,7 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnPlayerJump += PlayJumpSound;
         ActionsManager.Instance.OnPlayerMoved += PlayMoveSound;
         ActionsManager.Instance.OnGameOver += PlayGameOverSound;
+        ActionsManager.Instance.OnPlayerHit += PlayPlayerHitSound;
         ActionsManager.Instance.OnLevelCompleted += PlayLevelCompleteSound;
         ActionsManager.Instance.OnButtonClicked += PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered += PlayButtonHoverSound;
@@ -147,6 +151,7 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnPlayerJump -= PlayJumpSound;
         ActionsManager.Instance.OnPlayerMoved -= PlayMoveSound;
         ActionsManager.Instance.OnGameOver -= PlayGameOverSound;
+        ActionsManager.Instance.OnPlayerHit -= PlayPlayerHitSound;
         ActionsManager.Instance.OnLevelCompleted -= PlayLevelCompleteSound;
         ActionsManager.Instance.OnButtonClicked -= PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered -= PlayButtonHoverSound;
@@ -174,6 +179,9 @@ public class AudioManager : MonoBehaviour
 
     private void PlayGameOverSound() =>
         PlaySoundEffect(crashSound);
+
+    private void PlayPlayerHitSound() =>
+        PlaySoundEffect(playerHitSound);
 
     private void PlayLevelCompleteSound() =>
         PlaySoundEffect(levelCompleteSound);
