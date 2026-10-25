@@ -75,6 +75,8 @@ public class PlayerLives : MonoBehaviour
 
         NotifyLivesChanged();
 
+        ActionsManager.Instance?.PlayerHit();
+
         if (CurrentLives <= 0)
         {
             GameManager.Instance?.GameOver();

@@ -14,6 +14,7 @@ public class ActionsManager : MonoBehaviour
 
     public event Action OnPlayerJump;
     public event Action OnPlayerMoved;
+    public event Action OnPlayerHit;
 
     public event Action OnButtonClicked;
     public event Action OnButtonHovered;
@@ -61,6 +62,9 @@ public class ActionsManager : MonoBehaviour
 
     public void PlayerMoved() =>
         OnPlayerMoved?.Invoke();
+
+    public void PlayerHit() =>
+        OnPlayerHit?.Invoke();
 
     public void ButtonClicked() =>
         OnButtonClicked?.Invoke();

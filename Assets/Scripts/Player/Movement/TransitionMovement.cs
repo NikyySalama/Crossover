@@ -68,6 +68,10 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
             targetLateralOffset
         );
 
+    public bool IsActive => isActive;
+
+    public bool IsJumping => isJumping;
+
     #endregion
 
 

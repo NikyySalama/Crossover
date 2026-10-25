@@ -3031,6 +3031,7 @@ MonoBehaviour:
   - {fileID: 250013619}
   - {fileID: 945102490}
   - {fileID: 685385388}
+  shrinkDuration: 0.35
 --- !u!1 &1362666996
 GameObject:
   m_ObjectHideFlags: 0
@@ -3174,6 +3175,8 @@ MonoBehaviour:
   levelText: {fileID: 1818907426}
   progressBarFill: {fileID: 1711278112}
   levelCompletePanel: {fileID: 1818904364}
+  levelCompleteAnimator: {fileID: 1818904367}
+  progressBarAnimator: {fileID: 1894926250}
 --- !u!1001 &1378813801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4107,6 +4110,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1818904365}
+  - component: {fileID: 1818904366}
+  - component: {fileID: 1818904367}
   m_Layer: 5
   m_Name: LevelCompletePanel
   m_TagString: Untagged
@@ -4134,6 +4139,40 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &1818904366
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818904364}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!95 &1818904367
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818904364}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3868357660852914280975e0d68b3265, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1818907424
 GameObject:
   m_ObjectHideFlags: 0
@@ -4488,6 +4527,7 @@ GameObject:
   - component: {fileID: 1894926247}
   - component: {fileID: 1894926249}
   - component: {fileID: 1894926248}
+  - component: {fileID: 1894926250}
   m_Layer: 5
   m_Name: ProgressBar
   m_TagString: Untagged
@@ -4553,6 +4593,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1894926246}
   m_CullTransparentMesh: 1
+--- !u!95 &1894926250
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1894926246}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bb387b0a5c452fe47ad61ca79d6fd5ca, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1912758970
 GameObject:
   m_ObjectHideFlags: 0
@@ -5088,9 +5150,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2980604068213685341, guid: 91b27906621971d4980ebd57aaea7858, type: 3}
-      propertyPath: visualRoot
-      value: 
-      objectReference: {fileID: 4222777500088099962}
+      propertyPath: blinkInterval
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 8692168823561030640, guid: 91b27906621971d4980ebd57aaea7858, type: 3}
       propertyPath: m_Name
       value: MainCharacter
@@ -5116,11 +5178,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91b27906621971d4980ebd57aaea7858, type: 3}
---- !u!4 &4222777500088099962 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3396681052721008338, guid: 91b27906621971d4980ebd57aaea7858, type: 3}
-  m_PrefabInstance: {fileID: 4222777500088099961}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4222777500088099963 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2980604068213685341, guid: 91b27906621971d4980ebd57aaea7858, type: 3}

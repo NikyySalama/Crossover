@@ -63,6 +63,10 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
     public bool IsBusy =>
         isMoving || isJumping;
 
+    public bool IsMoving => isMoving;
+
+    public bool IsJumping => isJumping;
+
     #endregion
 
 
