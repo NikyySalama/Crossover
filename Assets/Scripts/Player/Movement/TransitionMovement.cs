@@ -43,6 +43,8 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     private Rigidbody rb;
     private Player player;
 
+    private Quaternion originalVisualRotation;
+
     private IReadOnlyList<Transform> waypoints;
     private int targetWaypointIndex;
     private Vector3 pathPosition;
@@ -88,6 +90,11 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     {
         rb = GetComponent<Rigidbody>();
         player = GetComponent<Player>();
+
+        if (characterVisual != null)
+        {
+            originalVisualRotation = characterVisual.localRotation;
+        }
     }
 
     private void FixedUpdate()
@@ -151,6 +158,12 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     private void FinishTransition()
     {
         isActive = false;
+
+        if (characterVisual != null)
+        {
+            characterVisual.localRotation = originalVisualRotation;
+        }
+
         TransitionCompleted?.Invoke();
     }
 
@@ -435,25 +448,19 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     #region Visual
 
-    private void UpdateVisualRotation(
-        Vector3 forward)
+
+    private void UpdateVisualRotation(Vector3 forward)
     {
-        if (characterVisual == null ||
+        if (!isActive ||
+            characterVisual == null ||
             forward.sqrMagnitude < 0.001f)
         {
             return;
         }
 
         characterVisual.rotation =
-            Quaternion.LookRotation(
-                forward,
-                Vector3.up
-            ) *
-            Quaternion.Euler(
-                0f,
-                visualRotationOffsetY,
-                0f
-            );
+            Quaternion.LookRotation(forward, Vector3.up) *
+            Quaternion.Euler(0f, visualRotationOffsetY, 0f);
     }
 
     #endregion

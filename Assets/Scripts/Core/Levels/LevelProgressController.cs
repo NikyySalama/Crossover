@@ -150,5 +150,10 @@ public class LevelProgressController : MonoBehaviour
         levelHUD.SetProgress(progress);
     }
 
+    public void HideLevelComplete()
+    {
+        levelHUD.HideLevelComplete();
+    }
+
     #endregion
 }

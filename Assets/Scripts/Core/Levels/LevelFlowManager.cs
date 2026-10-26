@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using System.Collections;
 using UnityEngine;
 
@@ -26,6 +27,25 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private GameObject level2DestroyZones;
 
+    [SerializeField]
+    private TrafficPatternController level2Traffic;
+
+    [SerializeField]
+    private LevelProgressController level2Progress;
+
+    [Header("Level 2 Grid Positions")]
+    [SerializeField]
+    private Transform level2TopLeft;
+
+    [SerializeField]
+    private Transform level2TopRight;
+
+    [SerializeField]
+    private Transform level2BottomLeft;
+
+    [SerializeField]
+    private Transform level2BottomRight;
+
     [Header("Player")]
     [SerializeField]
     private PlayerMovementContext movementContext;
@@ -46,9 +66,20 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private GameObject transitionCamera;
 
-    [Header("Counrdown")]
+    [SerializeField]
+    private GameObject level2Camera;
+
+    [Header("Countdown")]
     [SerializeField]
     private CountdownController countdownController;
+
+    [Header("Level Completion")]
+    [SerializeField]
+    private float levelCompleteDuration = 2f;
+
+    [Header("Cinemachine")]
+    [SerializeField]
+    private CinemachineBrain cinemachineBrain;
 
     private bool transitionRouteCompleted;
     private bool transitionTrafficCompleted;
@@ -62,7 +93,9 @@ public class LevelFlowManager : MonoBehaviour
     private void Start()
     {
         SubscribeEvents();
-        StartCurrentState();
+
+        PrepareLevel1();
+        StartLevel1();
     }
 
     private void OnDestroy()
@@ -100,39 +133,6 @@ public class LevelFlowManager : MonoBehaviour
     }
 
     #endregion
-
-
-    #region State Management
-
-    private void StartCurrentState()
-    {
-        switch (GameSession.CurrentState)
-        {
-            case GameplayState.Level1:
-                PrepareLevel1();
-                StartLevel1();
-                break;
-
-            case GameplayState.Transition1To2:
-                PrepareTransition1To2();
-                StartTransition1To2();
-                break;
-
-            case GameplayState.Level2:
-                Debug.Log("Level 2 is not implemented yet.");
-                break;
-
-            default:
-                Debug.LogWarning(
-                    "Unsupported gameplay state: " +
-                    GameSession.CurrentState
-                );
-                break;
-        }
-    }
-
-    #endregion
-
 
     #region Level 1
 
@@ -237,6 +237,7 @@ public class LevelFlowManager : MonoBehaviour
         TryCompleteLevel1();
     }
 
+
     private void TryCompleteLevel1()
     {
         if (level1Completed ||
@@ -248,14 +249,101 @@ public class LevelFlowManager : MonoBehaviour
 
         level1Completed = true;
 
+        // Stop player input during level completion.
+        playerInputManager.enabled = false;
+
+        // Disable destroy zones from the transition.
+        transition1To2DestroyZones.SetActive(false);
+
+        // Show LEVEL COMPLETE and play HUD animations.
+        ActionsManager.Instance?.LevelCompleted();
+
+        // Continue automatically after completion.
+        StartCoroutine(CompleteLevel1Sequence());
+    }
+
+
+
+    private IEnumerator CompleteLevel1Sequence()
+    {
+        // Wait while LEVEL COMPLETE is displayed.
+        yield return new WaitForSeconds(levelCompleteDuration);
+
+        // Hide completion panel.
+        level1Progress.HideLevelComplete();
+
+        // Switch Cinemachine cameras.
+        transitionCamera.SetActive(false);
+        level2Camera.SetActive(true);
+
+        // Allow Cinemachine to process the camera change.
+        yield return null;
+
+        // Wait until the camera transition finishes.
+        yield return new WaitUntil(
+            () => !cinemachineBrain.IsBlending
+        );
+
+        // Prepare and start Level 2.
+        PrepareLevel2();
+        StartLevel2();
+    }
+
+    #endregion
+
+
+    #region Level 2
+
+    private void PrepareLevel2()
+    {
+        GameSession.SetState(
+            GameplayState.Level2
+        );
+
+        // Enable the destroy zones of the second level.
         transition1To2DestroyZones.SetActive(false);
         level2DestroyZones.SetActive(true);
 
-        ActionsManager.Instance?.LevelCompleted();
+        // Configure the new grid positions.
+        gridMovement.ConfigureGrid(
+            level2TopLeft,
+            level2TopRight,
+            level2BottomLeft,
+            level2BottomRight
+        );
 
-        // Next step:
-        // PrepareLevel2();
-        // StartLevel2();
+        // Switch back to grid movement.
+        movementContext.UseGridMovement();
+        gridMovement.enabled = true;
+
+        // Keep the Level 2 camera active.
+        level1Camera.SetActive(false);
+        transitionCamera.SetActive(false);
+        level2Camera.SetActive(true);
+
+        // Reset the HUD for Level 2.
+        level2Progress.ResetFromSegment(0);
+    }
+
+    private void StartLevel2()
+    {
+        StartCoroutine(
+            StartLevel2Sequence()
+        );
+    }
+
+    private IEnumerator StartLevel2Sequence()
+    {
+        // The player cannot move during the countdown.
+        playerInputManager.enabled = false;
+
+        yield return countdownController.PlayCountdown();
+
+        // Enable player input.
+        playerInputManager.enabled = true;
+
+        // Start the Level 2 traffic pattern.
+        level2Traffic.StartPattern();
     }
 
     #endregion

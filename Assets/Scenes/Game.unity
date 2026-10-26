@@ -210,6 +210,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7615411721525916279, guid: e9bb7e5f90cb87349b0940bb94d46882, type: 3}
   m_PrefabInstance: {fileID: 605287264}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &124971323
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 124971324}
+  - component: {fileID: 124971325}
+  m_Layer: 0
+  m_Name: Level2Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &124971324
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124971323}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.53729963, y: 0, z: 0, w: 0.8433915}
+  m_LocalPosition: {x: 36, y: 8, z: -3.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1362666997}
+  m_LocalEulerAnglesHint: {x: 65, y: 0, z: 0}
+--- !u!114 &124971325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124971323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 0
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 60
+    OrthographicSize: 5
+    NearClipPlane: 0.3
+    FarClipPlane: 1000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
 --- !u!1 &126368385
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,7 +360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: ed6cde0c03379cb4498e16bd16bb7401, type: 2}
+  trafficPattern: {fileID: 11400000, guid: 0fc0d9e26871bc742b3a1c4772d7232f, type: 2}
   spawners:
   - {fileID: 1466645255}
   - {fileID: 851094706}
@@ -1430,7 +1505,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.51
+      value: 1.9
       objectReference: {fileID: 0}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1489,6 +1564,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
   m_PrefabInstance: {fileID: 687584109}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &708418644
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 708418645}
+  - component: {fileID: 708418646}
+  m_Layer: 0
+  m_Name: LevelProgressController2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &708418645
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 708418644}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1140483713}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &708418646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 708418644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aa54e2b1ed130040829ec71c6efeaa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelProgressController
+  levelHUD: {fileID: 1375009324}
+  levelNumber: 2
+  trafficSegments:
+  - {fileID: 1319634933}
 --- !u!1 &742530264
 GameObject:
   m_ObjectHideFlags: 0
@@ -1858,7 +1981,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: 6ff76ba4b55c9d64eb932acfe2bcc86c, type: 2}
+  trafficPattern: {fileID: 11400000, guid: e869ec5a02889a64c87eb58b0cb223a7, type: 2}
   spawners:
   - {fileID: 963227590}
   - {fileID: 417495454}
@@ -1972,7 +2095,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.39
+      value: 0.72
       objectReference: {fileID: 0}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2431,7 +2554,7 @@ GameObject:
   - component: {fileID: 1136840140}
   - component: {fileID: 1136840141}
   m_Layer: 0
-  m_Name: LevelProgressController
+  m_Name: LevelProgressController1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2534,6 +2657,7 @@ Transform:
   - {fileID: 840571858}
   - {fileID: 1459279461}
   - {fileID: 1136840140}
+  - {fileID: 708418645}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1150873716 stripped
@@ -2777,7 +2901,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.13
+      value: 0.71
       objectReference: {fileID: 0}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2941,7 +3065,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: 6ff76ba4b55c9d64eb932acfe2bcc86c, type: 2}
+  trafficPattern: {fileID: 11400000, guid: af437ed91f59f134ca10cff4b134d32b, type: 2}
   spawners:
   - {fileID: 1192103527}
   - {fileID: 1562875243}
@@ -3062,6 +3186,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1021694772}
+  - {fileID: 124971324}
   - {fileID: 134670228}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3389,13 +3514,22 @@ MonoBehaviour:
   transition1To2DestroyZones: {fileID: 1858088169}
   transition1To2Route: {fileID: 2069077529}
   level2DestroyZones: {fileID: 857708780}
+  level2Traffic: {fileID: 1319634933}
+  level2Progress: {fileID: 708418646}
+  level2TopLeft: {fileID: 300283525}
+  level2TopRight: {fileID: 599982317}
+  level2BottomLeft: {fileID: 1817455987}
+  level2BottomRight: {fileID: 1649228120}
   movementContext: {fileID: 1150873728}
   gridMovement: {fileID: 1150873725}
   transitionMovement: {fileID: 1150873727}
   playerInputManager: {fileID: 1150873716}
   level1Camera: {fileID: 1021694771}
   transitionCamera: {fileID: 134670227}
+  level2Camera: {fileID: 124971323}
   countdownController: {fileID: 33898215}
+  levelCompleteDuration: 2
+  cinemachineBrain: {fileID: 330585548}
 --- !u!1 &1459904381
 GameObject:
   m_ObjectHideFlags: 0
@@ -3799,7 +3933,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.14
+      value: -0.44
       objectReference: {fileID: 0}
     - target: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
       propertyPath: m_LocalRotation.w

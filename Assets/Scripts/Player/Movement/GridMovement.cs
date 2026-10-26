@@ -274,5 +274,62 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
         return bottomRight.position;
     }
 
+
+    public void ConfigureGrid(
+        Transform newTopLeft,
+        Transform newTopRight,
+        Transform newBottomLeft,
+        Transform newBottomRight)
+    {
+        topLeft = newTopLeft;
+        topRight = newTopRight;
+        bottomLeft = newBottomLeft;
+        bottomRight = newBottomRight;
+
+        Transform[] cells =
+        {
+        topLeft,
+        topRight,
+        bottomLeft,
+        bottomRight
+    };
+
+        int closestIndex = 0;
+        float closestDistance = float.MaxValue;
+
+        for (int i = 0; i < cells.Length; i++)
+        {
+            float distance = Vector2.SqrMagnitude(
+                new Vector2(
+                    rb.position.x - cells[i].position.x,
+                    rb.position.z - cells[i].position.z
+                )
+            );
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestIndex = i;
+            }
+        }
+
+        currentRow = closestIndex / 2;
+        currentColumn = closestIndex % 2;
+
+        targetPosition = GetCellPosition();
+        isMoving = false;
+        isJumping = false;
+        jumpTimer = 0f;
+
+        groundY = rb.position.y;
+
+        rb.position = new Vector3(
+            targetPosition.x,
+            groundY,
+            targetPosition.z
+        );
+    }
+
+
     #endregion
 }
