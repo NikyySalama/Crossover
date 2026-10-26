@@ -84,6 +84,7 @@ public class LevelFlowManager : MonoBehaviour
     private bool transitionRouteCompleted;
     private bool transitionTrafficCompleted;
     private bool level1Completed;
+    private bool level2Completed;
 
     #endregion
 
@@ -118,6 +119,9 @@ public class LevelFlowManager : MonoBehaviour
 
         transitionMovement.TransitionCompleted +=
             OnTransitionRouteCompleted;
+
+        level2Traffic.PatternCompleted += 
+            OnLevel2Completed;
     }
 
     private void UnsubscribeEvents()
@@ -130,6 +134,9 @@ public class LevelFlowManager : MonoBehaviour
 
         transitionMovement.TransitionCompleted -=
             OnTransitionRouteCompleted;
+
+        level2Traffic.PatternCompleted -= 
+            OnLevel2Completed;
     }
 
     #endregion
@@ -296,6 +303,8 @@ public class LevelFlowManager : MonoBehaviour
 
     private void PrepareLevel2()
     {
+        level2Completed = false;
+
         GameSession.SetState(
             GameplayState.Level2
         );
@@ -344,6 +353,23 @@ public class LevelFlowManager : MonoBehaviour
 
         // Start the Level 2 traffic pattern.
         level2Traffic.StartPattern();
+    }
+
+
+    private void OnLevel2Completed()
+    {
+        if (level2Completed)
+        {
+            return;
+        }
+
+        level2Completed = true;
+
+        // Prevent new player inputs.
+        playerInputManager.enabled = false;
+
+        // Trigger the existing HUD completion animations.
+        ActionsManager.Instance?.LevelCompleted();
     }
 
     #endregion

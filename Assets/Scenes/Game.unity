@@ -3065,7 +3065,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: af437ed91f59f134ca10cff4b134d32b, type: 2}
+  trafficPattern: {fileID: 11400000, guid: e869ec5a02889a64c87eb58b0cb223a7, type: 2}
   spawners:
   - {fileID: 1192103527}
   - {fileID: 1562875243}
@@ -4342,7 +4342,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 120, y: 0}
-  m_SizeDelta: {x: 120, y: 40}
+  m_SizeDelta: {x: 140, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1818907426
 MonoBehaviour:
