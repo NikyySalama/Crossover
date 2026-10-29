@@ -33,18 +33,9 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private LevelProgressController level2Progress;
 
-    [Header("Level 2 Grid Positions")]
+    [Header("Level 2 Grid")]
     [SerializeField]
-    private Transform level2TopLeft;
-
-    [SerializeField]
-    private Transform level2TopRight;
-
-    [SerializeField]
-    private Transform level2BottomLeft;
-
-    [SerializeField]
-    private Transform level2BottomRight;
+    private GridLayout level2Grid;
 
     [Header("Player")]
     [SerializeField]
@@ -303,6 +294,7 @@ public class LevelFlowManager : MonoBehaviour
 
     #region Level 2
 
+
     private void PrepareLevel2()
     {
         level2Completed = false;
@@ -315,13 +307,8 @@ public class LevelFlowManager : MonoBehaviour
         transition1To2DestroyZones.SetActive(false);
         level2DestroyZones.SetActive(true);
 
-        // Configure the new grid positions.
-        gridMovement.ConfigureGrid(
-            level2TopLeft,
-            level2TopRight,
-            level2BottomLeft,
-            level2BottomRight
-        );
+        // Configure the grid for the second level.
+        gridMovement.ConfigureGrid(level2Grid);
 
         // Switch back to grid movement.
         movementContext.UseGridMovement();

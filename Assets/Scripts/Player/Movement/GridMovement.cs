@@ -12,20 +12,13 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
     #endregion
 
 
-    #region Grid Positions
+    #region Grid References
 
-    [Header("Grid Positions")]
+    [Header("Grid")]
     [SerializeField]
-    private Transform topLeft;
+    private GridLayout initialGridLayout;
 
-    [SerializeField]
-    private Transform topRight;
-
-    [SerializeField]
-    private Transform bottomLeft;
-
-    [SerializeField]
-    private Transform bottomRight;
+    private GridLayout currentGridLayout;
 
     #endregion
 
@@ -78,8 +71,22 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
         player = GetComponent<Player>();
     }
 
+
     private void Start()
     {
+        currentGridLayout = initialGridLayout;
+
+        if (currentGridLayout == null)
+        {
+            Debug.LogError(
+                "GridMovement: Initial GridLayout is not assigned.",
+                this
+            );
+
+            enabled = false;
+            return;
+        }
+
         groundY = rb.position.y;
         targetPosition = GetCellPosition();
 
@@ -259,41 +266,37 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
     {
         if (currentRow == 0 && currentColumn == 0)
         {
-            return topLeft.position;
+            return currentGridLayout.TopLeft.position;
         }
 
         if (currentRow == 0 && currentColumn == 1)
         {
-            return topRight.position;
+            return currentGridLayout.TopRight.position;
         }
 
         if (currentRow == 1 && currentColumn == 0)
         {
-            return bottomLeft.position;
+            return currentGridLayout.BottomLeft.position;
         }
 
-        return bottomRight.position;
+        return currentGridLayout.BottomRight.position;
     }
 
-
-    public void ConfigureGrid(
-        Transform newTopLeft,
-        Transform newTopRight,
-        Transform newBottomLeft,
-        Transform newBottomRight)
+    public void ConfigureGrid(GridLayout gridLayout)
     {
-        topLeft = newTopLeft;
-        topRight = newTopRight;
-        bottomLeft = newBottomLeft;
-        bottomRight = newBottomRight;
-
-        Transform[] cells =
+        if (gridLayout == null)
         {
-        topLeft,
-        topRight,
-        bottomLeft,
-        bottomRight
-    };
+            Debug.LogError(
+                "GridMovement: GridLayout is not assigned.",
+                this
+            );
+
+            return;
+        }
+
+        currentGridLayout = gridLayout;
+
+        Transform[] cells = currentGridLayout.GetCells();
 
         int closestIndex = 0;
         float closestDistance = float.MaxValue;
@@ -330,7 +333,6 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
             targetPosition.z
         );
     }
-
 
     #endregion
 }
