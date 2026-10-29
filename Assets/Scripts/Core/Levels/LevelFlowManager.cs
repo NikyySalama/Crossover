@@ -1,41 +1,15 @@
-using Unity.Cinemachine;
 using System.Collections;
+using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class LevelFlowManager : MonoBehaviour
 {
     #region Properties
 
-    [Header("Level 1")]
+    [Header("Stages")]
     [SerializeField]
-    private TrafficPatternController level1Traffic;
-
-    [SerializeField]
-    private LevelProgressController level1Progress;
-
-    [Header("Transition 1 to 2")]
-    [SerializeField]
-    private TrafficPatternController transition1To2Traffic;
-
-    [SerializeField]
-    private GameObject transition1To2DestroyZones;
-
-    [SerializeField]
-    private TransitionRoute transition1To2Route;
-
-    [Header("Level 2")]
-    [SerializeField]
-    private GameObject level2DestroyZones;
-
-    [SerializeField]
-    private TrafficPatternController level2Traffic;
-
-    [SerializeField]
-    private LevelProgressController level2Progress;
-
-    [Header("Level 2 Grid")]
-    [SerializeField]
-    private GridLayout level2Grid;
+    private List<StageDefinition> stages;
 
     [Header("Player")]
     [SerializeField]
@@ -50,16 +24,6 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private PlayerInputManager playerInputManager;
 
-    [Header("Cameras")]
-    [SerializeField]
-    private GameObject level1Camera;
-
-    [SerializeField]
-    private GameObject transitionCamera;
-
-    [SerializeField]
-    private GameObject level2Camera;
-
     [Header("Countdown")]
     [SerializeField]
     private CountdownController countdownController;
@@ -72,10 +36,10 @@ public class LevelFlowManager : MonoBehaviour
     [SerializeField]
     private CinemachineBrain cinemachineBrain;
 
-    private bool transitionRouteCompleted;
-    private bool transitionTrafficCompleted;
-    private bool level1Completed;
-    private bool level2Completed;
+    private StageDefinition currentStage;
+
+    private bool trafficCompleted;
+    private bool routeCompleted;
 
     #endregion
 
@@ -84,10 +48,14 @@ public class LevelFlowManager : MonoBehaviour
 
     private void Start()
     {
-        SubscribeEvents();
+        if (!ValidateConfiguration())
+        {
+            enabled = false;
+            return;
+        }
 
-        PrepareLevel1();
-        StartLevel1();
+        SubscribeEvents();
+        StartCoroutine(RunGameSequence());
     }
 
     private void OnDestroy()
@@ -98,267 +66,363 @@ public class LevelFlowManager : MonoBehaviour
     #endregion
 
 
+    #region Initialization
+
+    private bool ValidateConfiguration()
+    {
+        if (stages == null || stages.Count == 0)
+        {
+            Debug.LogError(
+                "LevelFlowManager: No stages configured.",
+                this
+            );
+
+            return false;
+        }
+
+        if (movementContext == null ||
+            gridMovement == null ||
+            transitionMovement == null ||
+            playerInputManager == null ||
+            countdownController == null ||
+            levelFlowSettings == null ||
+            cinemachineBrain == null)
+        {
+            Debug.LogError(
+                "LevelFlowManager: Missing required reference.",
+                this
+            );
+
+            return false;
+        }
+
+        foreach (StageDefinition stage in stages)
+        {
+            if (stage == null ||
+                stage.Traffic == null ||
+                stage.Camera == null ||
+                stage.LevelProgress == null)
+            {
+                Debug.LogError(
+                    "LevelFlowManager: Invalid stage configuration.",
+                    this
+                );
+
+                return false;
+            }
+
+            if (stage.Type == StageType.Intersection &&
+                stage.GridLayout == null)
+            {
+                Debug.LogError(
+                    "LevelFlowManager: Intersection requires GridLayout.",
+                    stage
+                );
+
+                return false;
+            }
+
+            if (stage.Type == StageType.Transition &&
+                (stage.Route == null ||
+                 stage.Route.Waypoints == null ||
+                 stage.Route.Waypoints.Count < 2))
+            {
+                Debug.LogError(
+                    "LevelFlowManager: Transition requires a valid route.",
+                    stage
+                );
+
+                return false;
+            }
+
+            if (stage.ProgressSegmentIndex < 0)
+            {
+                Debug.LogError(
+                    "LevelFlowManager: Invalid progress segment index.",
+                    stage
+                );
+
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    #endregion
+
+
     #region Subscriptions
 
     private void SubscribeEvents()
     {
-        level1Traffic.PatternCompleted +=
-            OnLevel1IntersectionCompleted;
-
-        transition1To2Traffic.PatternCompleted +=
-            OnTransitionTrafficCompleted;
-
         transitionMovement.TransitionCompleted +=
-            OnTransitionRouteCompleted;
+            OnTransitionCompleted;
 
-        level2Traffic.PatternCompleted += 
-            OnLevel2Completed;
+        foreach (StageDefinition stage in stages)
+        {
+            stage.Traffic.PatternCompleted +=
+                OnTrafficCompleted;
+        }
     }
 
     private void UnsubscribeEvents()
     {
-        level1Traffic.PatternCompleted -=
-            OnLevel1IntersectionCompleted;
+        if (transitionMovement != null)
+        {
+            transitionMovement.TransitionCompleted -=
+                OnTransitionCompleted;
+        }
 
-        transition1To2Traffic.PatternCompleted -=
-            OnTransitionTrafficCompleted;
-
-        transitionMovement.TransitionCompleted -=
-            OnTransitionRouteCompleted;
-
-        level2Traffic.PatternCompleted -= 
-            OnLevel2Completed;
-    }
-
-    #endregion
-
-    #region Level 1
-
-    private void PrepareLevel1()
-    {
-        gridMovement.enabled = true;
-        movementContext.UseGridMovement();
-
-        level1Camera.SetActive(true);
-        transitionCamera.SetActive(false);
-
-        transition1To2DestroyZones.SetActive(false);
-        level2DestroyZones.SetActive(false);
-
-        level1Progress.ResetFromSegment(0);
-    }
-
-    private void StartLevel1()
-    {
-        StartCoroutine(
-            StartLevel1Sequence()
-        );
-    }
-
-    private IEnumerator StartLevel1Sequence()
-    {
-        GameSession.SetState(
-            GameplayState.Level1
-        );
-
-        playerInputManager.enabled = false;
-
-        yield return countdownController.PlayCountdown();
-
-        playerInputManager.enabled = true;
-
-        level1Traffic.StartPattern();
-    }
-
-    private void OnLevel1IntersectionCompleted()
-    {
-        StartCoroutine(
-            StartTransitionWhenPlayerIsReady()
-        );
-    }
-
-    private IEnumerator StartTransitionWhenPlayerIsReady()
-    {
-        yield return new WaitUntil(
-            () => !gridMovement.IsBusy
-        );
-
-        PrepareTransition1To2();
-        StartTransition1To2();
-    }
-
-    #endregion
-
-
-    #region Transition 1 To 2
-
-    private void PrepareTransition1To2()
-    {
-        gridMovement.enabled = false;
-        movementContext.UseTransitionMovement();
-
-        level1Camera.SetActive(false);
-        transitionCamera.SetActive(true);
-
-        level2DestroyZones.SetActive(false);
-        transition1To2DestroyZones.SetActive(true);
-
-        level1Progress.ResetFromSegment(1);
-    }
-
-    private void StartTransition1To2()
-    {
-        GameSession.SetState(
-            GameplayState.Transition1To2
-        );
-
-        transitionRouteCompleted = false;
-        transitionTrafficCompleted = false;
-        level1Completed = false;
-
-        transitionMovement.StartTransition(
-            transition1To2Route
-        );
-
-        transition1To2Traffic.StartPattern();
-    }
-
-    private void OnTransitionRouteCompleted()
-    {
-        transitionRouteCompleted = true;
-        TryCompleteLevel1();
-    }
-
-    private void OnTransitionTrafficCompleted()
-    {
-        transitionTrafficCompleted = true;
-        TryCompleteLevel1();
-    }
-
-
-    private void TryCompleteLevel1()
-    {
-        if (level1Completed ||
-            !transitionRouteCompleted ||
-            !transitionTrafficCompleted)
+        if (stages == null)
         {
             return;
         }
 
-        level1Completed = true;
-
-        // Stop player input during level completion.
-        playerInputManager.enabled = false;
-
-        // Disable destroy zones from the transition.
-        transition1To2DestroyZones.SetActive(false);
-
-        // Show LEVEL COMPLETE and play HUD animations.
-        ActionsManager.Instance?.LevelCompleted();
-
-        // Continue automatically after completion.
-        StartCoroutine(CompleteLevel1Sequence());
+        foreach (StageDefinition stage in stages)
+        {
+            if (stage != null && stage.Traffic != null)
+            {
+                stage.Traffic.PatternCompleted -=
+                    OnTrafficCompleted;
+            }
+        }
     }
 
+    #endregion
 
 
-    private IEnumerator CompleteLevel1Sequence()
+    #region Game Sequence
+
+    private IEnumerator RunGameSequence()
     {
-        // Wait while LEVEL COMPLETE is displayed.
+        playerInputManager.enabled = false;
+
+        for (int i = 0; i < stages.Count; i++)
+        {
+            StageDefinition stage = stages[i];
+
+            if (i > 0)
+            {
+                yield return PrepareCameraChange(stage);
+            }
+
+            PrepareStage(stage, i == 0);
+
+            yield return RunStage(stage);
+
+            if (stage.CompletesLevel)
+            {
+                yield return CompleteLevel(stage);
+
+                if (i == stages.Count - 1)
+                {
+                    yield break;
+                }
+            }
+        }
+
+        playerInputManager.enabled = false;
+    }
+
+    private IEnumerator RunStage(StageDefinition stage)
+    {
+        trafficCompleted = false;
+        routeCompleted = false;
+
+        if (stage.Type == StageType.Intersection)
+        {
+            playerInputManager.enabled = false;
+
+            yield return countdownController.PlayCountdown();
+
+            playerInputManager.enabled = true;
+
+            stage.Traffic.StartPattern();
+
+            yield return new WaitUntil(
+                () => trafficCompleted
+            );
+
+            playerInputManager.enabled = false;
+
+            yield return new WaitUntil(
+                () => !gridMovement.IsBusy
+            );
+        }
+        else
+        {
+            playerInputManager.enabled = true;
+
+            transitionMovement.StartTransition(
+                stage.Route
+            );
+
+            stage.Traffic.StartPattern();
+
+            yield return new WaitUntil(
+                () => trafficCompleted && routeCompleted
+            );
+
+            playerInputManager.enabled = false;
+        }
+    }
+
+    #endregion
+
+
+    #region Stage Preparation
+
+    private void PrepareStage(
+        StageDefinition stage,
+        bool isFirstStage)
+    {
+        currentStage = stage;
+
+        GameSession.SetState(
+            stage.GameplayState
+        );
+
+        ConfigureDestroyZones(stage);
+        ConfigureCamera(stage);
+
+        if (stage.Type == StageType.Intersection)
+        {
+            PrepareIntersection(stage, isFirstStage);
+        }
+        else
+        {
+            PrepareTransition();
+        }
+
+        stage.LevelProgress.ResetFromSegment(
+            stage.ProgressSegmentIndex
+        );
+    }
+
+    private void PrepareIntersection(
+        StageDefinition stage,
+        bool isFirstStage)
+    {
+        if (!isFirstStage)
+        {
+            gridMovement.ConfigureGrid(
+                stage.GridLayout
+            );
+        }
+
+        movementContext.UseGridMovement();
+        gridMovement.enabled = true;
+    }
+
+    private void PrepareTransition()
+    {
+        gridMovement.enabled = false;
+        movementContext.UseTransitionMovement();
+    }
+
+    private void ConfigureDestroyZones(
+        StageDefinition activeStage)
+    {
+        foreach (StageDefinition stage in stages)
+        {
+            if (stage.DestroyZones != null)
+            {
+                stage.DestroyZones.SetActive(false);
+            }
+        }
+
+        if (activeStage.DestroyZones != null)
+        {
+            activeStage.DestroyZones.SetActive(true);
+        }
+    }
+
+    private void ConfigureCamera(
+        StageDefinition activeStage)
+    {
+        foreach (StageDefinition stage in stages)
+        {
+            stage.Camera.SetActive(
+                stage == activeStage
+            );
+        }
+    }
+
+    #endregion
+
+
+    #region Camera Transition
+
+    private IEnumerator PrepareCameraChange(
+        StageDefinition nextStage)
+    {
+        playerInputManager.enabled = false;
+
+        if (currentStage == null ||
+            !currentStage.CompletesLevel)
+        {
+            yield break;
+        }
+
+        ConfigureCamera(nextStage);
+
+        // Allow Cinemachine to detect the camera change.
+        yield return null;
+
+        // Wait for the current Cinemachine blend.
+        yield return new WaitUntil(
+            () => !cinemachineBrain.IsBlending
+        );
+    }
+
+    #endregion
+
+
+    #region Level Completion
+
+    private IEnumerator CompleteLevel(
+        StageDefinition stage)
+    {
+        playerInputManager.enabled = false;
+
+        if (stage.DestroyZones != null)
+        {
+            stage.DestroyZones.SetActive(false);
+        }
+
+        ActionsManager.Instance?.LevelCompleted();
+
         yield return new WaitForSeconds(
             levelFlowSettings.LevelCompleteDuration
         );
 
-        // Hide completion panel.
-        level1Progress.HideLevelComplete();
-
-        // Switch Cinemachine cameras.
-        transitionCamera.SetActive(false);
-        level2Camera.SetActive(true);
-
-        // Allow Cinemachine to process the camera change.
-        yield return null;
-
-        // Wait until the camera transition finishes.
-        yield return new WaitUntil(
-            () => !cinemachineBrain.IsBlending
-        );
-
-        // Prepare and start Level 2.
-        PrepareLevel2();
-        StartLevel2();
+        if (stage != stages[stages.Count - 1])
+        {
+            stage.LevelProgress.HideLevelComplete();
+        }
     }
 
     #endregion
 
 
-    #region Level 2
+    #region Event Listeners
 
-
-    private void PrepareLevel2()
+    private void OnTrafficCompleted()
     {
-        level2Completed = false;
-
-        GameSession.SetState(
-            GameplayState.Level2
-        );
-
-        // Enable the destroy zones of the second level.
-        transition1To2DestroyZones.SetActive(false);
-        level2DestroyZones.SetActive(true);
-
-        // Configure the grid for the second level.
-        gridMovement.ConfigureGrid(level2Grid);
-
-        // Switch back to grid movement.
-        movementContext.UseGridMovement();
-        gridMovement.enabled = true;
-
-        // Keep the Level 2 camera active.
-        level1Camera.SetActive(false);
-        transitionCamera.SetActive(false);
-        level2Camera.SetActive(true);
-
-        // Reset the HUD for Level 2.
-        level2Progress.ResetFromSegment(0);
-    }
-
-    private void StartLevel2()
-    {
-        StartCoroutine(
-            StartLevel2Sequence()
-        );
-    }
-
-    private IEnumerator StartLevel2Sequence()
-    {
-        // The player cannot move during the countdown.
-        playerInputManager.enabled = false;
-
-        yield return countdownController.PlayCountdown();
-
-        // Enable player input.
-        playerInputManager.enabled = true;
-
-        // Start the Level 2 traffic pattern.
-        level2Traffic.StartPattern();
-    }
-
-
-    private void OnLevel2Completed()
-    {
-        if (level2Completed)
+        if (currentStage != null)
         {
-            return;
+            trafficCompleted = true;
         }
+    }
 
-        level2Completed = true;
-
-        // Prevent new player inputs.
-        playerInputManager.enabled = false;
-
-        // Trigger the existing HUD completion animations.
-        ActionsManager.Instance?.LevelCompleted();
+    private void OnTransitionCompleted()
+    {
+        if (currentStage != null &&
+            currentStage.Type == StageType.Transition)
+        {
+            routeCompleted = true;
+        }
     }
 
     #endregion

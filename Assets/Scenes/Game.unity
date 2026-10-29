@@ -2961,6 +2961,94 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
   m_PrefabInstance: {fileID: 1192103526}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1245670731
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1245670732}
+  - component: {fileID: 1245670733}
+  m_Layer: 0
+  m_Name: Transition1To2Stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1245670732
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245670731}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1247656781}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1245670733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245670731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7a1485742ab8c4bbd04b99aeac3c5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageDefinition
+  stageType: 1
+  gameplayState: 1
+  completesLevel: 1
+  traffic: {fileID: 132188034}
+  destroyZones: {fileID: 1858088169}
+  gridLayout: {fileID: 0}
+  transitionRoute: {fileID: 2069077529}
+  stageCamera: {fileID: 134670227}
+  levelProgress: {fileID: 1136840141}
+  progressSegmentIndex: 1
+--- !u!1 &1247656780
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1247656781}
+  m_Layer: 0
+  m_Name: Stages
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1247656781
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247656780}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.67721, y: 0.015, z: 0.38207}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1966830796}
+  - {fileID: 1245670732}
+  - {fileID: 1301207343}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1283462000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3022,6 +3110,60 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
+--- !u!1 &1301207342
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1301207343}
+  - component: {fileID: 1301207344}
+  m_Layer: 0
+  m_Name: Level2Stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1301207343
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301207342}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1247656781}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1301207344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301207342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7a1485742ab8c4bbd04b99aeac3c5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageDefinition
+  stageType: 0
+  gameplayState: 2
+  completesLevel: 1
+  traffic: {fileID: 1319634933}
+  destroyZones: {fileID: 857708780}
+  gridLayout: {fileID: 1438522274}
+  transitionRoute: {fileID: 0}
+  stageCamera: {fileID: 124971323}
+  levelProgress: {fileID: 708418646}
+  progressSegmentIndex: 0
 --- !u!1 &1319634931
 GameObject:
   m_ObjectHideFlags: 0
@@ -3560,22 +3702,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91a9621d144defb4ea996a1602701efb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelFlowManager
-  level1Traffic: {fileID: 888080655}
-  level1Progress: {fileID: 1136840141}
-  transition1To2Traffic: {fileID: 132188034}
-  transition1To2DestroyZones: {fileID: 1858088169}
-  transition1To2Route: {fileID: 2069077529}
-  level2DestroyZones: {fileID: 857708780}
-  level2Traffic: {fileID: 1319634933}
-  level2Progress: {fileID: 708418646}
-  level2Grid: {fileID: 1438522274}
+  stages:
+  - {fileID: 1966830797}
+  - {fileID: 1245670733}
+  - {fileID: 1301207344}
   movementContext: {fileID: 1150873728}
   gridMovement: {fileID: 1150873725}
   transitionMovement: {fileID: 1150873727}
   playerInputManager: {fileID: 1150873716}
-  level1Camera: {fileID: 1021694771}
-  transitionCamera: {fileID: 134670227}
-  level2Camera: {fileID: 124971323}
   countdownController: {fileID: 33898215}
   levelFlowSettings: {fileID: 11400000, guid: bdfc5a1dcfdc0df459921cc7efaa699a, type: 2}
   cinemachineBrain: {fileID: 330585548}
@@ -4878,6 +5012,60 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2069077530}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1966830795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1966830796}
+  - component: {fileID: 1966830797}
+  m_Layer: 0
+  m_Name: Level1Stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1966830796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966830795}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1247656781}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1966830797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966830795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7a1485742ab8c4bbd04b99aeac3c5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageDefinition
+  stageType: 0
+  gameplayState: 0
+  completesLevel: 0
+  traffic: {fileID: 888080655}
+  destroyZones: {fileID: 1492859}
+  gridLayout: {fileID: 1673243553}
+  transitionRoute: {fileID: 0}
+  stageCamera: {fileID: 1021694771}
+  levelProgress: {fileID: 1136840141}
+  progressSegmentIndex: 0
 --- !u!1 &2019176302
 GameObject:
   m_ObjectHideFlags: 0
@@ -5497,3 +5685,4 @@ SceneRoots:
   - {fileID: 1168050052}
   - {fileID: 435207833}
   - {fileID: 1362666997}
+  - {fileID: 1247656781}
