@@ -18,6 +18,15 @@ public class LevelProgressController : MonoBehaviour
         completedStepsBySegment =
             new Dictionary<TrafficPatternController, int>();
 
+    private bool isActive;
+
+    #endregion
+
+
+    #region Getters
+
+    public bool IsActive => isActive;
+
     #endregion
 
 
@@ -36,6 +45,7 @@ public class LevelProgressController : MonoBehaviour
     private void OnDisable()
     {
         UnsubscribeEvents();
+        isActive = false;
     }
 
     #endregion
@@ -89,6 +99,20 @@ public class LevelProgressController : MonoBehaviour
 
     #region Progress
 
+    public void Activate(int segmentIndex)
+    {
+        isActive = true;
+
+        levelHUD.Prepare(levelNumber);
+
+        ResetFromSegment(segmentIndex);
+    }
+
+    public void Deactivate()
+    {
+        isActive = false;
+    }
+
     public void ResetFromSegment(int segmentIndex)
     {
         for (int i = 0; i < trafficSegments.Count; i++)
@@ -106,7 +130,6 @@ public class LevelProgressController : MonoBehaviour
                     : 0;
         }
 
-        levelHUD.Prepare(levelNumber);
         UpdateHUD();
     }
 
@@ -115,7 +138,8 @@ public class LevelProgressController : MonoBehaviour
         int completedSteps,
         int totalSteps)
     {
-        if (!completedStepsBySegment.ContainsKey(segment))
+        if (!isActive ||
+            !completedStepsBySegment.ContainsKey(segment))
         {
             return;
         }
@@ -128,6 +152,11 @@ public class LevelProgressController : MonoBehaviour
 
     private void UpdateHUD()
     {
+        if (!isActive)
+        {
+            return;
+        }
+
         int totalSteps = 0;
         int completedSteps = 0;
 
@@ -152,7 +181,10 @@ public class LevelProgressController : MonoBehaviour
 
     public void HideLevelComplete()
     {
-        levelHUD.HideLevelComplete();
+        if (isActive)
+        {
+            levelHUD.HideLevelComplete();
+        }
     }
 
     #endregion

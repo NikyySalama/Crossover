@@ -38,6 +38,8 @@ public class LevelFlowManager : MonoBehaviour
 
     private StageDefinition currentStage;
 
+    private LevelProgressController activeLevelProgress;
+
     private bool trafficCompleted;
     private bool routeCompleted;
 
@@ -158,12 +160,6 @@ public class LevelFlowManager : MonoBehaviour
     {
         transitionMovement.TransitionCompleted +=
             OnTransitionCompleted;
-
-        foreach (StageDefinition stage in stages)
-        {
-            stage.Traffic.PatternCompleted +=
-                OnTrafficCompleted;
-        }
     }
 
     private void UnsubscribeEvents()
@@ -174,18 +170,11 @@ public class LevelFlowManager : MonoBehaviour
                 OnTransitionCompleted;
         }
 
-        if (stages == null)
+        if (currentStage != null &&
+            currentStage.Traffic != null)
         {
-            return;
-        }
-
-        foreach (StageDefinition stage in stages)
-        {
-            if (stage != null && stage.Traffic != null)
-            {
-                stage.Traffic.PatternCompleted -=
-                    OnTrafficCompleted;
-            }
+            currentStage.Traffic.PatternCompleted -=
+                OnTrafficCompleted;
         }
     }
 
@@ -238,11 +227,17 @@ public class LevelFlowManager : MonoBehaviour
 
             playerInputManager.enabled = true;
 
+            stage.Traffic.PatternCompleted +=
+                OnTrafficCompleted;
+
             stage.Traffic.StartPattern();
 
             yield return new WaitUntil(
                 () => trafficCompleted
             );
+
+            stage.Traffic.PatternCompleted -=
+                OnTrafficCompleted;
 
             playerInputManager.enabled = false;
 
@@ -254,6 +249,9 @@ public class LevelFlowManager : MonoBehaviour
         {
             playerInputManager.enabled = true;
 
+            stage.Traffic.PatternCompleted +=
+                OnTrafficCompleted;
+
             transitionMovement.StartTransition(
                 stage.Route
             );
@@ -264,6 +262,9 @@ public class LevelFlowManager : MonoBehaviour
                 () => trafficCompleted && routeCompleted
             );
 
+            stage.Traffic.PatternCompleted -=
+                OnTrafficCompleted;
+
             playerInputManager.enabled = false;
         }
     }
@@ -272,6 +273,7 @@ public class LevelFlowManager : MonoBehaviour
 
 
     #region Stage Preparation
+
 
     private void PrepareStage(
         StageDefinition stage,
@@ -295,9 +297,34 @@ public class LevelFlowManager : MonoBehaviour
             PrepareTransition();
         }
 
-        stage.LevelProgress.ResetFromSegment(
-            stage.ProgressSegmentIndex
-        );
+        ConfigureLevelProgress(stage);
+    }
+
+    private void ConfigureLevelProgress(
+        StageDefinition stage)
+    {
+        LevelProgressController nextProgress =
+            stage.LevelProgress;
+
+        if (activeLevelProgress != nextProgress)
+        {
+            if (activeLevelProgress != null)
+            {
+                activeLevelProgress.Deactivate();
+            }
+
+            activeLevelProgress = nextProgress;
+
+            activeLevelProgress.Activate(
+                stage.ProgressSegmentIndex
+            );
+        }
+        else
+        {
+            activeLevelProgress.ResetFromSegment(
+                stage.ProgressSegmentIndex
+            );
+        }
     }
 
     private void PrepareIntersection(
