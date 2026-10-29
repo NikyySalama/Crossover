@@ -21,6 +21,9 @@ public class AudioManager : MonoBehaviour
     private const string MUSIC_VOLUME_PREF = "MusicVolume";
     private const string SFX_VOLUME_PREF = "SFXVolume";
 
+    private const float MIN_NORMALIZED_VOLUME = 0.0001f;
+    private const float GAME_MUSIC_FIRST_CLIP_PROGRESS = 0.5f;
+
     #endregion
 
 
@@ -327,9 +330,8 @@ public class AudioManager : MonoBehaviour
         );
     }
 
-    private void ApplyMixerVolume(
-    string mixerParameter,
-    float volume)
+
+    private void ApplyMixerVolume( string mixerParameter, float volume)
     {
         float normalizedVolume =
             Mathf.Clamp01(volume);
@@ -338,7 +340,7 @@ public class AudioManager : MonoBehaviour
             Mathf.Log10(
                 Mathf.Max(
                     normalizedVolume,
-                    0.0001f
+                    MIN_NORMALIZED_VOLUME
                 )
             ) * 20f;
 
@@ -366,6 +368,7 @@ public class AudioManager : MonoBehaviour
         );
     }
 
+
     public IEnumerator LoadGameMusicAsync()
     {
         IsGameMusicReady = false;
@@ -382,7 +385,7 @@ public class AudioManager : MonoBehaviour
         if (gameMusic == null)
             yield break;
 
-        MusicLoadingProgress = 0.5f;
+        MusicLoadingProgress = GAME_MUSIC_FIRST_CLIP_PROGRESS;
 
         if (gameOverMusic == null)
         {

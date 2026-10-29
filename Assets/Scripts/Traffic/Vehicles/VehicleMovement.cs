@@ -3,6 +3,12 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class VehicleMovement : MonoBehaviour
 {
+    #region Constants
+
+    private const float DETECTION_GIZMO_RADIUS = 0.08f;
+
+    #endregion
+
     #region Properties
 
     [SerializeField]
@@ -82,7 +88,7 @@ public class VehicleMovement : MonoBehaviour
 
         Gizmos.DrawSphere(
             carDetectionOrigin.position,
-            0.08f
+            DETECTION_GIZMO_RADIUS
         );
 
         Gizmos.DrawRay(
@@ -95,7 +101,7 @@ public class VehicleMovement : MonoBehaviour
             carDetectionOrigin.position +
             carDetectionOrigin.forward *
             carDetectionDistance,
-            0.08f
+            DETECTION_GIZMO_RADIUS
         );
     }
 

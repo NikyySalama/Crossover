@@ -6,6 +6,15 @@ using UnityEngine.UI;
 
 public class LoadingController : MonoBehaviour
 {
+    #region Constants
+
+    private const float AUDIO_LOADING_WEIGHT = 0.5f;
+    private const float SCENE_LOADING_WEIGHT = 1f - AUDIO_LOADING_WEIGHT;
+
+    private const float SCENE_READY_PROGRESS = 0.9f;
+
+    #endregion
+
     #region Properties
 
     [SerializeField]
@@ -68,14 +77,15 @@ public class LoadingController : MonoBehaviour
                 yield break;
             }
 
-            // Primera mitad de la barra: música.
+            // First phase: music loading.
             IEnumerator audioLoading =
                 audioManager.LoadGameMusicAsync();
 
             while (audioLoading.MoveNext())
             {
                 UpdateProgress(
-                    audioManager.MusicLoadingProgress * 0.5f
+                    audioManager.MusicLoadingProgress *
+                    AUDIO_LOADING_WEIGHT
                 );
 
                 yield return audioLoading.Current;
@@ -88,21 +98,25 @@ public class LoadingController : MonoBehaviour
             }
         }
 
-        UpdateProgress(0.5f);
+        UpdateProgress(AUDIO_LOADING_WEIGHT);
 
-        // Segunda mitad de la barra: escena.
+        // Second phase: scene loading.
         AsyncOperation operation =
             SceneManager.LoadSceneAsync(targetScene);
 
         operation.allowSceneActivation = false;
 
-        while (operation.progress < 0.9f)
+        while (operation.progress < SCENE_READY_PROGRESS)
         {
             float sceneProgress =
-                Mathf.Clamp01(operation.progress / 0.9f);
+                Mathf.Clamp01(
+                    operation.progress /
+                    SCENE_READY_PROGRESS
+                );
 
             UpdateProgress(
-                0.5f + sceneProgress * 0.5f
+                AUDIO_LOADING_WEIGHT +
+                sceneProgress * SCENE_LOADING_WEIGHT
             );
 
             yield return null;

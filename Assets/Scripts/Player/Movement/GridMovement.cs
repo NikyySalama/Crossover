@@ -200,7 +200,8 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
             new Vector2(targetPosition.x, targetPosition.z)
         );
 
-        return distance < 0.01f;
+        return distance <
+            player.Stats.GridArrivalTolerance;
     }
 
     #endregion

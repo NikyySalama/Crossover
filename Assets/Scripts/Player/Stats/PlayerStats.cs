@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -13,8 +14,12 @@ public class PlayerStats : ScriptableObject
     [SerializeField]
     private float gridMoveSpeed = 5f;
 
+    [Min(0f)]
+    [SerializeField]
+    private float gridArrivalTolerance = 0.01f;
+
     #endregion
-    
+
 
     #region Transition Movement
 
@@ -47,18 +52,29 @@ public class PlayerStats : ScriptableObject
     [SerializeField]
     private int maxLives = 3;
 
+    [Min(0f)]
+    [SerializeField]
+    private float invulnerabilityDuration = 1.5f;
+
+    [Min(0.01f)]
+    [SerializeField]
+    private float blinkInterval = 0.12f;
+
     #endregion
 
 
     #region Getters
 
     public float GridMoveSpeed => gridMoveSpeed;
+    public float GridArrivalTolerance => gridArrivalTolerance;
     public float TransitionForwardSpeed => transitionForwardSpeed;
     public float TransitionLaneOffset => transitionLaneOffset;
     public float TransitionLaneChangeSpeed => transitionLaneChangeSpeed;
     public float JumpHeight => jumpHeight;
     public float JumpDuration => jumpDuration;
     public int MaxLives => maxLives;
+    public float InvulnerabilityDuration => invulnerabilityDuration;
+    public float BlinkInterval => blinkInterval;
 
     #endregion
 }

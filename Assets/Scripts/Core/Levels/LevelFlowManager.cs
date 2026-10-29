@@ -75,7 +75,7 @@ public class LevelFlowManager : MonoBehaviour
 
     [Header("Level Completion")]
     [SerializeField]
-    private float levelCompleteDuration = 2f;
+    private LevelFlowSettings levelFlowSettings;
 
     [Header("Cinemachine")]
     [SerializeField]
@@ -274,7 +274,9 @@ public class LevelFlowManager : MonoBehaviour
     private IEnumerator CompleteLevel1Sequence()
     {
         // Wait while LEVEL COMPLETE is displayed.
-        yield return new WaitForSeconds(levelCompleteDuration);
+        yield return new WaitForSeconds(
+            levelFlowSettings.LevelCompleteDuration
+        );
 
         // Hide completion panel.
         level1Progress.HideLevelComplete();

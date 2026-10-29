@@ -9,14 +9,20 @@ public class CountdownController : MonoBehaviour
     [SerializeField]
     private TMP_Text countdownText;
 
+    [Header("Countdown")]
+    [Min(1)]
+    [SerializeField]
+    private int startNumber = 3;
+
+    [Min(0f)]
     [SerializeField]
     private float numberDuration = 0.7f;
 
+    [Min(0f)]
     [SerializeField]
     private float goDuration = 0.5f;
 
     #endregion
-
 
     #region Unity Methods
 
@@ -30,13 +36,17 @@ public class CountdownController : MonoBehaviour
 
     #region Countdown
 
+
     public IEnumerator PlayCountdown()
     {
         gameObject.SetActive(true);
 
-        yield return ShowValue("3");
-        yield return ShowValue("2");
-        yield return ShowValue("1");
+        for (int number = startNumber; number > 0; number--)
+        {
+            yield return ShowValue(
+                number.ToString()
+            );
+        }
 
         countdownText.text = "...";
 

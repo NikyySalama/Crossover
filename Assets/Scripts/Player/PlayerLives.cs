@@ -10,12 +10,6 @@ public class PlayerLives : MonoBehaviour
     [SerializeField]
     private Transform visualRoot;
 
-    [SerializeField]
-    private float invulnerabilityDuration = 1.5f;
-
-    [SerializeField]
-    private float blinkInterval = 0.12f;
-
     private Player player;
     private Renderer[] renderers;
 
@@ -23,11 +17,7 @@ public class PlayerLives : MonoBehaviour
 
     public int CurrentLives { get; private set; }
 
-    public int MaxLives =>
-        player != null &&
-        player.Stats != null
-            ? player.Stats.MaxLives
-            : 3;
+    public int MaxLives => player.Stats.MaxLives;
 
     public bool IsInvulnerable { get; private set; }
 
@@ -39,6 +29,17 @@ public class PlayerLives : MonoBehaviour
     private void Awake()
     {
         player = GetComponent<Player>();
+
+        if (player.Stats == null)
+        {
+            Debug.LogError(
+                "PlayerLives requires PlayerStats.",
+                this
+            );
+
+            enabled = false;
+            return;
+        }
 
         if (visualRoot == null)
         {
@@ -102,17 +103,17 @@ public class PlayerLives : MonoBehaviour
         bool isVisible = false;
 
         while (elapsedTime <
-               invulnerabilityDuration)
+               player.Stats.InvulnerabilityDuration)
         {
             SetVisible(isVisible);
 
             isVisible = !isVisible;
 
             yield return new WaitForSeconds(
-                blinkInterval
+                player.Stats.BlinkInterval
             );
 
-            elapsedTime += blinkInterval;
+            elapsedTime += player.Stats.BlinkInterval;
         }
 
         SetVisible(true);

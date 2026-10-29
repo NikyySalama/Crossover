@@ -14,8 +14,17 @@ public class LivesHUD : MonoBehaviour
     private Image[] lifeIcons;
 
     [Header("Life Loss Animation")]
+    [Min(0.01f)]
     [SerializeField]
     private float shrinkDuration = 0.35f;
+
+    [Min(1f)]
+    [SerializeField]
+    private float growScaleMultiplier = 1.3f;
+
+    [Range(0.01f, 0.99f)]
+    [SerializeField]
+    private float growDurationRatio = 0.5f;
 
     private int displayedLives = -1;
     private Coroutine[] shrinkCoroutines;
@@ -172,10 +181,12 @@ public class LivesHUD : MonoBehaviour
         RectTransform rectTransform = icon.rectTransform;
 
         Vector3 initialScale = rectTransform.localScale;
-        Vector3 enlargedScale = initialScale * 1.3f;
 
-        float growDuration = shrinkDuration * 0.5f;
-        float shrinkPhaseDuration = shrinkDuration * 0.5f;
+        Vector3 enlargedScale = initialScale * growScaleMultiplier;
+
+        float growDuration = shrinkDuration * growDurationRatio;
+
+        float shrinkPhaseDuration = shrinkDuration - growDuration;
 
         float elapsed = 0f;
 

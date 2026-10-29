@@ -6,6 +6,12 @@ using UnityEngine;
 [RequireComponent(typeof(Player))]
 public class TransitionMovement : MonoBehaviour, IPlayerMovement
 {
+    #region Constants
+
+    private const float MIN_SQR_DIRECTION_MAGNITUDE = 0.001f;
+
+    #endregion
+
     #region Enums
 
     private enum Lane
@@ -357,7 +363,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     {
         Vector3 forward = GetCurrentDirection();
 
-        if (forward.sqrMagnitude < 0.001f)
+        if (forward.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE)
         {
             forward = transform.forward;
         }
@@ -398,7 +404,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
         direction.y = 0f;
 
-        return direction.sqrMagnitude < 0.001f
+        return direction.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE
             ? transform.forward
             : direction.normalized;
     }
@@ -426,7 +432,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
         Vector3 forward = GetCurrentDirection();
 
-        if (forward.sqrMagnitude < 0.001f)
+        if (forward.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE)
         {
             forward = transform.forward;
         }
@@ -453,7 +459,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     {
         if (!isActive ||
             characterVisual == null ||
-            forward.sqrMagnitude < 0.001f)
+            forward.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE)
         {
             return;
         }
