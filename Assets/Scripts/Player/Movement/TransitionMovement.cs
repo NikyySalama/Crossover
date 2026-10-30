@@ -1,17 +1,11 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Player))]
+[RequireComponent(typeof(TransitionPathFollower))]
 public class TransitionMovement : MonoBehaviour, IPlayerMovement
 {
-    #region Constants
-
-    private const float MIN_SQR_DIRECTION_MAGNITUDE = 0.001f;
-
-    #endregion
-
     #region Enums
 
     private enum Lane
@@ -23,37 +17,26 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     #endregion
 
 
+    #region Constants
+
+    private const float MIN_SQR_DIRECTION_MAGNITUDE = 0.001f;
+
+    #endregion
+
+
     #region Properties
 
-    [Header("Visual")]
+    [Header("Orientation")]
     [SerializeField]
-    private Transform characterVisual;
-
-    [SerializeField]
-    private float visualRotationOffsetY = 90f;
+    private CharacterOrientationController orientationController;
 
     [Header("Camera Target")]
     [SerializeField]
-    private Transform cameraTarget;
-
-    [SerializeField]
-    private float cameraTargetHeight = 1f;
-
-    [SerializeField]
-    private float cameraLookAhead = 1.5f;
-
-    [Header("Path")]
-    [SerializeField]
-    private float waypointReachDistance = 0.1f;
+    private TransitionCameraTargetController cameraTargetController;
 
     private Rigidbody rb;
     private Player player;
-
-    private Quaternion originalVisualRotation;
-
-    private IReadOnlyList<Transform> waypoints;
-    private int targetWaypointIndex;
-    private Vector3 pathPosition;
+    private TransitionPathFollower pathFollower;
 
     private float currentLateralOffset;
     private float targetLateralOffset;
@@ -67,7 +50,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     #endregion
 
 
-    #region Public Properties
+    #region Getters
 
     public bool IsBusy =>
         isJumping ||
@@ -96,11 +79,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     {
         rb = GetComponent<Rigidbody>();
         player = GetComponent<Player>();
-
-        if (characterVisual != null)
-        {
-            originalVisualRotation = characterVisual.localRotation;
-        }
+        pathFollower = GetComponent<TransitionPathFollower>();
     }
 
     private void FixedUpdate()
@@ -119,10 +98,17 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     private void LateUpdate()
     {
-        if (isActive)
+        if (!isActive ||
+            cameraTargetController == null)
         {
-            UpdateCameraTarget();
+            return;
         }
+
+        cameraTargetController.UpdateCameraTarget(
+            pathFollower.PathPosition,
+            GetCurrentDirection(),
+            transform.forward
+        );
     }
 
     #endregion
@@ -132,17 +118,11 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     public void StartTransition(TransitionRoute route)
     {
-        if (!IsValidRoute(route))
+        if (!pathFollower.Initialize(route))
         {
-            Debug.LogWarning(
-                "Transition route needs at least 2 waypoints."
-            );
             return;
         }
 
-        waypoints = route.Waypoints;
-        pathPosition = waypoints[0].position;
-        targetWaypointIndex = 1;
         groundY = rb.position.y;
 
         SetInitialLane();
@@ -151,23 +131,24 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
         isActive = true;
 
         ApplyPosition(0f);
-        UpdateCameraTarget();
-    }
 
-    private bool IsValidRoute(TransitionRoute route)
-    {
-        return route != null &&
-               route.Waypoints != null &&
-               route.Waypoints.Count >= 2;
+        if (cameraTargetController != null)
+        {
+            cameraTargetController.UpdateCameraTarget(
+                pathFollower.PathPosition,
+                GetCurrentDirection(),
+                transform.forward
+            );
+        }
     }
 
     private void FinishTransition()
     {
         isActive = false;
 
-        if (characterVisual != null)
+        if (orientationController != null)
         {
-            characterVisual.localRotation = originalVisualRotation;
+            orientationController.RestoreOriginalRotation();
         }
 
         TransitionCompleted?.Invoke();
@@ -221,7 +202,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
         Vector3 right = GetRightDirection(forward);
 
         Vector3 playerOffset =
-            rb.position - pathPosition;
+            rb.position - pathFollower.PathPosition;
 
         float signedOffset = Vector3.Dot(
             playerOffset,
@@ -234,8 +215,10 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
                 : Lane.Left;
 
         currentLane = initialLane;
+
         currentLateralOffset =
             GetLaneOffset(initialLane);
+
         targetLateralOffset =
             currentLateralOffset;
     }
@@ -247,33 +230,14 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     private void MoveAlongPath()
     {
-        if (targetWaypointIndex >= waypoints.Count)
-        {
-            return;
-        }
-
-        Vector3 targetPosition =
-            waypoints[targetWaypointIndex].position;
-
-        pathPosition = Vector3.MoveTowards(
-            pathPosition,
-            targetPosition,
+        float distance =
             player.Stats.TransitionForwardSpeed *
-            Time.fixedDeltaTime
-        );
+            Time.fixedDeltaTime;
 
-        if (Vector3.Distance(
-                pathPosition,
-                targetPosition
-            ) > waypointReachDistance)
-        {
-            return;
-        }
+        bool completed =
+            pathFollower.MoveAlongPath(distance);
 
-        pathPosition = targetPosition;
-        targetWaypointIndex++;
-
-        if (targetWaypointIndex >= waypoints.Count)
+        if (completed)
         {
             FinishTransition();
         }
@@ -363,7 +327,8 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     {
         Vector3 forward = GetCurrentDirection();
 
-        if (forward.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE)
+        if (forward.sqrMagnitude <
+            MIN_SQR_DIRECTION_MAGNITUDE)
         {
             forward = transform.forward;
         }
@@ -371,42 +336,24 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
         Vector3 right = GetRightDirection(forward);
 
         Vector3 newPosition =
-            pathPosition +
+            pathFollower.PathPosition +
             right * currentLateralOffset;
 
         newPosition.y = groundY + jumpOffset;
 
         rb.MovePosition(newPosition);
-        UpdateVisualRotation(forward);
+
+        if (isActive && orientationController != null)
+        {
+            orientationController.UpdateOrientation(forward);
+        }
     }
 
     private Vector3 GetCurrentDirection()
     {
-        if (waypoints == null ||
-            waypoints.Count < 2)
-        {
-            return transform.forward;
-        }
-
-        if (targetWaypointIndex >= waypoints.Count)
-        {
-            Vector3 finalDirection =
-                waypoints[waypoints.Count - 1].position -
-                waypoints[waypoints.Count - 2].position;
-
-            finalDirection.y = 0f;
-            return finalDirection.normalized;
-        }
-
-        Vector3 direction =
-            waypoints[targetWaypointIndex].position -
-            pathPosition;
-
-        direction.y = 0f;
-
-        return direction.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE
-            ? transform.forward
-            : direction.normalized;
+        return pathFollower.GetCurrentDirection(
+            transform.forward
+        );
     }
 
     private Vector3 GetRightDirection(
@@ -416,57 +363,6 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
             Vector3.up,
             forward
         ).normalized;
-    }
-
-    #endregion
-
-
-    #region Camera
-
-    private void UpdateCameraTarget()
-    {
-        if (cameraTarget == null)
-        {
-            return;
-        }
-
-        Vector3 forward = GetCurrentDirection();
-
-        if (forward.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE)
-        {
-            forward = transform.forward;
-        }
-
-        cameraTarget.position =
-            pathPosition +
-            forward * cameraLookAhead +
-            Vector3.up * cameraTargetHeight;
-
-        cameraTarget.rotation =
-            Quaternion.LookRotation(
-                forward,
-                Vector3.up
-            );
-    }
-
-    #endregion
-
-
-    #region Visual
-
-
-    private void UpdateVisualRotation(Vector3 forward)
-    {
-        if (!isActive ||
-            characterVisual == null ||
-            forward.sqrMagnitude < MIN_SQR_DIRECTION_MAGNITUDE)
-        {
-            return;
-        }
-
-        characterVisual.rotation =
-            Quaternion.LookRotation(forward, Vector3.up) *
-            Quaternion.Euler(0f, visualRotationOffsetY, 0f);
     }
 
     #endregion
