@@ -14,6 +14,7 @@
 !/[Aa]ssets/**/*.meta
 
 # IDE / Visual Studio
+/.idea/
 .vs/
 .gradle/
 ExportedObj/
@@ -45,3 +46,10 @@ sysinfo.txt
 *.apk
 *.aab
 *.unitypackage
+
+# Local review artifacts
+/.*-review/
+
+# Personal class materials
+/Assets/1.Clases/
+/Assets/1.Clases.meta
