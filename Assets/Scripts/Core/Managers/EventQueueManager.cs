@@ -69,6 +69,11 @@ public class EventQueueManager : MonoBehaviour
         }
     }
 
+    public void ClearMovementCommands()
+    {
+        movementCommands.Clear();
+    }
+
     #endregion
 
 

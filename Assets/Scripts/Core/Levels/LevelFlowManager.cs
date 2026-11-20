@@ -240,6 +240,7 @@ public class LevelFlowManager : MonoBehaviour
                 OnTrafficCompleted;
 
             playerInputManager.enabled = false;
+            EventQueueManager.Instance?.ClearMovementCommands();
 
             yield return new WaitUntil(
                 () => !gridMovement.IsBusy
@@ -266,6 +267,7 @@ public class LevelFlowManager : MonoBehaviour
                 OnTrafficCompleted;
 
             playerInputManager.enabled = false;
+            EventQueueManager.Instance?.ClearMovementCommands();
         }
     }
 

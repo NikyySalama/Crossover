@@ -93,6 +93,13 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
         UpdateLaneMovement();
 
         float jumpOffset = UpdateJump();
+
+        if (pathFollower.IsCompleted && !IsBusy)
+        {
+            FinishTransition();
+            return;
+        }
+
         ApplyPosition(jumpOffset);
     }
 
@@ -144,11 +151,25 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     private void FinishTransition()
     {
+        currentLateralOffset = targetLateralOffset;
+        ResetJump();
+
+        // Commit the grounded endpoint before notifying the next movement mode.
+        ApplyPosition(0f, true);
         isActive = false;
 
         if (orientationController != null)
         {
             orientationController.RestoreOriginalRotation();
+        }
+
+        if (cameraTargetController != null)
+        {
+            cameraTargetController.UpdateCameraTarget(
+                pathFollower.PathPosition,
+                GetCurrentDirection(),
+                transform.forward
+            );
         }
 
         TransitionCompleted?.Invoke();
@@ -161,7 +182,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     public void Move(GridDirection direction)
     {
-        if (!isActive)
+        if (!isActive || pathFollower.IsCompleted)
         {
             return;
         }
@@ -180,7 +201,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     public void Jump()
     {
-        if (!isActive || isJumping)
+        if (!isActive || pathFollower.IsCompleted || isJumping)
         {
             return;
         }
@@ -234,13 +255,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
             player.Stats.TransitionForwardSpeed *
             Time.fixedDeltaTime;
 
-        bool completed =
-            pathFollower.MoveAlongPath(distance);
-
-        if (completed)
-        {
-            FinishTransition();
-        }
+        pathFollower.MoveAlongPath(distance);
     }
 
     #endregion
@@ -323,7 +338,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     #region Position
 
-    private void ApplyPosition(float jumpOffset)
+    private void ApplyPosition(float jumpOffset, bool snap = false)
     {
         Vector3 forward = GetCurrentDirection();
 
@@ -341,7 +356,14 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
         newPosition.y = groundY + jumpOffset;
 
-        rb.MovePosition(newPosition);
+        if (snap)
+        {
+            rb.position = newPosition;
+        }
+        else
+        {
+            rb.MovePosition(newPosition);
+        }
 
         if (isActive && orientationController != null)
         {

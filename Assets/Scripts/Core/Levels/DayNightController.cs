@@ -1,8 +1,17 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 public class DayNightController : MonoBehaviour
 {
+    public static DayNightController Instance { get; private set; }
+
+    public static event Action<DayNightController> InstanceChanged;
+
+    public event Action<float> NightAmountChanged;
+
+    public float NightAmount { get; private set; }
+
     #region Properties
 
     [Header("Skybox")]
@@ -68,6 +77,19 @@ public class DayNightController : MonoBehaviour
 
     #region Unity Methods
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+        InstanceChanged = null;
+    }
+
+    private void OnEnable()
+    {
+        Instance = this;
+        InstanceChanged?.Invoke(this);
+    }
+
     private void Start()
     {
         if (transitionMovement != null)
@@ -126,6 +148,11 @@ public class DayNightController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (!initialized)
+        {
+            return;
+        }
+
         switch (GameSession.CurrentState)
         {
             case GameplayState.Transition2To3:
@@ -140,6 +167,14 @@ public class DayNightController : MonoBehaviour
 
     private void OnDisable()
     {
+        SetNightAmount(0f);
+
+        if (Instance == this)
+        {
+            Instance = null;
+            InstanceChanged?.Invoke(null);
+        }
+
         if (!initialized || runtimeSkybox == null)
         {
             return;
@@ -261,6 +296,20 @@ public class DayNightController : MonoBehaviour
         RenderSettings.ambientProbe = ambientProbe;
         RenderSettings.fogColor = Color.Lerp(dayFogColor, nightFogColor, blend);
         RenderSettings.reflectionIntensity = dayReflectionIntensity * Mathf.Lerp(1f, nightReflectionMultiplier, blend);
+        SetNightAmount(blend);
+    }
+
+    private void SetNightAmount(float amount)
+    {
+        amount = Mathf.Clamp01(amount);
+
+        if (Mathf.Approximately(NightAmount, amount))
+        {
+            return;
+        }
+
+        NightAmount = amount;
+        NightAmountChanged?.Invoke(amount);
     }
 
     #endregion
