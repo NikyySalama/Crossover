@@ -115,8 +115,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
 
     public void Move(GridDirection direction)
     {
-        if (isMoving ||
-            !TryUpdateGridIndex(direction))
+        if (!TryUpdateGridIndex(direction))
         {
             return;
         }
