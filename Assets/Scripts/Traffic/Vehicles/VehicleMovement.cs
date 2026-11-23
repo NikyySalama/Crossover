@@ -6,6 +6,7 @@ public class VehicleMovement : MonoBehaviour
     #region Constants
 
     private const float DETECTION_GIZMO_RADIUS = 0.08f;
+    private const float EXIT_VISIBILITY_MARGIN = 2f;
 
     #endregion
 
@@ -25,6 +26,11 @@ public class VehicleMovement : MonoBehaviour
 
     private Rigidbody rb;
 
+    private bool isRetiring;
+    private Camera exitCamera;
+    private Renderer[] exitRenderers;
+    private Plane[] exitFrustum;
+
     #endregion
 
 
@@ -38,7 +44,7 @@ public class VehicleMovement : MonoBehaviour
     private void FixedUpdate()
     {
         if (stats == null ||
-            IsCarAhead())
+            (!isRetiring && IsCarAhead()))
         {
             return;
         }
@@ -51,6 +57,67 @@ public class VehicleMovement : MonoBehaviour
         rb.MovePosition(
             rb.position + movement
         );
+    }
+
+    private void LateUpdate()
+    {
+        if (isRetiring && IsOutsideExitCamera())
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    #endregion
+
+
+    #region Exit Cleanup
+
+    public void Retire()
+    {
+        if (isRetiring)
+        {
+            return;
+        }
+
+        isRetiring = true;
+        exitCamera = Camera.main;
+        exitRenderers = GetComponentsInChildren<Renderer>(true);
+        exitFrustum = new Plane[6];
+
+        // Traffic keeps moving visually after the route ends, without affecting play.
+        foreach (Collider vehicleCollider in GetComponentsInChildren<Collider>(true))
+        {
+            vehicleCollider.enabled = false;
+        }
+    }
+
+    private bool IsOutsideExitCamera()
+    {
+        if (exitCamera == null)
+        {
+            return true;
+        }
+
+        GeometryUtility.CalculateFrustumPlanes(exitCamera, exitFrustum);
+
+        foreach (Renderer vehicleRenderer in exitRenderers)
+        {
+            if (vehicleRenderer == null || !vehicleRenderer.enabled ||
+                !vehicleRenderer.gameObject.activeInHierarchy)
+            {
+                continue;
+            }
+
+            Bounds bounds = vehicleRenderer.bounds;
+            bounds.Expand(EXIT_VISIBILITY_MARGIN * 2f);
+
+            if (GeometryUtility.TestPlanesAABB(exitFrustum, bounds))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     #endregion

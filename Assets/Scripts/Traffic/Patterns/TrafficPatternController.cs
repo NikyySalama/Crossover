@@ -132,7 +132,7 @@ public class TrafficPatternController : MonoBehaviour
         patternCoroutine = null;
     }
 
-    public void StopAndClearPattern()
+    public void StopAndRetirePattern()
     {
         StopPattern();
 
@@ -140,7 +140,16 @@ public class TrafficPatternController : MonoBehaviour
         {
             if (vehicle != null)
             {
-                Destroy(vehicle);
+                VehicleMovement movement = vehicle.GetComponent<VehicleMovement>();
+
+                if (movement != null)
+                {
+                    movement.Retire();
+                }
+                else
+                {
+                    Destroy(vehicle);
+                }
             }
         }
 

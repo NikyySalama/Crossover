@@ -266,7 +266,7 @@ public class LevelFlowManager : MonoBehaviour
 
             // Reaching the route endpoint completes the transition.
             // Remaining vehicles belong to the stretch the player has left.
-            stage.Traffic.StopAndClearPattern();
+            stage.Traffic.StopAndRetirePattern();
 
             playerInputManager.enabled = false;
             EventQueueManager.Instance?.ClearMovementCommands();
