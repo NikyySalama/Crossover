@@ -33,7 +33,7 @@ public class VehicleSpawner : MonoBehaviour
         );
     }
 
-    public void Spawn(VehicleType vehicleType)
+    public GameObject Spawn(VehicleType vehicleType)
     {
         GameObject vehiclePrefab =
             vehicleCatalog.GetPrefab(
@@ -42,10 +42,10 @@ public class VehicleSpawner : MonoBehaviour
 
         if (vehiclePrefab == null)
         {
-            return;
+            return null;
         }
 
-        Instantiate(
+        return Instantiate(
             vehiclePrefab,
             transform.position,
             transform.rotation
@@ -60,9 +60,7 @@ public class VehicleSpawner : MonoBehaviour
             return false;
         }
 
-        Spawn(vehicleType);
-
-        return true;
+        return Spawn(vehicleType) != null;
     }
 
     #endregion

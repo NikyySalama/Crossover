@@ -254,9 +254,6 @@ public class LevelFlowManager : MonoBehaviour
         {
             playerInputManager.enabled = true;
 
-            stage.Traffic.PatternCompleted +=
-                OnTrafficCompleted;
-
             transitionMovement.StartTransition(
                 stage.Route
             );
@@ -264,11 +261,12 @@ public class LevelFlowManager : MonoBehaviour
             stage.Traffic.StartPattern();
 
             yield return new WaitUntil(
-                () => trafficCompleted && routeCompleted
+                () => routeCompleted
             );
 
-            stage.Traffic.PatternCompleted -=
-                OnTrafficCompleted;
+            // Reaching the route endpoint completes the transition.
+            // Remaining vehicles belong to the stretch the player has left.
+            stage.Traffic.StopAndClearPattern();
 
             playerInputManager.enabled = false;
             EventQueueManager.Instance?.ClearMovementCommands();

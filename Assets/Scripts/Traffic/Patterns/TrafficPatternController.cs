@@ -22,6 +22,9 @@ public class TrafficPatternController : MonoBehaviour
 
     private Coroutine patternCoroutine;
 
+    private readonly List<GameObject> spawnedVehicles =
+        new List<GameObject>();
+
     public int CompletedSteps { get; private set; }
 
     public int TotalSteps =>
@@ -129,6 +132,21 @@ public class TrafficPatternController : MonoBehaviour
         patternCoroutine = null;
     }
 
+    public void StopAndClearPattern()
+    {
+        StopPattern();
+
+        foreach (GameObject vehicle in spawnedVehicles)
+        {
+            if (vehicle != null)
+            {
+                Destroy(vehicle);
+            }
+        }
+
+        spawnedVehicles.Clear();
+    }
+
     private IEnumerator PlayPattern()
     {
         for (int repetition = 0;
@@ -147,6 +165,10 @@ public class TrafficPatternController : MonoBehaviour
                 NotifyProgressChanged();
             }
         }
+
+        // Repetitions keep their normal rhythm. Drain traffic only at the end,
+        // while the current stage's destroy zones and player controls are active.
+        yield return new WaitUntil(() => !HasActiveVehicles());
 
         patternCoroutine = null;
         PatternCompleted?.Invoke();
@@ -189,10 +211,21 @@ public class TrafficPatternController : MonoBehaviour
         foreach (PendingVehicleSpawn pendingSpawn
                  in pendingSpawns)
         {
-            pendingSpawn.Spawner.Spawn(
+            GameObject vehicle = pendingSpawn.Spawner.Spawn(
                 pendingSpawn.VehicleType
             );
+
+            if (vehicle != null)
+            {
+                spawnedVehicles.Add(vehicle);
+            }
         }
+    }
+
+    private bool HasActiveVehicles()
+    {
+        spawnedVehicles.RemoveAll(vehicle => vehicle == null);
+        return spawnedVehicles.Count > 0;
     }
 
     private void NotifyProgressChanged()
