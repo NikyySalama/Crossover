@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 7372524992344570352}
   - component: {fileID: 7050212885188070469}
   - component: {fileID: 1556011429981680290}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Truck
   m_TagString: Untagged
   m_Icon: {fileID: 0}

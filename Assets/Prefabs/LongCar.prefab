@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6771412713505976603}
   - component: {fileID: 7603767360510946103}
   - component: {fileID: 1949894093345716165}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LongCar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
