@@ -544,33 +544,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3952860104122843514, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6510042654712882999}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}
 --- !u!1 &721132514956527365 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3952860104122843514, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}
   m_PrefabInstance: {fileID: 4384988031551637119}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6510042654712882999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 721132514956527365}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 376f6ac83c2d8d34eb0a82d78f5c1f25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrafficLightController
-  initialState: 0
-  yellowDuration: 1
-  redLight: {fileID: 6616498296345197091}
-  yellowLight: {fileID: 1302887916672058653}
-  greenLight: {fileID: 2933282127510152415}
 --- !u!1 &1302887916672058653 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3372724198275973986, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}
@@ -799,10 +779,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3952860104122843514, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2298881205506289309}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}
 --- !u!4 &3020467034154958580 stripped
 Transform:
@@ -824,23 +801,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3952860104122843514, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}
   m_PrefabInstance: {fileID: 6005278839996496225}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2298881205506289309
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7317337963806291995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 376f6ac83c2d8d34eb0a82d78f5c1f25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrafficLightController
-  initialState: 0
-  yellowDuration: 1
-  redLight: {fileID: 3773757060931470653}
-  yellowLight: {fileID: 9050365532845619715}
-  greenLight: {fileID: 5132008617593936833}
 --- !u!1 &9050365532845619715 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3372724198275973986, guid: bbe2514be18a38a43abe5964b9c8650a, type: 3}

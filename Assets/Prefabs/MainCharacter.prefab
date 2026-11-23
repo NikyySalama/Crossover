@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 4057003399517828882}
   - component: {fileID: 2980604068213685341}
   - component: {fileID: 2988626241466253759}
+  - component: {fileID: 5149376849201456217}
   m_Layer: 0
   m_Name: MainCharacter
   m_TagString: Untagged
@@ -26,6 +27,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5149376849201456217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8692168823561030640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 868a894a1fc9ebb4aa2b3ba189ce5f64, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TransitionPathFollower
+  waypointReachDistance: 0.1
 --- !u!4 &1794904870735120304
 Transform:
   m_ObjectHideFlags: 0
