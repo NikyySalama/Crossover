@@ -80,6 +80,7 @@ public class LevelHUD : MonoBehaviour
         if (ActionsManager.Instance != null)
         {
             ActionsManager.Instance.OnLevelCompleted += ShowLevelComplete;
+            ActionsManager.Instance.OnGameWon += CompleteProgress;
         }
     }
 
@@ -88,6 +89,7 @@ public class LevelHUD : MonoBehaviour
         if (ActionsManager.Instance != null)
         {
             ActionsManager.Instance.OnLevelCompleted -= ShowLevelComplete;
+            ActionsManager.Instance.OnGameWon -= CompleteProgress;
         }
     }
 
@@ -196,7 +198,7 @@ public class LevelHUD : MonoBehaviour
 
     #region Listeners
 
-    private void ShowLevelComplete()
+    private void CompleteProgress()
     {
         CancelNextLevelIntro();
         SetProgress(1f);
@@ -205,6 +207,11 @@ public class LevelHUD : MonoBehaviour
         {
             progressBarAnimator.Play(ProgressComplete, 0, 0f);
         }
+    }
+
+    private void ShowLevelComplete()
+    {
+        CompleteProgress();
 
         levelCompletePanel.SetActive(true);
 

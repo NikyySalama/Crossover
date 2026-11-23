@@ -20,6 +20,7 @@ public class ActionsManager : MonoBehaviour
     public event Action OnButtonHovered;
 
     public event Action OnGameOver;
+    public event Action OnGameWon;
     public event Action OnLevelCompleted;
     public event Action OnLevelTextShrinking;
 
@@ -75,6 +76,9 @@ public class ActionsManager : MonoBehaviour
 
     public void GameOver() =>
         OnGameOver?.Invoke();
+
+    public void GameWon() =>
+        OnGameWon?.Invoke();
 
     public void LevelCompleted() =>
         OnLevelCompleted?.Invoke();

@@ -141,6 +141,7 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnGameOver += PlayGameOverSound;
         ActionsManager.Instance.OnPlayerHit += PlayPlayerHitSound;
         ActionsManager.Instance.OnLevelCompleted += PlayLevelCompleteSound;
+        ActionsManager.Instance.OnGameWon += PlayLevelCompleteSound;
         ActionsManager.Instance.OnLevelTextShrinking += PlayLevelTextShrinkSound;
         ActionsManager.Instance.OnButtonClicked += PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered += PlayButtonHoverSound;
@@ -160,6 +161,7 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnGameOver -= PlayGameOverSound;
         ActionsManager.Instance.OnPlayerHit -= PlayPlayerHitSound;
         ActionsManager.Instance.OnLevelCompleted -= PlayLevelCompleteSound;
+        ActionsManager.Instance.OnGameWon -= PlayLevelCompleteSound;
         ActionsManager.Instance.OnLevelTextShrinking -= PlayLevelTextShrinkSound;
         ActionsManager.Instance.OnButtonClicked -= PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered -= PlayButtonHoverSound;

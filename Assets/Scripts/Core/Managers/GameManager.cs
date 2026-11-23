@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     private ScenesAdministrator scenesAdministrator;
 
     public bool IsGamePaused { get; private set; }
+    public bool IsGameWon { get; private set; }
 
     private bool isGameOver;
 
@@ -34,6 +35,14 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    private void Start()
+    {
+        if (ActionsManager.Instance != null)
+        {
+            ActionsManager.Instance.OnGameWon += HandleGameWon;
+        }
+    }
+
     private void Update()
     {
         HandlePauseInput();
@@ -42,6 +51,11 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (ActionsManager.Instance != null)
+        {
+            ActionsManager.Instance.OnGameWon -= HandleGameWon;
+        }
+
         if (Instance == this)
         {
             Instance = null;
@@ -79,13 +93,18 @@ public class GameManager : MonoBehaviour
 
     public void TogglePause()
     {
+        if (IsGameWon)
+        {
+            return;
+        }
+
         IsGamePaused = !IsGamePaused;
         Time.timeScale = IsGamePaused ? 0f : 1f;
     }
 
     public void GameOver()
     {
-        if (isGameOver)
+        if (isGameOver || IsGameWon)
         {
             return;
         }
@@ -101,6 +120,12 @@ public class GameManager : MonoBehaviour
     {
         IsGamePaused = false;
         Time.timeScale = 1f;
+    }
+
+    private void HandleGameWon()
+    {
+        IsGameWon = true;
+        ResumeGame();
     }
 
     #endregion

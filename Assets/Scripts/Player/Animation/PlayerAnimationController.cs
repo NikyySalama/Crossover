@@ -19,6 +19,9 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int Hit =
         Animator.StringToHash("Hit");
 
+    private static readonly int Victory =
+        Animator.StringToHash("Victory");
+
     #endregion
 
 
@@ -63,6 +66,7 @@ public class PlayerAnimationController : MonoBehaviour
         if (ActionsManager.Instance != null)
         {
             ActionsManager.Instance.OnPlayerHit += HandlePlayerHit;
+            ActionsManager.Instance.OnGameWon += HandleGameWon;
         }
     }
 
@@ -71,6 +75,7 @@ public class PlayerAnimationController : MonoBehaviour
         if (ActionsManager.Instance != null)
         {
             ActionsManager.Instance.OnPlayerHit -= HandlePlayerHit;
+            ActionsManager.Instance.OnGameWon -= HandleGameWon;
         }
     }
 
@@ -101,5 +106,10 @@ public class PlayerAnimationController : MonoBehaviour
     private void HandlePlayerHit()
     {
         animator.SetTrigger(Hit);
+    }
+
+    private void HandleGameWon()
+    {
+        animator.SetTrigger(Victory);
     }
 }

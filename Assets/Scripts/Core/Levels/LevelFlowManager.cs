@@ -200,7 +200,7 @@ public class LevelFlowManager : MonoBehaviour
 
             yield return RunStage(stage);
 
-            if (stage.CompletesLevel)
+            if (stage.CompletesLevel || i == stages.Count - 1)
             {
                 StageDefinition nextStage = i + 1 < stages.Count
                     ? stages[i + 1]
@@ -423,18 +423,21 @@ public class LevelFlowManager : MonoBehaviour
             stage.DestroyZones.SetActive(false);
         }
 
+        if (nextStage == null)
+        {
+            ActionsManager.Instance?.GameWon();
+            yield break;
+        }
+
         ActionsManager.Instance?.LevelCompleted();
 
         yield return new WaitForSeconds(
             levelFlowSettings.LevelCompleteDuration
         );
 
-        if (nextStage != null)
-        {
-            yield return stage.LevelProgress.PlayNextLevelIntro(
-                nextStage.LevelProgress.LevelNumber
-            );
-        }
+        yield return stage.LevelProgress.PlayNextLevelIntro(
+            nextStage.LevelProgress.LevelNumber
+        );
     }
 
     #endregion
