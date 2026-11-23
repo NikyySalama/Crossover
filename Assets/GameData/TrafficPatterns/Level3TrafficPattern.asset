@@ -16,134 +16,144 @@ MonoBehaviour:
   - spawns:
     - lane: 0
       vehicleType: 0
-    delayAfterStep: 1
+    delayAfterStep: 0.349
   - spawns:
     - lane: 3
       vehicleType: 1
-    delayAfterStep: 0.9
+    delayAfterStep: 1.874
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    delayAfterStep: 0.032
   - spawns:
     - lane: 1
       vehicleType: 2
-    delayAfterStep: 1
-  - spawns:
-    - lane: 2
-      vehicleType: 0
-    delayAfterStep: 0.75
+    delayAfterStep: 1.395
   - spawns:
     - lane: 0
       vehicleType: 0
+    delayAfterStep: 0.355
+  - spawns:
     - lane: 1
       vehicleType: 1
-    delayAfterStep: 1.1
+    delayAfterStep: 0.094
   - spawns:
     - lane: 3
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.574
   - spawns:
     - lane: 2
       vehicleType: 1
-    delayAfterStep: 0.8
+    delayAfterStep: 1.477
   - spawns:
     - lane: 0
       vehicleType: 2
-    delayAfterStep: 1.2
+    delayAfterStep: 1.123
   - spawns:
-    - lane: 1
+    - lane: 2
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.026
   - spawns:
     - lane: 3
       vehicleType: 0
-    - lane: 2
-      vehicleType: 0
-    delayAfterStep: 1
-  - spawns:
-    - lane: 0
-      vehicleType: 1
-    delayAfterStep: 0.8
+    delayAfterStep: 0.406
   - spawns:
     - lane: 1
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 1.245
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.723
   - spawns:
     - lane: 2
       vehicleType: 2
-    delayAfterStep: 1.1
-  - spawns:
-    - lane: 3
-      vehicleType: 1
-    delayAfterStep: 0.8
-  - spawns:
-    - lane: 0
-      vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.432
   - spawns:
     - lane: 1
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.694
+  - spawns:
+    - lane: 3
+      vehicleType: 1
+    delayAfterStep: 1.451
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 0.523
   - spawns:
     - lane: 2
       vehicleType: 0
+    delayAfterStep: 0.026
+  - spawns:
     - lane: 3
       vehicleType: 1
-    delayAfterStep: 1.1
+    delayAfterStep: 0.406
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 1.345
   - spawns:
     - lane: 0
       vehicleType: 2
-    delayAfterStep: 1
-  - spawns:
-    - lane: 1
-      vehicleType: 1
-    delayAfterStep: 0.8
+    delayAfterStep: 1.123
   - spawns:
     - lane: 2
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.232
+  - spawns:
+    - lane: 1
+      vehicleType: 1
+    delayAfterStep: 0.394
   - spawns:
     - lane: 3
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 1.251
   - spawns:
     - lane: 0
       vehicleType: 0
-    - lane: 1
-      vehicleType: 0
-    delayAfterStep: 1
+    delayAfterStep: 0.323
   - spawns:
     - lane: 2
       vehicleType: 1
-    delayAfterStep: 0.8
+    delayAfterStep: 0.032
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 0.794
   - spawns:
     - lane: 3
       vehicleType: 2
-    delayAfterStep: 1.2
+    delayAfterStep: 2.206
   - spawns:
     - lane: 1
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.245
   - spawns:
     - lane: 0
       vehicleType: 1
-    delayAfterStep: 0.8
+    delayAfterStep: 0.123
   - spawns:
     - lane: 2
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 0.626
   - spawns:
     - lane: 3
       vehicleType: 0
-    delayAfterStep: 0.6
+    delayAfterStep: 1.251
   - spawns:
     - lane: 0
       vehicleType: 1
+    delayAfterStep: 0.355
+  - spawns:
     - lane: 1
       vehicleType: 2
-    delayAfterStep: 1.2
+    delayAfterStep: 0.168
   - spawns:
     - lane: 2
       vehicleType: 0
-    delayAfterStep: 0
+    delayAfterStep: 0.526
   - spawns:
     - lane: 3
       vehicleType: 1
-    delayAfterStep: 0.9
+    delayAfterStep: 1.551
