@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,6 +27,8 @@ public class LevelProgressController : MonoBehaviour
     #region Getters
 
     public bool IsActive => isActive;
+
+    public int LevelNumber => levelNumber;
 
     #endregion
 
@@ -179,11 +182,11 @@ public class LevelProgressController : MonoBehaviour
         levelHUD.SetProgress(progress);
     }
 
-    public void HideLevelComplete()
+    public IEnumerator PlayNextLevelIntro(int nextLevelNumber)
     {
         if (isActive)
         {
-            levelHUD.HideLevelComplete();
+            yield return levelHUD.PlayNextLevelIntro(nextLevelNumber);
         }
     }
 

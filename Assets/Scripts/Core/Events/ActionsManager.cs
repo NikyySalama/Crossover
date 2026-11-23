@@ -21,6 +21,7 @@ public class ActionsManager : MonoBehaviour
 
     public event Action OnGameOver;
     public event Action OnLevelCompleted;
+    public event Action OnLevelTextShrinking;
 
     public event Action OnCountdownTick;
     public event Action OnCountdownGo;
@@ -77,6 +78,9 @@ public class ActionsManager : MonoBehaviour
 
     public void LevelCompleted() =>
         OnLevelCompleted?.Invoke();
+
+    public void LevelTextShrinking() =>
+        OnLevelTextShrinking?.Invoke();
 
     public void CountdownTick() =>
         OnCountdownTick?.Invoke();

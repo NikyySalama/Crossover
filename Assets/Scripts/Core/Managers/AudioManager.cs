@@ -61,6 +61,9 @@ public class AudioManager : MonoBehaviour
     private AudioClip levelCompleteSound;
 
     [SerializeField]
+    private AudioClip levelTextShrinkSound;
+
+    [SerializeField]
     private AudioClip moveSound;
 
     [SerializeField]
@@ -138,6 +141,7 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnGameOver += PlayGameOverSound;
         ActionsManager.Instance.OnPlayerHit += PlayPlayerHitSound;
         ActionsManager.Instance.OnLevelCompleted += PlayLevelCompleteSound;
+        ActionsManager.Instance.OnLevelTextShrinking += PlayLevelTextShrinkSound;
         ActionsManager.Instance.OnButtonClicked += PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered += PlayButtonHoverSound;
         ActionsManager.Instance.OnCountdownTick += PlayCountdownTickSound;
@@ -156,6 +160,7 @@ public class AudioManager : MonoBehaviour
         ActionsManager.Instance.OnGameOver -= PlayGameOverSound;
         ActionsManager.Instance.OnPlayerHit -= PlayPlayerHitSound;
         ActionsManager.Instance.OnLevelCompleted -= PlayLevelCompleteSound;
+        ActionsManager.Instance.OnLevelTextShrinking -= PlayLevelTextShrinkSound;
         ActionsManager.Instance.OnButtonClicked -= PlayButtonClickSound;
         ActionsManager.Instance.OnButtonHovered -= PlayButtonHoverSound;
         ActionsManager.Instance.OnCountdownTick -= PlayCountdownTickSound;
@@ -188,6 +193,9 @@ public class AudioManager : MonoBehaviour
 
     private void PlayLevelCompleteSound() =>
         PlaySoundEffect(levelCompleteSound);
+
+    private void PlayLevelTextShrinkSound() =>
+        PlaySoundEffect(levelTextShrinkSound);
 
     private void PlayButtonClickSound() =>
         PlaySoundEffect(buttonClickSound);

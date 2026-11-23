@@ -202,7 +202,11 @@ public class LevelFlowManager : MonoBehaviour
 
             if (stage.CompletesLevel)
             {
-                yield return CompleteLevel(stage);
+                StageDefinition nextStage = i + 1 < stages.Count
+                    ? stages[i + 1]
+                    : null;
+
+                yield return CompleteLevel(stage, nextStage);
 
                 if (i == stages.Count - 1)
                 {
@@ -411,7 +415,8 @@ public class LevelFlowManager : MonoBehaviour
     #region Level Completion
 
     private IEnumerator CompleteLevel(
-        StageDefinition stage)
+        StageDefinition stage,
+        StageDefinition nextStage)
     {
         playerInputManager.enabled = false;
 
@@ -426,9 +431,11 @@ public class LevelFlowManager : MonoBehaviour
             levelFlowSettings.LevelCompleteDuration
         );
 
-        if (stage != stages[stages.Count - 1])
+        if (nextStage != null)
         {
-            stage.LevelProgress.HideLevelComplete();
+            yield return stage.LevelProgress.PlayNextLevelIntro(
+                nextStage.LevelProgress.LevelNumber
+            );
         }
     }
 

@@ -4718,6 +4718,7 @@ MonoBehaviour:
   crashSound: {fileID: 8300000, guid: cbaba5aade691774c8653ec6fbcd3014, type: 3}
   playerHitSound: {fileID: 8300000, guid: da22d623a7ba69349b5cf422cef56cc9, type: 3}
   levelCompleteSound: {fileID: 8300000, guid: ff378ba69b8384d47be4c36ae4639420, type: 3}
+  levelTextShrinkSound: {fileID: 8300000, guid: dcdeb8d09909fc64abe1b3347448fd54, type: 3}
   moveSound: {fileID: 8300000, guid: 9c820368d90cb0f43b42f4b265489592, type: 3}
   buttonClickSound: {fileID: 8300000, guid: ee8e6ef0bbe43924bb57d146e138ac1e, type: 3}
   buttonHoverSound: {fileID: 8300000, guid: 42dadf64fdc47ae41bb446984423be86, type: 3}

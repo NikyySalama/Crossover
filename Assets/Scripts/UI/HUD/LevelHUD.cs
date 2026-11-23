@@ -1,4 +1,4 @@
-
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,14 +7,12 @@ public class LevelHUD : MonoBehaviour
 {
     #region Animator States
 
-    private static readonly int LevelCompleteIntro =
-        Animator.StringToHash("LevelCompleteIntro");
-
-    private static readonly int ProgressComplete =
-        Animator.StringToHash("ProgressComplete");
-
-    private static readonly int ProgressWaiting =
-        Animator.StringToHash("Waiting");
+    private static readonly int LevelCompleteIntro = Animator.StringToHash("LevelCompleteIntro");
+    private static readonly int ProgressComplete = Animator.StringToHash("ProgressComplete");
+    private static readonly int ProgressWaiting = Animator.StringToHash("Waiting");
+    private static readonly int NextLevelIdle = Animator.StringToHash("Idle");
+    private static readonly int NextLevelArrived = Animator.StringToHash("Arrived");
+    private static readonly int ShowNextLevel = Animator.StringToHash("ShowNextLevel");
 
     #endregion
 
@@ -34,9 +32,21 @@ public class LevelHUD : MonoBehaviour
     [SerializeField]
     private Animator levelCompleteAnimator;
 
+    [Header("Next Level Intro")]
+    [SerializeField]
+    private GameObject nextLevelIntroPanel;
+
+    [SerializeField]
+    private TMP_Text nextLevelText;
+
+    [SerializeField]
+    private Animator nextLevelAnimator;
+
     [Header("Progress Animation")]
     [SerializeField]
     private Animator progressBarAnimator;
+
+    private int introVersion;
 
     #endregion
 
@@ -45,8 +55,14 @@ public class LevelHUD : MonoBehaviour
 
     private void Start()
     {
+        CancelNextLevelIntro();
         HideLevelComplete();
         SubscribeEvents();
+    }
+
+    private void OnDisable()
+    {
+        CancelNextLevelIntro();
     }
 
     private void OnDestroy()
@@ -63,8 +79,7 @@ public class LevelHUD : MonoBehaviour
     {
         if (ActionsManager.Instance != null)
         {
-            ActionsManager.Instance.OnLevelCompleted +=
-                ShowLevelComplete;
+            ActionsManager.Instance.OnLevelCompleted += ShowLevelComplete;
         }
     }
 
@@ -72,8 +87,7 @@ public class LevelHUD : MonoBehaviour
     {
         if (ActionsManager.Instance != null)
         {
-            ActionsManager.Instance.OnLevelCompleted -=
-                ShowLevelComplete;
+            ActionsManager.Instance.OnLevelCompleted -= ShowLevelComplete;
         }
     }
 
@@ -84,33 +98,97 @@ public class LevelHUD : MonoBehaviour
 
     public void Prepare(int levelNumber)
     {
+        CancelNextLevelIntro();
         SetLevel(levelNumber);
         SetProgress(0f);
         HideLevelComplete();
 
         if (progressBarAnimator != null)
         {
-            progressBarAnimator.Play(
-                ProgressWaiting, 0, 0f
-            );
+            progressBarAnimator.Play(ProgressWaiting, 0, 0f);
         }
     }
 
     public void SetProgress(float progress)
     {
-        progressBarFill.fillAmount =
-            Mathf.Clamp01(progress);
+        progressBarFill.fillAmount = Mathf.Clamp01(progress);
     }
 
     public void SetLevel(int levelNumber)
     {
-        levelText.text =
-            "LEVEL " + levelNumber;
+        levelText.text = "LEVEL " + levelNumber;
     }
 
-    public void HideLevelComplete()
+    public IEnumerator PlayNextLevelIntro(int levelNumber)
+    {
+        Prepare(levelNumber);
+
+        if (nextLevelIntroPanel == null || nextLevelText == null ||
+            nextLevelAnimator == null || nextLevelAnimator.runtimeAnimatorController == null)
+        {
+            yield break;
+        }
+
+        // Prepare invalidates previous intros; their cleanup must not hide this one.
+        int version = introVersion;
+        nextLevelText.text = levelText.text;
+        levelText.enabled = false;
+        nextLevelIntroPanel.SetActive(true);
+        nextLevelAnimator.ResetTrigger(ShowNextLevel);
+        nextLevelAnimator.Play(NextLevelIdle, 0, 0f);
+        nextLevelAnimator.Update(0f);
+        nextLevelAnimator.SetTrigger(ShowNextLevel);
+
+        try
+        {
+            // Animation clips own the motion and timing; wait for the final state.
+            while (version == introVersion && nextLevelAnimator.isActiveAndEnabled &&
+                   nextLevelAnimator.GetCurrentAnimatorStateInfo(0).shortNameHash != NextLevelArrived)
+            {
+                yield return null;
+            }
+        }
+        finally
+        {
+            if (version == introVersion)
+            {
+                HideNextLevelIntro();
+            }
+        }
+    }
+
+    #endregion
+
+
+    #region Visibility
+
+    private void HideLevelComplete()
     {
         levelCompletePanel.SetActive(false);
+    }
+
+    private void CancelNextLevelIntro()
+    {
+        introVersion++;
+        HideNextLevelIntro();
+    }
+
+    private void HideNextLevelIntro()
+    {
+        if (nextLevelAnimator != null && nextLevelAnimator.isActiveAndEnabled)
+        {
+            nextLevelAnimator.ResetTrigger(ShowNextLevel);
+        }
+
+        if (nextLevelIntroPanel != null)
+        {
+            nextLevelIntroPanel.SetActive(false);
+        }
+
+        if (levelText != null)
+        {
+            levelText.enabled = true;
+        }
     }
 
     #endregion
@@ -120,25 +198,19 @@ public class LevelHUD : MonoBehaviour
 
     private void ShowLevelComplete()
     {
-        // Asegurar que visualmente esté completa.
+        CancelNextLevelIntro();
         SetProgress(1f);
 
-        // Reproducir la animación de la barra.
         if (progressBarAnimator != null)
         {
-            progressBarAnimator.Play(
-                ProgressComplete, 0, 0f
-            );
+            progressBarAnimator.Play(ProgressComplete, 0, 0f);
         }
 
-        // Mostrar y animar LEVEL COMPLETE.
         levelCompletePanel.SetActive(true);
 
         if (levelCompleteAnimator != null)
         {
-            levelCompleteAnimator.Play(
-                LevelCompleteIntro, 0, 0f
-            );
+            levelCompleteAnimator.Play(LevelCompleteIntro, 0, 0f);
         }
     }
 
