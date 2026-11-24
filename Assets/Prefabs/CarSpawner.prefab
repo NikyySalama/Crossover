@@ -43,10 +43,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
-  carPrefab: {fileID: 1160346572532790653, guid: 9c5f66c34cae7324bb8ace177a3bb95e, type: 3}
-  stats: {fileID: 11400000, guid: a543acb23317b374eb5cadfd361b17ee, type: 2}
-  spawnCheckRadius: 1.5
-  carLayer:
-    serializedVersion: 2
-    m_Bits: 64
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
+  vehicleCatalog: {fileID: 11400000, guid: bce9963250449ed4b87ff00353f983ee, type: 2}
+  settings: {fileID: 11400000, guid: 141fd890bce05d3e361e7fa5772f9ce8, type: 2}

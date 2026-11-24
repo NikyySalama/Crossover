@@ -66,8 +66,14 @@ public class PlayerLives : MonoBehaviour
 
     public void TakeHit()
     {
+        TakeHit(Vector3.zero);
+    }
+
+    public void TakeHit(Vector3 impactDirection)
+    {
         if (IsInvulnerable ||
-            CurrentLives <= 0)
+            CurrentLives <= 0 ||
+            (GameManager.Instance != null && GameManager.Instance.IsGameWon))
         {
             return;
         }
@@ -78,7 +84,7 @@ public class PlayerLives : MonoBehaviour
 
         if (CurrentLives <= 0)
         {
-            GameManager.Instance?.GameOver();
+            GameManager.Instance?.GameOver(impactDirection);
             return;
         }
 

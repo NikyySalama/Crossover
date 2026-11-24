@@ -31,7 +31,7 @@ public class PlayerCollision : MonoBehaviour
             return;
         }
 
-        playerLives.TakeHit();
+        playerLives.TakeHit(vehicle.transform.forward);
     }
 
     #endregion

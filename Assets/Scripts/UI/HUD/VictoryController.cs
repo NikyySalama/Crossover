@@ -13,6 +13,12 @@ public class VictoryController : MonoBehaviour
     [SerializeField]
     private Transform playerVisual;
 
+    [SerializeField]
+    private ParticleSystem confettiPrefab;
+
+    [SerializeField]
+    private Vector3 confettiOffset = new Vector3(0f, 1.8f, 0f);
+
     [Header("Navigation")]
     [SerializeField]
     private Animator victoryTitleAnimator;
@@ -59,6 +65,8 @@ public class VictoryController : MonoBehaviour
         facing.y = 0f;
         playerVisual.rotation = Quaternion.LookRotation(facing);
         victoryCamera.gameObject.SetActive(true);
+
+        Instantiate(confettiPrefab, playerVisual.position + confettiOffset, Quaternion.identity);
 
         yield return new WaitForSeconds(buttonsDelay);
 

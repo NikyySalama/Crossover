@@ -36,6 +36,10 @@ public class CountdownController : MonoBehaviour
 
     #region Countdown
 
+    public void CancelCountdown()
+    {
+        Hide();
+    }
 
     public IEnumerator PlayCountdown()
     {

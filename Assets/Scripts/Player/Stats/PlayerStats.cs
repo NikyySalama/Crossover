@@ -63,6 +63,19 @@ public class PlayerStats : ScriptableObject
     #endregion
 
 
+    #region Defeat
+
+    [Min(0f)]
+    [SerializeField]
+    private float defeatUpwardImpulse = 3.4f;
+
+    [Min(0f)]
+    [SerializeField]
+    private float defeatHorizontalImpulse = 1.2f;
+
+    #endregion
+
+
     #region Getters
 
     public float GridMoveSpeed => gridMoveSpeed;
@@ -75,6 +88,8 @@ public class PlayerStats : ScriptableObject
     public int MaxLives => maxLives;
     public float InvulnerabilityDuration => invulnerabilityDuration;
     public float BlinkInterval => blinkInterval;
+    public float DefeatUpwardImpulse => defeatUpwardImpulse;
+    public float DefeatHorizontalImpulse => defeatHorizontalImpulse;
 
     #endregion
 }

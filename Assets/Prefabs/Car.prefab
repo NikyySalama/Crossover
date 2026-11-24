@@ -86,10 +86,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarMovement
   stats: {fileID: 11400000, guid: f461fe1f65d13444c9413947a6b6b4fc, type: 2}
-  carDetectionDistance: 0.5
-  carLayer:
-    serializedVersion: 2
-    m_Bits: 64
+  detectionSettings: {fileID: 11400000, guid: 2740a003888c81ef2960afcd9963eab6, type: 2}
   carDetectionOrigin: {fileID: 6241876553077748319}
 --- !u!65 &-6760167952387181967
 BoxCollider:
@@ -255,10 +252,7 @@ MonoBehaviour:
   emissiveRenderers:
   - {fileID: 7336831088838285340}
   - {fileID: 4112388334380335175}
-  switchOnStart: 0.15
-  fullyOnAt: 0.7
-  glowColor: {r: 1, g: 0.94, b: 0.75, a: 1}
-  emissionIntensity: 4
+  settings: {fileID: 11400000, guid: 729a8a21afa848a77e936dc95c022919, type: 2}
 --- !u!108 &1357641166065768542
 Light:
   m_ObjectHideFlags: 0

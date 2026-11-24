@@ -11,10 +11,7 @@ public class VehicleSpawner : MonoBehaviour
     private VehicleCatalog vehicleCatalog;
 
     [SerializeField]
-    private float spawnCheckRadius = 1.5f;
-
-    [SerializeField]
-    private LayerMask vehicleLayer;
+    private VehicleSpawnerSettings settings;
 
     public TrafficLane Lane => lane;
 
@@ -27,8 +24,8 @@ public class VehicleSpawner : MonoBehaviour
     {
         return !Physics.CheckSphere(
             transform.position,
-            spawnCheckRadius,
-            vehicleLayer,
+            settings.SpawnCheckRadius,
+            settings.VehicleLayer,
             QueryTriggerInteraction.Collide
         );
     }
@@ -70,9 +67,14 @@ public class VehicleSpawner : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        if (settings == null)
+        {
+            return;
+        }
+
         Gizmos.DrawWireSphere(
             transform.position,
-            spawnCheckRadius
+            settings.SpawnCheckRadius
         );
     }
 

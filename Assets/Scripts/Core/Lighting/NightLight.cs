@@ -9,22 +9,8 @@ public abstract class NightLight : MonoBehaviour
     [SerializeField]
     private Renderer[] emissiveRenderers;
 
-    [Header("Gradual Switch On")]
-    [Range(0f, 1f)]
     [SerializeField]
-    private float switchOnStart = 0.15f;
-
-    [Range(0f, 1f)]
-    [SerializeField]
-    private float fullyOnAt = 0.7f;
-
-    [Header("Bulb Glow")]
-    [SerializeField]
-    private Color glowColor = new Color(1f, 0.94f, 0.75f);
-
-    [Min(0f)]
-    [SerializeField]
-    private float emissionIntensity = 3f;
+    private NightLightSettings settings;
 
     private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
@@ -36,6 +22,13 @@ public abstract class NightLight : MonoBehaviour
 
     protected virtual void OnEnable()
     {
+        if (settings == null)
+        {
+            Debug.LogError("NightLight requires NightLightSettings.", this);
+            enabled = false;
+            return;
+        }
+
         if (maximumIntensities == null)
         {
             int count = lightSources != null ? lightSources.Length : 0;
@@ -78,7 +71,12 @@ public abstract class NightLight : MonoBehaviour
 
     private void ApplyNightAmount(float nightAmount)
     {
-        LightLevel = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(switchOnStart, fullyOnAt, nightAmount));
+        if (settings == null)
+        {
+            return;
+        }
+
+        LightLevel = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(settings.SwitchOnStart, settings.FullyOnAt, nightAmount));
 
         if (lightSources != null && maximumIntensities != null)
         {
@@ -109,14 +107,8 @@ public abstract class NightLight : MonoBehaviour
             }
 
             bulb.GetPropertyBlock(propertyBlock);
-            propertyBlock.SetColor(EmissionColor, glowColor * (emissionIntensity * LightLevel));
+            propertyBlock.SetColor(EmissionColor, settings.GlowColor * (settings.EmissionIntensity * LightLevel));
             bulb.SetPropertyBlock(propertyBlock);
         }
-    }
-
-    protected virtual void OnValidate()
-    {
-        switchOnStart = Mathf.Clamp(switchOnStart, 0f, 0.99f);
-        fullyOnAt = Mathf.Clamp(fullyOnAt, switchOnStart + 0.01f, 1f);
     }
 }

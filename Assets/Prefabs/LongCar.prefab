@@ -103,10 +103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VehicleMovement
   stats: {fileID: 11400000, guid: f461fe1f65d13444c9413947a6b6b4fc, type: 2}
-  carDetectionDistance: 0.7
-  carLayer:
-    serializedVersion: 2
-    m_Bits: 64
+  detectionSettings: {fileID: 11400000, guid: 0034f989f884c64d5c53c04d66a2ebf3, type: 2}
   carDetectionOrigin: {fileID: 6436936218137686060}
 --- !u!1 &4260313517738562131
 GameObject:
@@ -231,10 +228,7 @@ MonoBehaviour:
   emissiveRenderers:
   - {fileID: 5499042315844011517}
   - {fileID: 3499717463999647735}
-  switchOnStart: 0.15
-  fullyOnAt: 0.7
-  glowColor: {r: 1, g: 0.94, b: 0.75, a: 1}
-  emissionIntensity: 4
+  settings: {fileID: 11400000, guid: 729a8a21afa848a77e936dc95c022919, type: 2}
 --- !u!108 &721169230545765511
 Light:
   m_ObjectHideFlags: 0

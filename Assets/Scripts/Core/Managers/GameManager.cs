@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -14,10 +15,17 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private ScenesAdministrator scenesAdministrator;
 
+    [Header("Defeat Sequence")]
+    [SerializeField]
+    private PlayerDefeatPhysics playerDefeatPhysics;
+
+    [SerializeField, Min(0.1f)]
+    private float defeatDuration = 2.5f;
+
     public bool IsGamePaused { get; private set; }
     public bool IsGameWon { get; private set; }
 
-    private bool isGameOver;
+    public bool IsGameOver { get; private set; }
 
     #endregion
 
@@ -93,7 +101,7 @@ public class GameManager : MonoBehaviour
 
     public void TogglePause()
     {
-        if (IsGameWon)
+        if (IsGameWon || IsGameOver)
         {
             return;
         }
@@ -102,17 +110,25 @@ public class GameManager : MonoBehaviour
         Time.timeScale = IsGamePaused ? 0f : 1f;
     }
 
-    public void GameOver()
+    public void GameOver(Vector3 impactDirection)
     {
-        if (isGameOver || IsGameWon)
+        if (IsGameOver || IsGameWon)
         {
             return;
         }
 
-        isGameOver = true;
+        IsGameOver = true;
         ResumeGame();
 
         ActionsManager.Instance?.GameOver();
+        playerDefeatPhysics.Play(impactDirection);
+        StartCoroutine(FinishGameOver());
+    }
+
+    private IEnumerator FinishGameOver()
+    {
+        yield return new WaitForSeconds(defeatDuration);
+
         scenesAdministrator.LoadGameOver();
     }
 
@@ -124,6 +140,11 @@ public class GameManager : MonoBehaviour
 
     private void HandleGameWon()
     {
+        if (IsGameOver)
+        {
+            return;
+        }
+
         IsGameWon = true;
         ResumeGame();
     }

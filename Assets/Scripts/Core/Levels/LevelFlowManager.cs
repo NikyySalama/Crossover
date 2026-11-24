@@ -160,10 +160,20 @@ public class LevelFlowManager : MonoBehaviour
     {
         transitionMovement.TransitionCompleted +=
             OnTransitionCompleted;
+
+        if (ActionsManager.Instance != null)
+        {
+            ActionsManager.Instance.OnGameOver += StopGameSequence;
+        }
     }
 
     private void UnsubscribeEvents()
     {
+        if (ActionsManager.Instance != null)
+        {
+            ActionsManager.Instance.OnGameOver -= StopGameSequence;
+        }
+
         if (transitionMovement != null)
         {
             transitionMovement.TransitionCompleted -=
@@ -444,6 +454,24 @@ public class LevelFlowManager : MonoBehaviour
 
 
     #region Event Listeners
+
+    private void StopGameSequence()
+    {
+        StopAllCoroutines();
+        playerInputManager.enabled = false;
+        EventQueueManager.Instance?.ClearMovementCommands();
+        countdownController.CancelCountdown();
+
+        foreach (StageDefinition stage in stages)
+        {
+            stage.Traffic.StopPattern();
+        }
+
+        if (activeLevelProgress != null)
+        {
+            activeLevelProgress.Deactivate();
+        }
+    }
 
     private void OnTrafficCompleted()
     {

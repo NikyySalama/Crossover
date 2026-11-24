@@ -21,3 +21,5 @@ MonoBehaviour:
   maxLives: 3
   invulnerabilityDuration: 1.5
   blinkInterval: 0.09
+  defeatUpwardImpulse: 3.4
+  defeatHorizontalImpulse: 1.2

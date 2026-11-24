@@ -268,10 +268,7 @@ MonoBehaviour:
   - {fileID: 3292733922616391795}
   emissiveRenderers:
   - {fileID: 204647061947960095}
-  switchOnStart: 0.15
-  fullyOnAt: 0.7
-  glowColor: {r: 1, g: 0.8, b: 0.5, a: 1}
-  emissionIntensity: 5
+  settings: {fileID: 11400000, guid: df2addf553350c5693ba39e1548937ad, type: 2}
 --- !u!1001 &7395102577994906650
 PrefabInstance:
   m_ObjectHideFlags: 0

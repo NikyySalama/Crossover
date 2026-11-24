@@ -16,10 +16,7 @@ public class VehicleMovement : MonoBehaviour
     private CarStats stats;
 
     [SerializeField]
-    private float carDetectionDistance = 1f;
-
-    [SerializeField]
-    private LayerMask carLayer;
+    private VehicleDetectionSettings detectionSettings;
 
     [SerializeField]
     private Transform carDetectionOrigin;
@@ -43,7 +40,7 @@ public class VehicleMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (stats == null ||
+        if (stats == null || detectionSettings == null ||
             (!isRetiring && IsCarAhead()))
         {
             return;
@@ -135,8 +132,8 @@ public class VehicleMovement : MonoBehaviour
         return Physics.Raycast(
             carDetectionOrigin.position,
             carDetectionOrigin.forward,
-            carDetectionDistance,
-            carLayer,
+            detectionSettings.DetectionDistance,
+            detectionSettings.VehicleLayer,
             QueryTriggerInteraction.Collide
         );
     }
@@ -148,7 +145,7 @@ public class VehicleMovement : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (carDetectionOrigin == null)
+        if (carDetectionOrigin == null || detectionSettings == null)
         {
             return;
         }
@@ -161,13 +158,13 @@ public class VehicleMovement : MonoBehaviour
         Gizmos.DrawRay(
             carDetectionOrigin.position,
             carDetectionOrigin.forward *
-            carDetectionDistance
+            detectionSettings.DetectionDistance
         );
 
         Gizmos.DrawWireSphere(
             carDetectionOrigin.position +
             carDetectionOrigin.forward *
-            carDetectionDistance,
+            detectionSettings.DetectionDistance,
             DETECTION_GIZMO_RADIUS
         );
     }

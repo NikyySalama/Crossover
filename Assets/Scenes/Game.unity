@@ -498,7 +498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: 0fc0d9e26871bc742b3a1c4772d7232f, type: 2}
+  trafficPattern: {fileID: 11400000, guid: ed6cde0c03379cb4498e16bd16bb7401, type: 2}
   spawners:
   - {fileID: 1466645255}
   - {fileID: 851094706}
@@ -1217,7 +1217,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &373657082 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -1360,7 +1360,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &417495455 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -1970,12 +1970,65 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &687584111 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
   m_PrefabInstance: {fileID: 687584109}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &694351965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 694351967}
+  - component: {fileID: 694351966}
+  m_Layer: 8
+  m_Name: DefeatGround
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &694351966
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 694351965}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 180, y: 0.2, z: 66}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &694351967
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 694351965}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 36, y: -0.07, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &708418644
 GameObject:
   m_ObjectHideFlags: 0
@@ -2303,7 +2356,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: -1.3475512, y: 0.80853075, z: -1.3475512}
+  FollowOffset: {x: 0, y: 0.80853075, z: -1.9057252}
 --- !u!4 &816086686
 Transform:
   m_ObjectHideFlags: 0
@@ -2312,13 +2365,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 816086682}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.111797765, y: 0.37987092, z: -0.046308104, w: 0.9170905}
-  m_LocalPosition: {x: 70.20245, y: 0.85853076, z: -0.8975514}
+  m_LocalRotation: {x: 0.12100894, y: 0, z: 0, w: 0.9926514}
+  m_LocalPosition: {x: 71.55, y: 0.85853076, z: -1.4557254}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1298088049}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 13.900669, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,7 +2540,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &851094707 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -2557,7 +2610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: e869ec5a02889a64c87eb58b0cb223a7, type: 2}
+  trafficPattern: {fileID: 11400000, guid: 6ff76ba4b55c9d64eb932acfe2bcc86c, type: 2}
   spawners:
   - {fileID: 963227590}
   - {fileID: 417495454}
@@ -2716,7 +2769,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &908823142 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -2807,7 +2860,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &963227591 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -3731,7 +3784,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &1192103528 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -3919,6 +3972,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VictoryController
   victoryCamera: {fileID: 816086683}
   playerVisual: {fileID: 4222777500088099962}
+  confettiPrefab: {fileID: 4672326908376804050, guid: efbc751b5c7208e4a9c7eb3479a3cde0, type: 3}
+  confettiOffset: {x: 0, y: 1.8, z: 0}
   victoryTitleAnimator: {fileID: 1663430888}
   victoryButtons: {fileID: 759006000}
   scenesAdministrator: {fileID: 840571859}
@@ -4038,7 +4093,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: e869ec5a02889a64c87eb58b0cb223a7, type: 2}
+  trafficPattern: {fileID: 11400000, guid: af437ed91f59f134ca10cff4b134d32b, type: 2}
   spawners:
   - {fileID: 1192103527}
   - {fileID: 1562875243}
@@ -4936,7 +4991,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &1466645256 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -5035,6 +5090,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 555750378}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1516811475 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 382352848275092795, guid: 91b27906621971d4980ebd57aaea7858, type: 3}
+  m_PrefabInstance: {fileID: 4222777500088099961}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4222777500088099964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f71482e3c7546dba971c26bbd837e0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDefeatPhysics
 --- !u!1 &1549240923
 GameObject:
   m_ObjectHideFlags: 0
@@ -5247,7 +5313,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &1562875244 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -5263,7 +5329,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &1637598887 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8965884523522674416, guid: 4271efadce53c194aa7fb293c5b1bb2b, type: 3}
@@ -6505,6 +6571,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   scenesAdministrator: {fileID: 840571859}
+  playerDefeatPhysics: {fileID: 1516811475}
+  defeatDuration: 2.5
 --- !u!1001 &2116342269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6930,7 +6998,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!1001 &3000000023
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7002,7 +7070,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!1001 &3000000025
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7078,7 +7146,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!1001 &3000000027
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7154,7 +7222,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &3000000029
 Transform:
   m_ObjectHideFlags: 0
@@ -7482,7 +7550,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: e869ec5a02889a64c87eb58b0cb223a7, type: 2}
+  trafficPattern: {fileID: 11400000, guid: 82b603098c8e4ae58c36c936a81fc04e, type: 2}
   spawners:
   - {fileID: 3000000028}
   - {fileID: 3000000022}
@@ -8244,7 +8312,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!1001 &3000000079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8320,7 +8388,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6ff27b1eb907e04f83c7a32b289795f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawner
 --- !u!4 &3000000081
 Transform:
   m_ObjectHideFlags: 0
@@ -8365,7 +8433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bd2ddfee3742d4eac2587c7ff07a4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficPatternController
-  trafficPattern: {fileID: 11400000, guid: 0fc0d9e26871bc742b3a1c4772d7232f, type: 2}
+  trafficPattern: {fileID: 11400000, guid: 437fa9d2ea8e4361889d1bfe23f8b114, type: 2}
   spawners:
   - {fileID: 3000000080}
   - {fileID: 3000000078}
@@ -10969,3 +11037,4 @@ SceneRoots:
   - {fileID: 5000000043}
   - {fileID: 1191365252}
   - {fileID: 1298088049}
+  - {fileID: 694351967}

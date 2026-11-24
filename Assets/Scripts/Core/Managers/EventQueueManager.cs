@@ -104,7 +104,9 @@ public class EventQueueManager : MonoBehaviour
     private bool CanExecuteMovement()
     {
         return GameManager.Instance == null ||
-               !GameManager.Instance.IsGamePaused;
+               (!GameManager.Instance.IsGamePaused &&
+                !GameManager.Instance.IsGameOver &&
+                !GameManager.Instance.IsGameWon);
     }
 
     #endregion

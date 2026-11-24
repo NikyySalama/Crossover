@@ -22,6 +22,9 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int Victory =
         Animator.StringToHash("Victory");
 
+    private static readonly int Defeat =
+        Animator.StringToHash("Defeat");
+
     #endregion
 
 
@@ -33,6 +36,7 @@ public class PlayerAnimationController : MonoBehaviour
 
     private GridMovement gridMovement;
     private TransitionMovement transitionMovement;
+    private bool isDefeated;
 
     #endregion
 
@@ -57,7 +61,10 @@ public class PlayerAnimationController : MonoBehaviour
 
     private void Update()
     {
-        UpdateAnimationState();
+        if (!isDefeated)
+        {
+            UpdateAnimationState();
+        }
     }
 
 
@@ -67,6 +74,7 @@ public class PlayerAnimationController : MonoBehaviour
         {
             ActionsManager.Instance.OnPlayerHit += HandlePlayerHit;
             ActionsManager.Instance.OnGameWon += HandleGameWon;
+            ActionsManager.Instance.OnGameOver += HandleGameOver;
         }
     }
 
@@ -76,6 +84,7 @@ public class PlayerAnimationController : MonoBehaviour
         {
             ActionsManager.Instance.OnPlayerHit -= HandlePlayerHit;
             ActionsManager.Instance.OnGameWon -= HandleGameWon;
+            ActionsManager.Instance.OnGameOver -= HandleGameOver;
         }
     }
 
@@ -111,5 +120,15 @@ public class PlayerAnimationController : MonoBehaviour
     private void HandleGameWon()
     {
         animator.SetTrigger(Victory);
+    }
+
+    private void HandleGameOver()
+    {
+        isDefeated = true;
+        animator.ResetTrigger(Hit);
+        animator.SetBool(IsMoving, false);
+        animator.SetBool(IsRunning, false);
+        animator.SetBool(IsJumping, false);
+        animator.SetTrigger(Defeat);
     }
 }
