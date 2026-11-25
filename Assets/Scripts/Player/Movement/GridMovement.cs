@@ -242,9 +242,10 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
             jumpTimer / player.Stats.JumpDuration
         );
 
-        float jumpOffset =
-            Mathf.Sin(progress * Mathf.PI) *
-            player.Stats.JumpHeight;
+        float jumpOffset = JumpArc.Evaluate(
+            progress,
+            player.Stats.JumpHeight
+        );
 
         position.y = groundY + jumpOffset;
 

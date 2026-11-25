@@ -65,4 +65,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 29349bccf4e19374988fa010e5126777, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarDestroyZone
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleDestroyZone

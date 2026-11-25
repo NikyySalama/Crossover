@@ -314,9 +314,10 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
             jumpTimer / player.Stats.JumpDuration
         );
 
-        float jumpOffset =
-            Mathf.Sin(progress * Mathf.PI) *
-            player.Stats.JumpHeight;
+        float jumpOffset = JumpArc.Evaluate(
+            progress,
+            player.Stats.JumpHeight
+        );
 
         if (progress >= 1f)
         {

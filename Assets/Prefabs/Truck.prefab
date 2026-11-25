@@ -85,7 +85,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 884a6f50d1d02e746881ba2f7875c8dc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarMovement
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleMovement
   stats: {fileID: 11400000, guid: f461fe1f65d13444c9413947a6b6b4fc, type: 2}
   detectionSettings: {fileID: 11400000, guid: f841f89e7d88b606633856cc87410527, type: 2}
   carDetectionOrigin: {fileID: 4707851471074545673}

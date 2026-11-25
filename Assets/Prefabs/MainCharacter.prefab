@@ -22,6 +22,8 @@ GameObject:
   - component: {fileID: 5149376849201456217}
   - component: {fileID: 382352848275092795}
   - component: {fileID: 4985839063847067955}
+  - component: {fileID: 4222777500088099965}
+  - component: {fileID: 4222777500088099966}
   m_Layer: 0
   m_Name: MainCharacter
   m_TagString: Untagged
@@ -69,7 +71,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a5817aef0bddfb49a0bb9bb8130272b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputManager
   moveUp: 273
   moveDown: 274
   moveLeft: 276
@@ -100,10 +102,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acfb1cc14a161104284f30c9a0070623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMovement
-  topLeft: {fileID: 0}
-  topRight: {fileID: 0}
-  bottomLeft: {fileID: 0}
-  bottomRight: {fileID: 0}
 --- !u!114 &1051070921406256856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128,12 +126,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1413e9c425fbfcc4689b0a372b73ede9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionMovement
-  characterVisual: {fileID: 3396681052721008338}
-  visualRotationOffsetY: 0
-  cameraTarget: {fileID: 0}
-  cameraTargetHeight: 1
-  cameraLookAhead: 1.5
-  waypointReachDistance: 0.1
+  orientationController: {fileID: 4222777500088099965}
+  cameraTargetController: {fileID: 4222777500088099966}
 --- !u!114 &3116254752489665990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,8 +203,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLives
   visualRoot: {fileID: 3396681052721008338}
-  invulnerabilityDuration: 1.5
-  blinkInterval: 0.12
 --- !u!114 &2988626241466253759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,3 +359,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerImpactEffects
   defeatParticlesPrefab: {fileID: 2887949424420854799, guid: b7c0f5873abe9d446b5dc6ae15aac867, type: 3}
   impactOffset: {x: 0, y: 0.25, z: 0}
+--- !u!114 &4222777500088099965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8692168823561030640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2707bb07e0e6ae48995937c87fcddcc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterOrientationController
+  characterVisual: {fileID: 3396681052721008338}
+  visualRotationOffsetY: 0
+--- !u!114 &4222777500088099966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8692168823561030640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c3a9832d028e14498a16e256f526fa4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TransitionCameraTargetController
+  cameraTarget: {fileID: 0}
+  cameraTargetHeight: 1
+  cameraLookAhead: 1.5

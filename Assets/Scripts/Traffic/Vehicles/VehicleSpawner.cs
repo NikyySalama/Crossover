@@ -22,9 +22,10 @@ public class VehicleSpawner : MonoBehaviour
 
     public bool CanSpawn()
     {
-        return !Physics.CheckSphere(
-            transform.position,
-            settings.SpawnCheckRadius,
+        return !Physics.CheckBox(
+            transform.position + transform.rotation * settings.SpawnCheckCenter,
+            settings.SpawnCheckSize * 0.5f,
+            transform.rotation,
             settings.VehicleLayer,
             QueryTriggerInteraction.Collide
         );
@@ -72,10 +73,20 @@ public class VehicleSpawner : MonoBehaviour
             return;
         }
 
-        Gizmos.DrawWireSphere(
+        Matrix4x4 previousMatrix = Gizmos.matrix;
+
+        Gizmos.matrix = Matrix4x4.TRS(
             transform.position,
-            settings.SpawnCheckRadius
+            transform.rotation,
+            Vector3.one
         );
+
+        Gizmos.DrawWireCube(
+            settings.SpawnCheckCenter,
+            settings.SpawnCheckSize
+        );
+
+        Gizmos.matrix = previousMatrix;
     }
 
     #endregion

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41771a5936a101f82c561ea8ae41f518, type: 3}
   m_Name: VehicleSpawnerSettings
   m_EditorClassIdentifier: Assembly-CSharp::VehicleSpawnerSettings
-  spawnCheckRadius: 1.5
+  spawnCheckSize: {x: 0.7, y: 1, z: 2}
+  spawnCheckCenter: {x: 0, y: 0.6, z: 0}
   vehicleLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
