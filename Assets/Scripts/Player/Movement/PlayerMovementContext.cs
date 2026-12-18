@@ -11,6 +11,8 @@ public class PlayerMovementContext : MonoBehaviour, IPlayerMovement
 
     private IPlayerMovement activeMovement;
 
+    public bool IsUsingGridMovement => activeMovement == gridMovement;
+
     public bool IsBusy =>
         activeMovement != null &&
         activeMovement.IsBusy;

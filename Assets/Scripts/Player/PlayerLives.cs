@@ -101,6 +101,19 @@ public class PlayerLives : MonoBehaviour
 
     #region Invulnerability
 
+    public void CaughtByTornado(Vector3 center, Vector3 travelDirection)
+    {
+        if (CurrentLives <= 0 || GameManager.Instance == null ||
+            GameManager.Instance.IsGameWon || GameManager.Instance.IsGameOver) return;
+        if (blinkCoroutine != null) StopCoroutine(blinkCoroutine);
+        blinkCoroutine = null;
+        IsInvulnerable = false;
+        SetVisible(true);
+        CurrentLives = 0;
+        NotifyLivesChanged();
+        GameManager.Instance.GameOverFromTornado(center, travelDirection);
+    }
+
     private IEnumerator InvulnerabilityRoutine()
     {
         IsInvulnerable = true;

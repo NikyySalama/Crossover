@@ -112,6 +112,16 @@ public class GameManager : MonoBehaviour
 
     public void GameOver(Vector3 impactDirection)
     {
+        BeginGameOver(impactDirection, false, Vector3.zero);
+    }
+
+    public void GameOverFromTornado(Vector3 center, Vector3 travelDirection)
+    {
+        BeginGameOver(travelDirection, true, center);
+    }
+
+    private void BeginGameOver(Vector3 impactDirection, bool tornado, Vector3 tornadoCenter)
+    {
         if (IsGameOver || IsGameWon)
         {
             return;
@@ -121,7 +131,8 @@ public class GameManager : MonoBehaviour
         ResumeGame();
 
         ActionsManager.Instance?.GameOver();
-        playerDefeatPhysics.Play(impactDirection);
+        if (tornado) playerDefeatPhysics.PlayTornado(tornadoCenter, impactDirection);
+        else playerDefeatPhysics.Play(impactDirection);
         StartCoroutine(FinishGameOver());
     }
 

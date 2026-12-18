@@ -19,6 +19,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
     private GridLayout initialGridLayout;
 
     private GridLayout currentGridLayout;
+    [SerializeField] private SnowWeatherController snow;
 
     #endregion
 
@@ -38,6 +39,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
 
     private Vector3 targetPosition;
     private bool isMoving;
+    private Vector3 moveOrigin;
 
     #endregion
 
@@ -59,6 +61,25 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
     public bool IsMoving => isMoving;
 
     public bool IsJumping => isJumping;
+
+    public Vector3 CurrentCellPosition => currentGridLayout != null
+        ? GetCellPosition() : transform.position;
+
+    // Pure query shared by movement and its visual affordances.
+    public bool CanMove(GridDirection direction)
+    {
+        return TryGetMoveTarget(direction, out _);
+    }
+
+    // The real target lets ground markers follow every grid orientation.
+    public bool TryGetMoveTarget(GridDirection direction, out Vector3 position)
+    {
+        position = default;
+        if (currentGridLayout == null ||
+            !TryGetDestination(direction, out int row, out int column)) return false;
+        position = GetCellPosition(row, column);
+        return true;
+    }
 
     #endregion
 
@@ -120,6 +141,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
             return;
         }
 
+        moveOrigin = rb.position;
         targetPosition = GetCellPosition();
         isMoving = true;
 
@@ -129,47 +151,43 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
     private bool TryUpdateGridIndex(
         GridDirection direction)
     {
+        if (!TryGetDestination(direction, out int row, out int column))
+        {
+            return false;
+        }
+
+        currentRow = row;
+        currentColumn = column;
+        return true;
+    }
+
+    private bool TryGetDestination(GridDirection direction, out int row, out int column)
+    {
+        row = currentRow;
+        column = currentColumn;
         switch (direction)
         {
             case GridDirection.Up:
-                return TrySetRow(currentRow - 1);
+                row--;
+                break;
 
             case GridDirection.Down:
-                return TrySetRow(currentRow + 1);
+                row++;
+                break;
 
             case GridDirection.Left:
-                return TrySetColumn(currentColumn - 1);
+                column--;
+                break;
 
             case GridDirection.Right:
-                return TrySetColumn(currentColumn + 1);
+                column++;
+                break;
 
             default:
                 return false;
         }
-    }
-
-    private bool TrySetRow(int newRow)
-    {
-        if (newRow < MIN_INDEX ||
-            newRow > MAX_INDEX)
-        {
-            return false;
-        }
-
-        currentRow = newRow;
-        return true;
-    }
-
-    private bool TrySetColumn(int newColumn)
-    {
-        if (newColumn < MIN_INDEX ||
-            newColumn > MAX_INDEX)
-        {
-            return false;
-        }
-
-        currentColumn = newColumn;
-        return true;
+        return row >= MIN_INDEX && row <= MAX_INDEX &&
+               column >= MIN_INDEX && column <= MAX_INDEX;
     }
 
     private Vector3 GetHorizontalPosition(
@@ -184,7 +202,8 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
         Vector3 newPosition = Vector3.MoveTowards(
             currentPosition,
             horizontalTarget,
-            player.Stats.GridMoveSpeed *
+            player.Stats.GridMoveSpeed * (snow != null
+                ? snow.GetMoveSpeedMultiplier(currentGridLayout, moveOrigin, horizontalTarget) : 1f) *
             Time.fixedDeltaTime
         );
 
@@ -264,17 +283,22 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
 
     private Vector3 GetCellPosition()
     {
-        if (currentRow == 0 && currentColumn == 0)
+        return GetCellPosition(currentRow, currentColumn);
+    }
+
+    private Vector3 GetCellPosition(int row, int column)
+    {
+        if (row == 0 && column == 0)
         {
             return currentGridLayout.TopLeft.position;
         }
 
-        if (currentRow == 0 && currentColumn == 1)
+        if (row == 0 && column == 1)
         {
             return currentGridLayout.TopRight.position;
         }
 
-        if (currentRow == 1 && currentColumn == 0)
+        if (row == 1 && column == 0)
         {
             return currentGridLayout.BottomLeft.position;
         }

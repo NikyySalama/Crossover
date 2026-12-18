@@ -16,6 +16,9 @@ public class TrafficPatternController : MonoBehaviour
     [SerializeField]
     private int repetitions = 2;
 
+    [SerializeField] private WindTreeController windTrees;
+    [SerializeField] private FinalStormController finalStorm;
+
     private readonly Dictionary<TrafficLane, VehicleSpawner>
         spawnerByLane =
             new Dictionary<TrafficLane, VehicleSpawner>();
@@ -123,6 +126,8 @@ public class TrafficPatternController : MonoBehaviour
 
     public void StopPattern()
     {
+        windTrees?.CancelGust();
+        finalStorm?.CancelWave();
         if (!IsRunning)
         {
             return;
@@ -164,6 +169,11 @@ public class TrafficPatternController : MonoBehaviour
         {
             foreach (TrafficStep step in trafficPattern.Steps)
             {
+                if (step.StormWave && finalStorm != null) finalStorm.BeginWave();
+                if (step.WindTree && windTrees != null)
+                {
+                    windTrees.BeginGust(step.TreeApproach);
+                }
                 SpawnStep(step);
 
                 yield return new WaitForSeconds(
@@ -177,7 +187,8 @@ public class TrafficPatternController : MonoBehaviour
 
         // Repetitions keep their normal rhythm. Drain traffic only at the end,
         // while the current stage's destroy zones and player controls are active.
-        yield return new WaitUntil(() => !HasActiveVehicles());
+        yield return new WaitUntil(() => !HasActiveVehicles() && (windTrees == null || !windTrees.IsBusy)
+            && (finalStorm == null || !finalStorm.IsBusy));
 
         patternCoroutine = null;
         PatternCompleted?.Invoke();

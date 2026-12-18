@@ -197,11 +197,29 @@ public class LevelFlowManager : MonoBehaviour
     {
         playerInputManager.enabled = false;
 
-        for (int i = 0; i < stages.Count; i++)
+        int firstStageIndex = 0;
+#if UNITY_EDITOR
+        int previewLevel = UnityEditor.SessionState.GetInt("Crossover.PreviewLevel", 1);
+        if (previewLevel > 1)
+        {
+            int index = stages.FindIndex(stage => stage.Type == StageType.Intersection &&
+                stage.LevelProgress.LevelNumber == previewLevel);
+            if (index >= 0)
+            {
+                firstStageIndex = index;
+                // Let GridMovement.Start finish before positioning and configuring the preview.
+                yield return null;
+                gridMovement.GetComponent<Rigidbody>().position = stages[index].GridLayout.TopLeft.position;
+                gridMovement.ConfigureGrid(stages[index].GridLayout);
+            }
+        }
+#endif
+
+        for (int i = firstStageIndex; i < stages.Count; i++)
         {
             StageDefinition stage = stages[i];
 
-            if (i > 0)
+            if (i > firstStageIndex)
             {
                 yield return PrepareCameraChange(stage);
             }

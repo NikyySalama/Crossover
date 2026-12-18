@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: 4985839063847067955}
   - component: {fileID: 4222777500088099965}
   - component: {fileID: 4222777500088099966}
+  - component: {fileID: 4222777500088099967}
   m_Layer: 0
   m_Name: MainCharacter
   m_TagString: Untagged
@@ -388,3 +389,34 @@ MonoBehaviour:
   cameraTarget: {fileID: 0}
   cameraTargetHeight: 1
   cameraLookAhead: 1.5
+--- !u!114 &4222777500088099967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8692168823561030640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d93e48aad3343b79b7092d76e91b174, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementIndicators
+  arrowMaterial: {fileID: 2100000, guid: 68208b0197c94f1f95b04f9d7fb568d3, type: 2}
+  surfaceOffset: 0.005
+  arrowSizeInWorldUnits: 0.56
+  arrowThicknessInWorldUnits: 0.14
+  horizontalSeparation: 0.68
+  upperSeparation: 0.76
+  lowerSeparation: 0.68
+  arrowColor: {r: 0, g: 0.76, b: 1, a: 1}
+  outlineColor: {r: 0.012, g: 0.035, b: 0.1, a: 0}
+  outlineWidth: 0.022
+  cornerRounding: 0.055
+  shadowIntensity: 0.95
+  opacity: 1
+  animationSpeed: 1
+  displacementAmplitude: 0.1
+  pulseIntensity: 0.06
+  minimumIdleOpacity: 0.95
+  appearanceDuration: 0.15
+  disappearanceDuration: 0.1

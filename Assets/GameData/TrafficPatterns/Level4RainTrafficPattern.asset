@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1d0c6398bae3fd4d97eff271f52baeb, type: 3}
+  m_Name: Level4RainTrafficPattern
+  m_EditorClassIdentifier: Assembly-CSharp::TrafficPattern
+  steps:
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 0.4048
+  - spawns:
+    - lane: 3
+      vehicleType: 1
+    delayAfterStep: 2.1738
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    delayAfterStep: 0.0371
+  - spawns:
+    - lane: 1
+      vehicleType: 2
+    delayAfterStep: 1.6182
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 0.4118
+  - spawns:
+    - lane: 1
+      vehicleType: 1
+    delayAfterStep: 0.109
+  - spawns:
+    - lane: 3
+      vehicleType: 0
+    delayAfterStep: 0.6658
+  - spawns:
+    - lane: 2
+      vehicleType: 1
+    delayAfterStep: 1.7133
+  - spawns:
+    - lane: 0
+      vehicleType: 2
+    delayAfterStep: 1.3027
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    delayAfterStep: 0.0302
+  - spawns:
+    - lane: 3
+      vehicleType: 0
+    delayAfterStep: 0.471
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 1.4442
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.8387
+  - spawns:
+    - lane: 2
+      vehicleType: 2
+    delayAfterStep: 0.5011
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 0.805
+  - spawns:
+    - lane: 3
+      vehicleType: 1
+    delayAfterStep: 1.6832
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 0.6067
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    delayAfterStep: 0.0302
+  - spawns:
+    - lane: 3
+      vehicleType: 1
+    delayAfterStep: 0.471
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 1.5602
+  - spawns:
+    - lane: 0
+      vehicleType: 2
+    delayAfterStep: 1.3027
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    delayAfterStep: 0.2691
+  - spawns:
+    - lane: 1
+      vehicleType: 1
+    delayAfterStep: 0.457
+  - spawns:
+    - lane: 3
+      vehicleType: 0
+    delayAfterStep: 1.4512
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 0.3747
+  - spawns:
+    - lane: 2
+      vehicleType: 1
+    delayAfterStep: 0.0371
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 0.921
+  - spawns:
+    - lane: 3
+      vehicleType: 2
+    delayAfterStep: 2.559
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 0.2842
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.1427
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    delayAfterStep: 0.7262
+  - spawns:
+    - lane: 3
+      vehicleType: 0
+    delayAfterStep: 1.4512
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.4118
+  - spawns:
+    - lane: 1
+      vehicleType: 2
+    delayAfterStep: 0.1949
+  - spawns:
+    - lane: 2
+      vehicleType: 0
+    delayAfterStep: 0.6102
+  - spawns:
+    - lane: 3
+      vehicleType: 1
+    delayAfterStep: 1.7992

@@ -43,11 +43,14 @@ public class VehicleSpawner : MonoBehaviour
             return null;
         }
 
-        return Instantiate(
+        GameObject vehicle = Instantiate(
             vehiclePrefab,
             transform.position,
             transform.rotation
         );
+
+        RainWeatherController.Instance?.AttachVehicleSpray(vehicle);
+        return vehicle;
     }
 
     public bool TrySpawn(

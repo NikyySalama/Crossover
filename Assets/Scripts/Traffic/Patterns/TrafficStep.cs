@@ -13,6 +13,14 @@ public class TrafficStep
     [SerializeField]
     private float delayAfterStep;
 
+    [SerializeField] private bool windTree;
+    [SerializeField] private TreeApproach treeApproach;
+    [SerializeField] private bool stormWave;
+    public bool StormWave => stormWave;
+
+    public bool WindTree => windTree;
+    public TreeApproach TreeApproach => treeApproach;
+
     public IReadOnlyList<TrafficSpawnRequest> Spawns => spawns;
 
     public float DelayAfterStep => delayAfterStep;

@@ -25,6 +25,11 @@ public class DayNightController : MonoBehaviour
     [SerializeField]
     private TransitionRoute transitionRoute;
 
+    [Header("Dawn on the way to Level 5")]
+    [SerializeField] private TransitionRoute dawnRoute;
+
+    [SerializeField] private TransitionRoute finalNightRoute;
+
     [SerializeField]
     private TransitionMovement transitionMovement;
 
@@ -155,12 +160,30 @@ public class DayNightController : MonoBehaviour
 
         switch (GameSession.CurrentState)
         {
+            case GameplayState.Transition7To8:
+                if (finalNightRoute != null) ApplyProgress(GetRouteProgress(finalNightRoute));
+                break;
+            case GameplayState.Level8:
+                ApplyProgress(1f);
+                break;
             case GameplayState.Transition2To3:
                 ApplyProgress(GetRouteProgress());
                 break;
 
             case GameplayState.Level3:
+            case GameplayState.Transition3To4:
+            case GameplayState.Level4:
                 ApplyProgress(1f);
+                break;
+            case GameplayState.Transition4To5:
+                ApplyProgress(1f - GetRouteProgress(dawnRoute));
+                break;
+            case GameplayState.Level5:
+            case GameplayState.Transition5To6:
+            case GameplayState.Level6:
+            case GameplayState.Transition6To7:
+            case GameplayState.Level7:
+                ApplyProgress(0f);
                 break;
         }
     }
@@ -209,9 +232,9 @@ public class DayNightController : MonoBehaviour
 
     #region Transition
 
-    private float GetRouteProgress()
+    private float GetRouteProgress(TransitionRoute route = null)
     {
-        var waypoints = transitionRoute.Waypoints;
+        var waypoints = (route != null ? route : transitionRoute).Waypoints;
         Vector3 position = pathFollower.PathPosition;
         float closestDistance = float.PositiveInfinity;
         float distanceBeforeSegment = 0f;
@@ -240,7 +263,10 @@ public class DayNightController : MonoBehaviour
             distanceBeforeSegment += length;
         }
 
-        return Mathf.Clamp01(distanceAlongRoute / routeLength);
+        float totalRouteLength = 0f;
+        for (int i = 1; i < waypoints.Count; i++)
+            totalRouteLength += Vector3.Distance(waypoints[i - 1].position, waypoints[i].position);
+        return totalRouteLength > 0f ? Mathf.Clamp01(distanceAlongRoute / totalRouteLength) : 0f;
     }
 
     private void ApplyProgress(float progress)

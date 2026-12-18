@@ -16,7 +16,7 @@ MonoBehaviour:
   - spawns:
     - lane: 0
       vehicleType: 0
-    delayAfterStep: 1
+    delayAfterStep: 15
   - spawns:
     - lane: 2
       vehicleType: 0
