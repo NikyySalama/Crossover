@@ -4,13 +4,13 @@ using UnityEngine;
 public enum TreeApproach { FromWest, FromEast, FromNorth, FromSouth }
 
 [RequireComponent(typeof(Rigidbody))]
-[RequireComponent(typeof(BoxCollider))]
 public class RollingTreeHazard : MonoBehaviour
 {
     [SerializeField] private Transform rollingVisual;
     [SerializeField, Min(0.1f)] private float radius = 0.4f;
     private readonly HashSet<PlayerLives> hitPlayers = new HashSet<PlayerLives>();
     private Rigidbody body;
+    private BoxCollider[] hitBoxes;
     private Vector3 direction;
     private float speed;
     private float travelled;
@@ -20,7 +20,11 @@ public class RollingTreeHazard : MonoBehaviour
     public Vector3 TravelDirection => direction;
     public float Radius => radius;
 
-    private void Awake() => body = GetComponent<Rigidbody>();
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody>();
+        hitBoxes = GetComponentsInChildren<BoxCollider>();
+    }
 
     public void Initialize(Vector3 travelDirection, float travelSpeed, float travelDistance)
     {
@@ -39,7 +43,7 @@ public class RollingTreeHazard : MonoBehaviour
         travelled += step;
         if (travelled < distance) return;
         IsCleared = true;
-        GetComponent<BoxCollider>().enabled = false;
+        foreach (var hitBox in hitBoxes) hitBox.enabled = false;
         Destroy(gameObject);
     }
 
