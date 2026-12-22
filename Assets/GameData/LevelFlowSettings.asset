@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: LevelFlowSettings
   m_EditorClassIdentifier: Assembly-CSharp::LevelFlowSettings
   levelCompleteDuration: 2
+  transitionTrafficLeadTime: 2

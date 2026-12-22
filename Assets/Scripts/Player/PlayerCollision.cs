@@ -14,25 +14,18 @@ public class PlayerCollision : MonoBehaviour
 
     private void Awake()
     {
-        playerLives =
-            GetComponent<PlayerLives>();
+        playerLives = GetComponent<PlayerLives>();
     }
 
-    private void OnTriggerEnter(
-        Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        FlyingDebrisHazard debris = other.GetComponentInParent<FlyingDebrisHazard>();
-        if (debris != null) { debris.TryHit(playerLives); return; }
         RollingTreeHazard tree = other.GetComponentInParent<RollingTreeHazard>();
         if (tree != null)
         {
             tree.TryHit(playerLives);
             return;
         }
-        VehicleMovement vehicle =
-            other.GetComponentInParent<
-                VehicleMovement
-            >();
+        VehicleMovement vehicle = other.GetComponentInParent<VehicleMovement>();
 
         if (vehicle == null)
         {
@@ -45,7 +38,6 @@ public class PlayerCollision : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
         other.GetComponentInParent<RollingTreeHazard>()?.TryHit(playerLives);
-        other.GetComponentInParent<FlyingDebrisHazard>()?.TryHit(playerLives);
     }
 
     #endregion

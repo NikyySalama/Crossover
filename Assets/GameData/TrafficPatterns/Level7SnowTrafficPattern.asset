@@ -16,144 +16,272 @@ MonoBehaviour:
   - spawns:
     - lane: 0
       vehicleType: 0
-    delayAfterStep: 2.2
+    delayAfterStep: 1.2
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
-    - lane: 0
+    - lane: 2
       vehicleType: 1
-    delayAfterStep: 2.2
+    delayAfterStep: 1.2
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 0
       vehicleType: 2
-    delayAfterStep: 2.2
+    delayAfterStep: 1
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 0
       vehicleType: 0
-    delayAfterStep: 2.2
+    delayAfterStep: 1
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 1
       vehicleType: 1
-    delayAfterStep: 2.2
+    delayAfterStep: 0.8
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
-    - lane: 1
+    - lane: 3
       vehicleType: 2
-    delayAfterStep: 2.2
+    delayAfterStep: 0.4
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 1
       vehicleType: 0
-    delayAfterStep: 2.2
+    delayAfterStep: 0.6
     windTree: 0
     treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.4
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 2
+      vehicleType: 2
+    delayAfterStep: 1
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 3
+      vehicleType: 0
+    delayAfterStep: 1.2
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.8
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 1
-      vehicleType: 1
-    delayAfterStep: 2.2
+      vehicleType: 2
+    delayAfterStep: 1
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
+    - lane: 3
+      vehicleType: 0
+    delayAfterStep: 0.9
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 0.8
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 3
+      vehicleType: 0
+    delayAfterStep: 0.9
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 0.7
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.8
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 2
+    delayAfterStep: 0.9
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 1.2
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 1.3
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 1
+      vehicleType: 2
+    delayAfterStep: 1
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 0.4
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 2
+      vehicleType: 1
+    delayAfterStep: 0.8
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 3
+      vehicleType: 2
+    delayAfterStep: 0.9
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 1.2
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 3
+      vehicleType: 0
     - lane: 2
       vehicleType: 2
     delayAfterStep: 2.2
     windTree: 0
     treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 1
+      vehicleType: 1
+    delayAfterStep: 1
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 3
+      vehicleType: 2
+    delayAfterStep: 0.5
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 0.8
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 3
+      vehicleType: 2
+    - lane: 2
+      vehicleType: 1
+    delayAfterStep: 0.9
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 0
+      vehicleType: 1
+    delayAfterStep: 0.8
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 2
       vehicleType: 0
-    delayAfterStep: 2.2
+    delayAfterStep: 1
     windTree: 0
     treeApproach: 0
-  - spawns:
-    - lane: 2
-      vehicleType: 1
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
-  - spawns:
-    - lane: 2
-      vehicleType: 2
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
-  - spawns:
-    - lane: 3
-      vehicleType: 0
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
-  - spawns:
-    - lane: 3
-      vehicleType: 1
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 3
       vehicleType: 2
-    delayAfterStep: 2.2
+    delayAfterStep: 1.2
     windTree: 0
     treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 3
       vehicleType: 0
-    delayAfterStep: 2.2
+    delayAfterStep: 0.7
     windTree: 0
     treeApproach: 0
-  - spawns:
-    - lane: 0
-      vehicleType: 1
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
-  - spawns:
-    - lane: 0
-      vehicleType: 2
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
-  - spawns:
-    - lane: 0
-      vehicleType: 0
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
-  - spawns:
-    - lane: 0
-      vehicleType: 1
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
-  - spawns:
-    - lane: 1
-      vehicleType: 2
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 1
       vehicleType: 0
-    delayAfterStep: 2.2
+    - lane: 0
+      vehicleType: 0
+    delayAfterStep: 1
     windTree: 0
     treeApproach: 0
-  - spawns:
-    - lane: 1
-      vehicleType: 1
-    delayAfterStep: 2.2
-    windTree: 0
-    treeApproach: 0
+    stormWave: 0
   - spawns:
     - lane: 1
       vehicleType: 2
-    delayAfterStep: 2.2
+    delayAfterStep: 0.8
     windTree: 0
     treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 3
+      vehicleType: 1
+    delayAfterStep: 1
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0
+  - spawns:
+    - lane: 1
+      vehicleType: 0
+    delayAfterStep: 0.8
+    windTree: 0
+    treeApproach: 0
+    stormWave: 0

@@ -1,26 +1,36 @@
 using UnityEngine;
 
-// Weather belongs to the fourth level, including its approach, and never changes controls.
+// Rain belongs to the fourth level and its approach; puddles remain through its exit.
 public class RainWeatherController : MonoBehaviour
 {
     public static RainWeatherController Instance { get; private set; }
 
     [Header("Scene")]
-    [SerializeField] private Transform player;
-    [SerializeField] private GridLayout rainyIntersection;
-    [SerializeField] private ParticleSystem rain;
-    [SerializeField] private ParticleSystem spray;
-    [SerializeField] private GameObject puddles;
-    [SerializeField] private AudioSource ambience;
-    [SerializeField] private Material rainCurtainMaterial;
-
+    [SerializeField]
+    private Transform player;
+    [SerializeField]
+    private GridLayout rainyIntersection;
+    [SerializeField]
+    private ParticleSystem rain;
+    [SerializeField]
+    private ParticleSystem spray;
+    [SerializeField]
+    private GameObject puddles;
+    [SerializeField]
+    private AudioSource ambience;
+    [SerializeField]
+    private Material rainCurtainMaterial;
     [Header("Shower cycle (seconds)")]
-    [SerializeField, Min(1f)] private float calmDuration = 6f;
-    [SerializeField, Min(1f)] private float showerDuration = 4f;
-    [SerializeField, Min(0.1f)] private float fadeDuration = 2f;
-    [SerializeField, Min(0f)] private float calmEmission = 650f;
-    [SerializeField, Min(0f)] private float showerEmission = 1900f;
-
+    [SerializeField, Min(1f)]
+    private float calmDuration = 6f;
+    [SerializeField, Min(1f)]
+    private float showerDuration = 4f;
+    [SerializeField, Min(0.1f)]
+    private float fadeDuration = 2f;
+    [SerializeField, Min(0f)]
+    private float calmEmission = 650f;
+    [SerializeField, Min(0f)]
+    private float showerEmission = 1900f;
     public float Intensity { get; private set; }
     public bool IsRaining => Intensity > 0.05f;
 
@@ -37,16 +47,16 @@ public class RainWeatherController : MonoBehaviour
     private MaterialPropertyBlock curtainProperties;
     private float weatherTime;
     private Transform[] puddleSurfaces;
-    private PuddlePlanarReflection puddleReflection;
-    private bool reflectionApplied;
-
     public float CurtainStrength { get; private set; }
 
     private void Awake()
     {
         Instance = this;
         foreach (Transform cell in rainyIntersection.GetCells())
+        {
             intersectionCenter += cell.position * 0.25f;
+        }
+
         rain.gameObject.SetActive(false);
         spray.gameObject.SetActive(false);
         rain.gameObject.layer = 1; // TransparentFX: excluded from the water reflection capture.
@@ -54,9 +64,12 @@ public class RainWeatherController : MonoBehaviour
         puddles.SetActive(false);
         var surfaces = puddles.GetComponentsInChildren<MeshRenderer>(true);
         puddleSurfaces = new Transform[surfaces.Length];
-        for (int i = 0; i < surfaces.Length; i++) puddleSurfaces[i] = surfaces[i].transform;
-        puddleReflection = gameObject.AddComponent<PuddlePlanarReflection>();
-        puddleReflection.Initialize(surfaces);
+        for (int i = 0; i < surfaces.Length; i++)
+        {
+            puddleSurfaces[i] = surfaces[i].transform;
+        }
+
+        gameObject.AddComponent<PuddlePlanarReflection>().Initialize(surfaces);
         if (rainCurtainMaterial != null)
         {
             var sheet = GameObject.CreatePrimitive(PrimitiveType.Quad);
@@ -75,7 +88,11 @@ public class RainWeatherController : MonoBehaviour
 
     private void Start()
     {
-        if (ActionsManager.Instance == null) return;
+        if (ActionsManager.Instance == null)
+        {
+            return;
+        }
+
         ActionsManager.Instance.OnGameWon += Finish;
         ActionsManager.Instance.OnGameOver += Finish;
     }
@@ -87,28 +104,40 @@ public class RainWeatherController : MonoBehaviour
         float target = 0f;
         if (active)
         {
-            if (!capturedFog) CaptureFog();
+            if (!capturedFog)
+            {
+                CaptureFog();
+            }
+
             elapsed += Time.deltaTime;
             // Calm -> build-up -> heavy shower -> clearing. No abrupt visibility cuts.
             float cycle = Mathf.Repeat(elapsed, calmDuration + showerDuration + 2f * fadeDuration);
-            float shower = Mathf.SmoothStep(0f, 1f, (cycle - calmDuration) / fadeDuration)
-                * (1f - Mathf.SmoothStep(0f, 1f, (cycle - calmDuration - fadeDuration - showerDuration) / fadeDuration));
+            float shower = Mathf.SmoothStep(0f, 1f, (cycle - calmDuration) / fadeDuration) * (1f - Mathf.SmoothStep(0f, 1f, (cycle - calmDuration - fadeDuration - showerDuration) / fadeDuration));
             target = approach ? 0.35f : Mathf.Lerp(0.4f, 1f, shower);
         }
 
         Intensity = Mathf.MoveTowards(Intensity, target, Time.deltaTime / fadeDuration);
         weatherTime += Time.deltaTime;
         UpdateCurtains();
-        UpdatePuddleReflection();
         bool visible = Intensity > 0.001f;
         rain.gameObject.SetActive(visible);
         spray.gameObject.SetActive(visible);
-        puddles.SetActive(visible);
+        // Wet ground outlasts the shower, until the outgoing transition completes.
+        puddles.SetActive(approach || GameSession.CurrentState == GameplayState.Level4 ||
+            GameSession.CurrentState == GameplayState.Transition4To5);
         if (visible)
         {
             rain.transform.position = player.position + Vector3.up * 12f;
-            if (!rain.isPlaying) rain.Play();
-            if (!spray.isPlaying) spray.Play();
+            if (!rain.isPlaying)
+            {
+                rain.Play();
+            }
+
+            if (!spray.isPlaying)
+            {
+                spray.Play();
+            }
+
             var emission = rain.emission;
             emission.rateOverTime = Mathf.Lerp(calmEmission, showerEmission, Intensity) * Mathf.Clamp01(Intensity * 3f);
             var main = rain.main;
@@ -122,39 +151,61 @@ public class RainWeatherController : MonoBehaviour
                 RenderSettings.fogStartDistance = Mathf.Lerp(30f, 14f, Intensity);
                 RenderSettings.fogEndDistance = Mathf.Lerp(70f, 38f, Intensity);
             }
-            else if (capturedFog) RestoreFog();
+            else if (capturedFog)
+            {
+                RestoreFog();
+            }
         }
-        else if (capturedFog) RestoreFog();
+        else if (capturedFog)
+        {
+            RestoreFog();
+        }
 
         if (ambience != null)
         {
             float sfx = AudioManager.Instance != null ? AudioManager.Instance.SFXVolume : 1f;
             // Mixer routing handles the user's SFX volume; this only handles pause and weather.
             ambience.volume = Intensity * 0.32f;
-            if (Time.timeScale == 0f || !visible || sfx <= 0f) ambience.Pause();
-            else if (!ambience.isPlaying) ambience.Play();
+            if (Time.timeScale == 0f || !visible || sfx <= 0f)
+            {
+                ambience.Pause();
+            }
+            else if (!ambience.isPlaying)
+            {
+                ambience.Play();
+            }
         }
     }
 
     public void AttachVehicleSpray(GameObject vehicle)
     {
-        if (!IsRaining) return;
+        if (!IsRaining)
+        {
+            return;
+        }
+
         vehicle.AddComponent<RainVehicleSpray>().Initialize(this);
     }
 
     private void UpdateCurtains()
     {
-        CurtainStrength = GameSession.CurrentState == GameplayState.Level4
-            ? Mathf.SmoothStep(0f, 1f, (Intensity - 0.42f) / 0.58f) : 0f;
-        if (curtain == null) return;
+        CurtainStrength = GameSession.CurrentState == GameplayState.Level4 ? Mathf.SmoothStep(0f, 1f, (Intensity - 0.42f) / 0.58f) : 0f;
+        if (curtain == null)
+        {
+            return;
+        }
+
         Camera view = Camera.main;
         bool show = view != null && CurtainStrength > 0.001f;
         curtain.gameObject.SetActive(show);
-        if (!show) return;
+        if (!show)
+        {
+            return;
+        }
+
         curtain.SetParent(view.transform, false);
         float distance = view.nearClipPlane + 0.1f;
-        float height = view.orthographic ? view.orthographicSize * 2f
-            : 2f * distance * Mathf.Tan(view.fieldOfView * Mathf.Deg2Rad * 0.5f);
+        float height = view.orthographic ? view.orthographicSize * 2f : 2f * distance * Mathf.Tan(view.fieldOfView * Mathf.Deg2Rad * 0.5f);
         curtain.localPosition = Vector3.forward * distance;
         curtain.localRotation = Quaternion.identity;
         curtain.localScale = new Vector3(height * view.aspect, height, 1f);
@@ -170,19 +221,22 @@ public class RainWeatherController : MonoBehaviour
         foreach (Transform surface in puddleSurfaces)
         {
             Vector3 local = surface.InverseTransformPoint(position);
-            if (local.x * local.x + local.y * local.y < 0.16f) return true;
+            if (local.x * local.x + local.y * local.y < 0.16f)
+            {
+                return true;
+            }
         }
-        return false;
-    }
 
-    private void UpdatePuddleReflection()
-    {
-        reflectionApplied = puddleReflection != null && puddleReflection.IsReady;
+        return false;
     }
 
     public void EmitSpray(Vector3 position, Vector3 forward)
     {
-        if (!IsRaining || !spray.gameObject.activeInHierarchy) return;
+        if (!IsRaining || !spray.gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
         Vector3 right = Vector3.Cross(Vector3.up, forward);
         for (int side = -1; side <= 1; side += 2)
         {
@@ -202,7 +256,6 @@ public class RainWeatherController : MonoBehaviour
     }
 
     private void Finish() => finished = true;
-
     private void CaptureFog()
     {
         originalFog = RenderSettings.fog;
@@ -227,21 +280,56 @@ public class RainWeatherController : MonoBehaviour
 
     private void OnDisable()
     {
-        if (capturedFog) RestoreFog();
-        if (rain != null) rain.gameObject.SetActive(false);
-        if (spray != null) spray.gameObject.SetActive(false);
-        if (puddles != null) puddles.SetActive(false);
-        if (ambience != null) ambience.Stop();
+        if (capturedFog)
+        {
+            RestoreFog();
+        }
+
+        if (rain != null)
+        {
+            rain.gameObject.SetActive(false);
+        }
+
+        if (spray != null)
+        {
+            spray.gameObject.SetActive(false);
+        }
+
+        if (puddles != null)
+        {
+            puddles.SetActive(false);
+        }
+
+        if (ambience != null)
+        {
+            ambience.Stop();
+        }
+
         Intensity = 0f;
         CurtainStrength = 0f;
-        if (curtain != null) curtain.gameObject.SetActive(false);
+        if (curtain != null)
+        {
+            curtain.gameObject.SetActive(false);
+        }
     }
 
     private void OnDestroy()
     {
-        if (Instance == this) Instance = null;
-        if (curtain != null) Destroy(curtain.gameObject);
-        if (ActionsManager.Instance == null) return;
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+
+        if (curtain != null)
+        {
+            Destroy(curtain.gameObject);
+        }
+
+        if (ActionsManager.Instance == null)
+        {
+            return;
+        }
+
         ActionsManager.Instance.OnGameWon -= Finish;
         ActionsManager.Instance.OnGameOver -= Finish;
     }

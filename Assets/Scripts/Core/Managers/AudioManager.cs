@@ -292,9 +292,9 @@ public class AudioManager : MonoBehaviour
     }
 
     private float SetVolume(
-    string mixerParameter,
-    string playerPrefKey,
-    float volume)
+        string mixerParameter,
+        string playerPrefKey,
+        float volume)
     {
         float normalizedVolume =
             Mathf.Clamp01(volume);
@@ -341,7 +341,7 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    private void ApplyMixerVolume( string mixerParameter, float volume)
+    private void ApplyMixerVolume(string mixerParameter, float volume)
     {
         float normalizedVolume =
             Mathf.Clamp01(volume);

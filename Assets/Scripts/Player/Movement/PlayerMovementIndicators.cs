@@ -14,9 +14,9 @@ public sealed class PlayerMovementIndicators : MonoBehaviour
     [Header("Layout (world units)")]
     // Deliberately a new serialized name: legacy arrowSize overrides were in pixels.
     // FormerlySerializedAs would incorrectly migrate values such as 24 into world units.
-    [SerializeField, Min(0.05f)] private float arrowSizeInWorldUnits = 0.56f;
+    [SerializeField, Min(0.05f)] private float arrowSizeInWorldUnits = 0.504f;
     [Tooltip("Physical thickness of the solid arrow, independent of its width or ground clearance.")]
-    [SerializeField, Min(0.01f)] private float arrowThicknessInWorldUnits = 0.14f;
+    [SerializeField, Min(0.01f)] private float arrowThicknessInWorldUnits = 0.126f;
     [Tooltip("Distance from the cell center along its movement path.")]
     [SerializeField, Min(0f)] private float horizontalSeparation = 0.68f;
     [SerializeField, Min(0f)] private float upperSeparation = 0.76f;

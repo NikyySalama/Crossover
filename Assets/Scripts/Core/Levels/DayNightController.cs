@@ -263,10 +263,9 @@ public class DayNightController : MonoBehaviour
             distanceBeforeSegment += length;
         }
 
-        float totalRouteLength = 0f;
-        for (int i = 1; i < waypoints.Count; i++)
-            totalRouteLength += Vector3.Distance(waypoints[i - 1].position, waypoints[i].position);
-        return totalRouteLength > 0f ? Mathf.Clamp01(distanceAlongRoute / totalRouteLength) : 0f;
+        return distanceBeforeSegment > 0f
+            ? Mathf.Clamp01(distanceAlongRoute / distanceBeforeSegment)
+            : 0f;
     }
 
     private void ApplyProgress(float progress)

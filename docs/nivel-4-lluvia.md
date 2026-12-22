@@ -1,6 +1,6 @@
 # Nivel 4: lluvia intensa
 
-El recorrido continúa desde el tercer cruce por `TransitionLevel3_4` hasta `Level4`, ubicado en x=108. La victoria ocurre al terminar el tráfico del cuarto nivel. La transición forma parte del progreso del nivel 3, como en los recorridos anteriores.
+El recorrido continúa desde el tercer cruce por `TransitionLevel3_4` hasta `Level4`, ubicado en x=108. Al terminar el tráfico continúa hacia el nivel 5. La transición forma parte del progreso del nivel 3, como en los recorridos anteriores; la victoria definitiva ocurre al completar el nivel 8.
 
 La lluvia empieza suavemente durante la transición. En el cruce alterna 6 segundos de lluvia moderada, 2 de aumento, 4 de chaparrón y 2 de descenso. Los parámetros se ajustan en `Level4RainWeather`, mediante `RainWeatherController`.
 
@@ -12,7 +12,7 @@ El agua usa una reflexión planar compartida entre los charcos, mediante `Puddle
 
 El shader combina ese reflejo con una muestra del asfalto de la textura opaca de la cámara, distorsionada por ondas pequeñas. Los contornos tienen un borde húmedo fino y discontinuo; las gotas generan arcos pequeños y las luces reales del escenario generan brillos especulares. `Reflection strength` controla la mezcla del reflejo (0,32), `Rain ripple highlights` las gotas y el alfa de `Water tint` el recubrimiento (0,9). El color final ya incluye el asfalto refractado, por lo que ese alfa no equivale a una mancha opaca. Se eliminaron el color plano de cielo y el brillo uniforme artificial de la versión anterior.
 
-`Level4RainTrafficPattern.asset` conserva la secuencia del patrón completo del nivel 3, con intervalos un 16 % más largos. No usa el patrón corto de pruebas asignado actualmente a los niveles anteriores.
+`Level4RainTrafficPattern.asset` conserva la secuencia del patrón completo del nivel 3, con intervalos un 16 % más largos. Los niveles 1 a 3 también usan sus patrones completos.
 
 El sonido de lluvia se mezcla por SFX. La pausa detiene el avance del clima y silencia el ambiente; al ganar o perder, la lluvia se desvanece. Al desactivar el controlador se restauran los valores de niebla previos. Los niveles 1 a 3 no activan los efectos.
 

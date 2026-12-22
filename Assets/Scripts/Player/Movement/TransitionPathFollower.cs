@@ -5,16 +5,12 @@ public class TransitionPathFollower : MonoBehaviour
 {
     #region Constants
 
-    private const float MIN_SQR_DIRECTION_MAGNITUDE = 0.001f;
+    private const float MIN_SQR_DIRECTION_MAGNITUDE = 0.00000001f;
 
     #endregion
 
 
     #region Properties
-
-    [Header("Path")]
-    [SerializeField]
-    private float waypointReachDistance = 0.1f;
 
     private IReadOnlyList<Transform> waypoints;
     private int targetWaypointIndex;
@@ -69,33 +65,26 @@ public class TransitionPathFollower : MonoBehaviour
             return false;
         }
 
-        Vector3 targetPosition =
-            waypoints[targetWaypointIndex].position;
-
-        pathPosition = Vector3.MoveTowards(
-            pathPosition,
-            targetPosition,
-            distance
-        );
-
-        if (Vector3.Distance(
-                pathPosition,
-                targetPosition
-            ) > waypointReachDistance)
+        // Spend only the requested travel distance, including when crossing a waypoint.
+        // A proximity threshold must not snap the player through the final stretch.
+        distance = Mathf.Max(0f, distance);
+        while (targetWaypointIndex < waypoints.Count)
         {
-            return false;
+            Vector3 targetPosition = waypoints[targetWaypointIndex].position;
+            float remaining = Vector3.Distance(pathPosition, targetPosition);
+            if (remaining > distance)
+            {
+                pathPosition = Vector3.MoveTowards(pathPosition, targetPosition, distance);
+                return false;
+            }
+
+            pathPosition = targetPosition;
+            distance -= remaining;
+            targetWaypointIndex++;
         }
 
-        pathPosition = targetPosition;
-        targetWaypointIndex++;
-
-        if (targetWaypointIndex >= waypoints.Count)
-        {
-            isCompleted = true;
-            return true;
-        }
-
-        return false;
+        isCompleted = true;
+        return true;
     }
 
     public Vector3 GetCurrentDirection(
@@ -107,27 +96,24 @@ public class TransitionPathFollower : MonoBehaviour
             return fallbackForward;
         }
 
-        if (targetWaypointIndex >= waypoints.Count)
+        // Use the segment's direction even when the remaining distance is tiny.
+        // Falling back to the character's forward axis would rotate its lane offset.
+        int segment = Mathf.Clamp(targetWaypointIndex, 1, waypoints.Count - 1);
+        for (int i = segment; i < waypoints.Count; i++)
         {
-            Vector3 finalDirection =
-                waypoints[waypoints.Count - 1].position -
-                waypoints[waypoints.Count - 2].position;
-
-            finalDirection.y = 0f;
-
-            return finalDirection.normalized;
+            Vector3 direction = waypoints[i].position - waypoints[i - 1].position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude >= MIN_SQR_DIRECTION_MAGNITUDE) return direction.normalized;
         }
 
-        Vector3 direction =
-            waypoints[targetWaypointIndex].position -
-            pathPosition;
+        for (int i = segment - 1; i > 0; i--)
+        {
+            Vector3 direction = waypoints[i].position - waypoints[i - 1].position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude >= MIN_SQR_DIRECTION_MAGNITUDE) return direction.normalized;
+        }
 
-        direction.y = 0f;
-
-        return direction.sqrMagnitude <
-            MIN_SQR_DIRECTION_MAGNITUDE
-                ? fallbackForward
-                : direction.normalized;
+        return fallbackForward;
     }
 
     #endregion

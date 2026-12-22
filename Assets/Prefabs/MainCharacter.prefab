@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 868a894a1fc9ebb4aa2b3ba189ce5f64, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::TransitionPathFollower
-  waypointReachDistance: 0.1
 --- !u!4 &1794904870735120304
 Transform:
   m_ObjectHideFlags: 0
@@ -403,8 +402,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementIndicators
   arrowMaterial: {fileID: 2100000, guid: 68208b0197c94f1f95b04f9d7fb568d3, type: 2}
   surfaceOffset: 0.005
-  arrowSizeInWorldUnits: 0.56
-  arrowThicknessInWorldUnits: 0.14
+  arrowSizeInWorldUnits: 0.504
+  arrowThicknessInWorldUnits: 0.126
   horizontalSeparation: 0.68
   upperSeparation: 0.76
   lowerSeparation: 0.68

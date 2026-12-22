@@ -226,7 +226,8 @@ public class LevelFlowManager : MonoBehaviour
 
             PrepareStage(stage, i == 0);
 
-            yield return RunStage(stage);
+            StageDefinition followingStage = i + 1 < stages.Count ? stages[i + 1] : null;
+            yield return RunStage(stage, followingStage);
 
             if (stage.CompletesLevel || i == stages.Count - 1)
             {
@@ -246,7 +247,7 @@ public class LevelFlowManager : MonoBehaviour
         playerInputManager.enabled = false;
     }
 
-    private IEnumerator RunStage(StageDefinition stage)
+    private IEnumerator RunStage(StageDefinition stage, StageDefinition followingStage)
     {
         trafficCompleted = false;
         routeCompleted = false;
@@ -255,6 +256,8 @@ public class LevelFlowManager : MonoBehaviour
         {
             playerInputManager.enabled = false;
 
+            yield return new WaitUntil(() => !gridMovement.IsBusy);
+
             yield return countdownController.PlayCountdown();
 
             playerInputManager.enabled = true;
@@ -262,11 +265,20 @@ public class LevelFlowManager : MonoBehaviour
             stage.Traffic.PatternCompleted +=
                 OnTrafficCompleted;
 
-            stage.Traffic.StartPattern();
+            // Fill the next stretch before the final spawns and intersection clearance.
+            System.Action startFollowingTraffic = () => StartFollowingTraffic(stage, followingStage);
+            stage.Traffic.SpawningFinishing += startFollowingTraffic;
 
-            yield return new WaitUntil(
-                () => trafficCompleted
-            );
+            stage.Traffic.StartPattern(levelFlowSettings.TransitionTrafficLeadTime);
+
+            try
+            {
+                yield return new WaitUntil(() => trafficCompleted);
+            }
+            finally
+            {
+                stage.Traffic.SpawningFinishing -= startFollowingTraffic;
+            }
 
             stage.Traffic.PatternCompleted -=
                 OnTrafficCompleted;
@@ -280,11 +292,14 @@ public class LevelFlowManager : MonoBehaviour
         }
         else
         {
-            playerInputManager.enabled = true;
+            playerInputManager.enabled = false;
 
             transitionMovement.StartTransition(
                 stage.Route
             );
+
+            yield return new WaitUntil(() => !transitionMovement.IsEnteringRoute);
+            playerInputManager.enabled = true;
 
             stage.Traffic.StartPattern();
 
@@ -305,6 +320,22 @@ public class LevelFlowManager : MonoBehaviour
 
 
     #region Stage Preparation
+
+
+    private void StartFollowingTraffic(StageDefinition stage, StageDefinition followingStage)
+    {
+        if (stage.CompletesLevel || followingStage == null || followingStage.Type != StageType.Transition)
+        {
+            return;
+        }
+
+        if (followingStage.DestroyZones != null)
+        {
+            followingStage.DestroyZones.SetActive(true);
+        }
+
+        followingStage.Traffic.StartPattern();
+    }
 
 
     private void PrepareStage(

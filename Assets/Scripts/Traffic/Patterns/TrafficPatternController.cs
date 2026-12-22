@@ -30,6 +30,8 @@ public class TrafficPatternController : MonoBehaviour
 
     public int CompletedSteps { get; private set; }
 
+    public float RemainingSpawnTime { get; private set; }
+
     public int TotalSteps =>
         trafficPattern != null
             ? trafficPattern.StepCount * repetitions
@@ -44,6 +46,10 @@ public class TrafficPatternController : MonoBehaviour
     #region Events
 
     public event Action PatternCompleted;
+
+    public event Action SpawningCompleted;
+
+    public event Action SpawningFinishing;
 
     public event Action<
         TrafficPatternController,
@@ -102,6 +108,11 @@ public class TrafficPatternController : MonoBehaviour
 
     public void StartPattern()
     {
+        StartPattern(0f);
+    }
+
+    public void StartPattern(float finishingNoticeTime)
+    {
         if (IsRunning)
         {
             return;
@@ -118,10 +129,15 @@ public class TrafficPatternController : MonoBehaviour
         }
 
         CompletedSteps = 0;
+        RemainingSpawnTime = 0f;
+        foreach (TrafficStep step in trafficPattern.Steps)
+        {
+            RemainingSpawnTime += step.DelayAfterStep * repetitions;
+        }
         NotifyProgressChanged();
 
         patternCoroutine =
-            StartCoroutine(PlayPattern());
+            StartCoroutine(PlayPattern(Mathf.Max(0f, finishingNoticeTime)));
     }
 
     public void StopPattern()
@@ -161,8 +177,25 @@ public class TrafficPatternController : MonoBehaviour
         spawnedVehicles.Clear();
     }
 
-    private IEnumerator PlayPattern()
+    private IEnumerator PlayPattern(float finishingNoticeTime)
     {
+        // Keep authored intervals on the same clock as vehicle movement. Absolute
+        // deadlines avoid adding a rendered frame of delay to every short step.
+        double nextStepTime = Time.fixedTimeAsDouble;
+        double endTime = nextStepTime + RemainingSpawnTime;
+        bool finishingNotified = false;
+        var nextPhysicsStep = new WaitForFixedUpdate();
+
+        void UpdateRemainingTime()
+        {
+            RemainingSpawnTime = Mathf.Max(0f, (float)(endTime - Time.fixedTimeAsDouble));
+            if (!finishingNotified && RemainingSpawnTime <= finishingNoticeTime + 0.00001f)
+            {
+                finishingNotified = true;
+                SpawningFinishing?.Invoke();
+            }
+        }
+
         for (int repetition = 0;
              repetition < repetitions;
              repetition++)
@@ -176,14 +209,26 @@ public class TrafficPatternController : MonoBehaviour
                 }
                 SpawnStep(step);
 
-                yield return new WaitForSeconds(
-                    step.DelayAfterStep
-                );
+                nextStepTime += step.DelayAfterStep;
+                while (Time.fixedTimeAsDouble + 0.00001 < nextStepTime)
+                {
+                    UpdateRemainingTime();
+                    yield return nextPhysicsStep;
+                }
 
+                UpdateRemainingTime();
                 CompletedSteps++;
                 NotifyProgressChanged();
             }
         }
+
+        RemainingSpawnTime = 0f;
+        if (!finishingNotified)
+        {
+            SpawningFinishing?.Invoke();
+        }
+
+        SpawningCompleted?.Invoke();
 
         // Repetitions keep their normal rhythm. Drain traffic only at the end,
         // while the current stage's destroy zones and player controls are active.

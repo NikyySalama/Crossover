@@ -28,6 +28,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
 
     private Rigidbody rb;
     private Player player;
+    private CharacterOrientationController orientationController;
 
     #endregion
 
@@ -39,6 +40,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
 
     private Vector3 targetPosition;
     private bool isMoving;
+    private bool isEnteringGrid;
     private Vector3 moveOrigin;
 
     #endregion
@@ -59,6 +61,8 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
         isMoving || isJumping;
 
     public bool IsMoving => isMoving;
+
+    public bool IsEnteringGrid => isEnteringGrid;
 
     public bool IsJumping => isJumping;
 
@@ -90,6 +94,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
     {
         rb = GetComponent<Rigidbody>();
         player = GetComponent<Player>();
+        orientationController = GetComponent<CharacterOrientationController>();
     }
 
 
@@ -108,14 +113,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
             return;
         }
 
-        groundY = rb.position.y;
-        targetPosition = GetCellPosition();
-
-        rb.position = new Vector3(
-            targetPosition.x,
-            groundY,
-            targetPosition.z
-        );
+        BeginGridEntry();
     }
 
     private void FixedUpdate()
@@ -136,6 +134,8 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
 
     public void Move(GridDirection direction)
     {
+        if (isEnteringGrid) return;
+
         if (!TryUpdateGridIndex(direction))
         {
             return;
@@ -199,12 +199,20 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
             targetPosition.z
         );
 
+        float speed = isEnteringGrid
+            ? player.Stats.TransitionForwardSpeed
+            : player.Stats.GridMoveSpeed * (snow != null
+                ? snow.GetMoveSpeedMultiplier(currentGridLayout, moveOrigin, horizontalTarget) : 1f);
+
+        if (isEnteringGrid && orientationController != null)
+        {
+            orientationController.UpdateOrientation(horizontalTarget - currentPosition);
+        }
+
         Vector3 newPosition = Vector3.MoveTowards(
             currentPosition,
             horizontalTarget,
-            player.Stats.GridMoveSpeed * (snow != null
-                ? snow.GetMoveSpeedMultiplier(currentGridLayout, moveOrigin, horizontalTarget) : 1f) *
-            Time.fixedDeltaTime
+            speed * Time.fixedDeltaTime
         );
 
         if (HasReachedTarget(newPosition))
@@ -212,6 +220,11 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
             newPosition.x = targetPosition.x;
             newPosition.z = targetPosition.z;
             isMoving = false;
+            if (isEnteringGrid)
+            {
+                isEnteringGrid = false;
+                orientationController?.RestoreOriginalRotation();
+            }
         }
 
         return newPosition;
@@ -226,7 +239,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
         );
 
         return distance <
-            player.Stats.GridArrivalTolerance;
+            (isEnteringGrid ? 0.0001f : player.Stats.GridArrivalTolerance);
     }
 
     #endregion
@@ -236,7 +249,7 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
 
     public void Jump()
     {
-        if (isJumping)
+        if (isJumping || isEnteringGrid)
         {
             return;
         }
@@ -344,18 +357,22 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
         currentRow = closestIndex / 2;
         currentColumn = closestIndex % 2;
 
+        BeginGridEntry();
+    }
+
+    private void BeginGridEntry()
+    {
         targetPosition = GetCellPosition();
-        isMoving = false;
+        moveOrigin = rb.position;
         isJumping = false;
         jumpTimer = 0f;
 
         groundY = rb.position.y;
 
-        rb.position = new Vector3(
-            targetPosition.x,
-            groundY,
-            targetPosition.z
-        );
+        // Keep the actual position. FixedUpdate walks into the selected cell.
+        isEnteringGrid = true;
+        isMoving = !HasReachedTarget(rb.position);
+        isEnteringGrid = isMoving;
     }
 
     #endregion

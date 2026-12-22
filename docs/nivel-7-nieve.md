@@ -1,6 +1,6 @@
 # Nivel 7: nieve y acumulaciones
 
-El séptimo cruce está en x=216. Se llega por `TransitionLevel6_7`, con su recorrido, cámara, tráfico y progreso; la victoria pasa al final del nivel 7. Continúa de día.
+El séptimo cruce está en x=216. Se llega por `TransitionLevel6_7`, con su recorrido, cámara, tráfico y progreso. Continúa de día y, al completarlo, comienza la transición nocturna al nivel 8, donde se alcanza la victoria definitiva.
 
 `Level7Snow` contiene `SnowWeatherController`. La nevada usa copos pequeños de bordes suaves distribuidos por el escenario. Cada 4,5 segundos aproximadamente, mientras circula el tráfico, se elige un cuadrante entre las cuatro posiciones del jugador. Se prefieren los que están libres y se evita repetir la última caída.
 

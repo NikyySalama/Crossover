@@ -13,6 +13,10 @@ public class LevelFlowSettings : ScriptableObject
     [SerializeField]
     private float levelCompleteDuration = 2f;
 
+    [Min(0f)]
+    [SerializeField]
+    private float transitionTrafficLeadTime = 2f;
+
     #endregion
 
 
@@ -20,6 +24,8 @@ public class LevelFlowSettings : ScriptableObject
 
     public float LevelCompleteDuration =>
         levelCompleteDuration;
+
+    public float TransitionTrafficLeadTime => transitionTrafficLeadTime;
 
     #endregion
 }

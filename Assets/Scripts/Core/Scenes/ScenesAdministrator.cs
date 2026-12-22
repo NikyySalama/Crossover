@@ -4,6 +4,8 @@ using System.Collections;
 
 public class ScenesAdministrator : MonoBehaviour
 {
+    private bool isLoading;
+
     #region Scene Navigation
 
     public void LoadMenu()
@@ -13,6 +15,10 @@ public class ScenesAdministrator : MonoBehaviour
 
     public void StartNewGame()
     {
+        if (isLoading)
+        {
+            return;
+        }
         GameSession.StartNewGame();
 
         LoadThroughLoading(
@@ -28,6 +34,10 @@ public class ScenesAdministrator : MonoBehaviour
 
     public void RetryGame()
     {
+        if (isLoading)
+        {
+            return;
+        }
         GameSession.StartNewGame();
 
         LoadThroughLoading(
@@ -61,9 +71,7 @@ public class ScenesAdministrator : MonoBehaviour
             waitForConfirmation
         );
 
-        SceneManager.LoadScene(
-            SceneNames.Loading
-        );
+        StartCoroutine(LoadSceneAsync(SceneNames.Loading));
     }
 
     #endregion
@@ -73,6 +81,11 @@ public class ScenesAdministrator : MonoBehaviour
 
     private IEnumerator LoadSceneAsync(string sceneName)
     {
+        if (isLoading)
+        {
+            yield break;
+        }
+        isLoading = true;
         Time.timeScale = 1f;
 
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);

@@ -43,6 +43,8 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     private Lane currentLane;
 
     private bool isActive;
+    private bool isEnteringRoute;
+    private Vector3 routeEntryPosition;
     private bool isJumping;
     private float jumpTimer;
     private float groundY;
@@ -53,13 +55,15 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
     #region Getters
 
     public bool IsBusy =>
-        isJumping ||
+        isEnteringRoute || isJumping ||
         !Mathf.Approximately(
             currentLateralOffset,
             targetLateralOffset
         );
 
     public bool IsActive => isActive;
+
+    public bool IsEnteringRoute => isEnteringRoute;
 
     public bool IsJumping => isJumping;
 
@@ -89,6 +93,17 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
             return;
         }
 
+        if (isEnteringRoute)
+        {
+            Vector3 direction = routeEntryPosition - rb.position;
+            Vector3 position = Vector3.MoveTowards(rb.position, routeEntryPosition,
+                player.Stats.TransitionForwardSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(position);
+            orientationController?.UpdateOrientation(direction);
+            isEnteringRoute = (position - routeEntryPosition).sqrMagnitude > 0.00000001f;
+            return;
+        }
+
         MoveAlongPath();
         UpdateLaneMovement();
 
@@ -111,11 +126,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
             return;
         }
 
-        cameraTargetController.UpdateCameraTarget(
-            pathFollower.PathPosition,
-            GetCurrentDirection(),
-            transform.forward
-        );
+        UpdateCameraTarget();
     }
 
     #endregion
@@ -136,17 +147,12 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
         ResetJump();
 
         isActive = true;
+        routeEntryPosition = pathFollower.PathPosition +
+            GetRightDirection(GetCurrentDirection()) * currentLateralOffset;
+        routeEntryPosition.y = groundY;
+        isEnteringRoute = (rb.position - routeEntryPosition).sqrMagnitude > 0.00000001f;
 
-        ApplyPosition(0f);
-
-        if (cameraTargetController != null)
-        {
-            cameraTargetController.UpdateCameraTarget(
-                pathFollower.PathPosition,
-                GetCurrentDirection(),
-                transform.forward
-            );
-        }
+        UpdateCameraTarget();
     }
 
     private void FinishTransition()
@@ -157,6 +163,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
         // Commit the grounded endpoint before notifying the next movement mode.
         ApplyPosition(0f, true);
         isActive = false;
+        isEnteringRoute = false;
 
         if (orientationController != null)
         {
@@ -182,7 +189,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     public void Move(GridDirection direction)
     {
-        if (!isActive || pathFollower.IsCompleted)
+        if (!isActive || isEnteringRoute || pathFollower.IsCompleted)
         {
             return;
         }
@@ -201,7 +208,7 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
     public void Jump()
     {
-        if (!isActive || pathFollower.IsCompleted || isJumping)
+        if (!isActive || isEnteringRoute || pathFollower.IsCompleted || isJumping)
         {
             return;
         }
@@ -338,6 +345,19 @@ public class TransitionMovement : MonoBehaviour, IPlayerMovement
 
 
     #region Position
+
+    private void UpdateCameraTarget()
+    {
+        if (cameraTargetController == null) return;
+
+        Vector3 forward = GetCurrentDirection();
+        // During entry, follow the actual walk rather than jumping to the route start.
+        Vector3 position = isEnteringRoute
+            ? rb.position - GetRightDirection(forward) * currentLateralOffset
+            : pathFollower.PathPosition;
+        position.y = pathFollower.PathPosition.y;
+        cameraTargetController.UpdateCameraTarget(position, forward, transform.forward);
+    }
 
     private void ApplyPosition(float jumpOffset, bool snap = false)
     {

@@ -5,21 +5,34 @@ using UnityEngine;
 // take equally long. The penalty follows the remaining snow, including mid-step.
 public class SnowWeatherController : MonoBehaviour
 {
-    [SerializeField] private GridLayout intersection;
-    [SerializeField] private TrafficPatternController traffic;
-    [SerializeField] private ParticleSystem snowfall;
-    [SerializeField] private ParticleSystem impactSnow;
-    [SerializeField] private Mesh snowballMesh;
-    [SerializeField] private Mesh moundMesh;
-    [SerializeField] private Mesh warningMesh;
-    [SerializeField] private Material snowMaterial;
-    [SerializeField] private Material warningMaterial;
-    [SerializeField, Min(2f)] private float dropInterval = 4.5f;
-    [SerializeField, Min(1f)] private float meltDuration = 11f;
-    [SerializeField, Range(.15f, 1f)] private float freshSnowSpeed = .4f;
-    [SerializeField, Min(.3f)] private float warningDuration = .8f;
-    [SerializeField, Min(.3f)] private float fallDuration = 1.05f;
-
+    [SerializeField]
+    private GridLayout intersection;
+    [SerializeField]
+    private TrafficPatternController traffic;
+    [SerializeField]
+    private ParticleSystem snowfall;
+    [SerializeField]
+    private ParticleSystem impactSnow;
+    [SerializeField]
+    private Mesh snowballMesh;
+    [SerializeField]
+    private Mesh moundMesh;
+    [SerializeField]
+    private Mesh warningMesh;
+    [SerializeField]
+    private Material snowMaterial;
+    [SerializeField]
+    private Material warningMaterial;
+    [SerializeField, Min(2f)]
+    private float dropInterval = 4.5f;
+    [SerializeField, Min(1f)]
+    private float meltDuration = 11f;
+    [SerializeField, Range(.15f, 1f)]
+    private float freshSnowSpeed = .4f;
+    [SerializeField, Min(.3f)]
+    private float warningDuration = .8f;
+    [SerializeField, Min(.3f)]
+    private float fallDuration = 1.05f;
     private Transform[] cells;
     private readonly Transform[] mounds = new Transform[4];
     private readonly float[] amounts = new float[4];
@@ -34,11 +47,10 @@ public class SnowWeatherController : MonoBehaviour
     private Vector3 previousBallPosition;
     private readonly Collider[] hitColliders = new Collider[16];
     private readonly HashSet<PlayerLives> hitPlayers = new HashSet<PlayerLives>();
-
     public int FallingCell => target;
     public int ImpactCount { get; private set; }
-    public float SnowAmount(int cell) => amounts[cell];
 
+    public float SnowAmount(int cell) => amounts[cell];
     private void Awake()
     {
         cells = intersection.GetCells();
@@ -53,6 +65,7 @@ public class SnowWeatherController : MonoBehaviour
             mounds[i].rotation = orientation;
             mounds[i].gameObject.SetActive(false);
         }
+
         ball = MakeVisual("FallingSnowball", snowballMesh, snowMaterial);
         warning = MakeVisual("SnowLandingWarning", warningMesh, warningMaterial);
         warning.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -73,7 +86,11 @@ public class SnowWeatherController : MonoBehaviour
 
     private void Start()
     {
-        if (ActionsManager.Instance == null) return;
+        if (ActionsManager.Instance == null)
+        {
+            return;
+        }
+
         ActionsManager.Instance.OnGameWon += Finish;
         ActionsManager.Instance.OnGameOver += Finish;
     }
@@ -85,8 +102,16 @@ public class SnowWeatherController : MonoBehaviour
             ClearSnow();
             return;
         }
-        if (!snowfall.isPlaying && Time.timeScale > 0f) snowfall.Play();
-        if (Time.timeScale == 0f) return;
+
+        if (!snowfall.isPlaying && Time.timeScale > 0f)
+        {
+            snowfall.Play();
+        }
+
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
 
         for (int i = 0; i < 4; i++)
         {
@@ -113,14 +138,24 @@ public class SnowWeatherController : MonoBehaviour
                 ball.rotation = Quaternion.Euler(fall * 95f, fall * 35f, 15f);
                 ball.localScale = Vector3.one * 1.2f;
                 CheckBallHits();
-                if (finished || target < 0) return;
-                if (fall >= 1f) Land();
+                if (finished || target < 0)
+                {
+                    return;
+                }
+
+                if (fall >= 1f)
+                {
+                    Land();
+                }
             }
         }
         else if (traffic.IsRunning)
         {
             nextDrop -= Time.deltaTime;
-            if (nextDrop <= 0f) BeginDrop();
+            if (nextDrop <= 0f)
+            {
+                BeginDrop();
+            }
         }
     }
 
@@ -134,8 +169,13 @@ public class SnowWeatherController : MonoBehaviour
         {
             int cell = (start + n) % 4;
             float weight = amounts[cell] + (cell == previousTarget ? 2f : 0f);
-            if (weight < lowest) { lowest = weight; target = cell; }
+            if (weight < lowest)
+            {
+                lowest = weight;
+                target = cell;
+            }
         }
+
         previousTarget = target;
         previousBallPosition = cells[target].position + Vector3.up * 9f;
         hitPlayers.Clear();
@@ -148,20 +188,18 @@ public class SnowWeatherController : MonoBehaviour
     {
         amounts[target] = 1f;
         ImpactCount++;
-        if (!impactSnow.isPlaying) impactSnow.Play();
+        if (!impactSnow.isPlaying)
+        {
+            impactSnow.Play();
+        }
+
         for (int i = 0; i < 24; i++)
         {
             Vector3 spread = Random.insideUnitSphere;
             spread.y = Mathf.Abs(spread.y);
-            impactSnow.Emit(new ParticleSystem.EmitParams
-            {
-                position = cells[target].position + Vector3.up * .2f,
-                velocity = spread * Random.Range(1f, 2.6f),
-                startSize = Random.Range(.07f, .17f),
-                startLifetime = Random.Range(.35f, .65f),
-                startColor = Color.white
-            }, 1);
+            impactSnow.Emit(new ParticleSystem.EmitParams { position = cells[target].position + Vector3.up * .2f, velocity = spread * Random.Range(1f, 2.6f), startSize = Random.Range(.07f, .17f), startLifetime = Random.Range(.35f, .65f), startColor = Color.white }, 1);
         }
+
         ball.gameObject.SetActive(false);
         warning.gameObject.SetActive(false);
         target = -1;
@@ -172,24 +210,38 @@ public class SnowWeatherController : MonoBehaviour
     {
         // Sweep the visible ball's radius between frames so a fast falling ball
         // cannot skip the player's head at a low frame rate.
-        int count = Physics.OverlapCapsuleNonAlloc(previousBallPosition, ball.position, .6f,
-            hitColliders, ~0, QueryTriggerInteraction.Collide);
+        int count = Physics.OverlapCapsuleNonAlloc(previousBallPosition, ball.position, .6f, hitColliders, ~0, QueryTriggerInteraction.Collide);
         previousBallPosition = ball.position;
         for (int i = 0; i < count; i++)
         {
             var player = hitColliders[i].GetComponentInParent<PlayerLives>();
-            if (player == null || hitPlayers.Contains(player) || player.IsInvulnerable) continue;
+            if (player == null || hitPlayers.Contains(player) || player.IsInvulnerable)
+            {
+                continue;
+            }
+
             int lives = player.CurrentLives;
             player.TakeHit(Vector3.down);
-            if (player.CurrentLives < lives) hitPlayers.Add(player);
+            if (player.CurrentLives < lives)
+            {
+                hitPlayers.Add(player);
+            }
+
             // The final life can synchronously end the level and clear this drop.
-            if (finished || target < 0) return;
+            if (finished || target < 0)
+            {
+                return;
+            }
         }
     }
 
     public float GetMoveSpeedMultiplier(GridLayout grid, Vector3 from, Vector3 to)
     {
-        if (finished || grid != intersection || GameSession.CurrentState != GameplayState.Level7) return 1f;
+        if (finished || grid != intersection || GameSession.CurrentState != GameplayState.Level7)
+        {
+            return 1f;
+        }
+
         float depth = Mathf.Max(amounts[ClosestCell(from)], amounts[ClosestCell(to)]);
         return Mathf.Lerp(1f, freshSnowSpeed, depth);
     }
@@ -202,8 +254,13 @@ public class SnowWeatherController : MonoBehaviour
         {
             Vector3 delta = cells[i].position - position;
             delta.y = 0f;
-            if (delta.sqrMagnitude < distance) { distance = delta.sqrMagnitude; closest = i; }
+            if (delta.sqrMagnitude < distance)
+            {
+                distance = delta.sqrMagnitude;
+                closest = i;
+            }
         }
+
         return closest;
     }
 
@@ -213,21 +270,47 @@ public class SnowWeatherController : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             amounts[i] = 0f;
-            if (mounds[i] != null) mounds[i].gameObject.SetActive(false);
+            if (mounds[i] != null)
+            {
+                mounds[i].gameObject.SetActive(false);
+            }
         }
-        if (ball != null) ball.gameObject.SetActive(false);
-        if (warning != null) warning.gameObject.SetActive(false);
+
+        if (ball != null)
+        {
+            ball.gameObject.SetActive(false);
+        }
+
+        if (warning != null)
+        {
+            warning.gameObject.SetActive(false);
+        }
+
         if (snowfall != null && (snowfall.isPlaying || snowfall.particleCount > 0))
+        {
             snowfall.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
         if (impactSnow != null && (impactSnow.isPlaying || impactSnow.particleCount > 0))
+        {
             impactSnow.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
     }
 
-    private void Finish() { finished = true; ClearSnow(); }
+    private void Finish()
+    {
+        finished = true;
+        ClearSnow();
+    }
+
     private void OnDisable() => ClearSnow();
     private void OnDestroy()
     {
-        if (ActionsManager.Instance == null) return;
+        if (ActionsManager.Instance == null)
+        {
+            return;
+        }
+
         ActionsManager.Instance.OnGameWon -= Finish;
         ActionsManager.Instance.OnGameOver -= Finish;
     }

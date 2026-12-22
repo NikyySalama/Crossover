@@ -130,7 +130,9 @@ public class LevelProgressController : MonoBehaviour
             completedStepsBySegment[segment] =
                 i < segmentIndex
                     ? segment.TotalSteps
-                    : 0;
+                    : i == segmentIndex && segment.IsRunning
+                        ? segment.CompletedSteps
+                        : 0;
         }
 
         UpdateHUD();
