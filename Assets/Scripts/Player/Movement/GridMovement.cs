@@ -373,6 +373,13 @@ public class GridMovement : MonoBehaviour, IPlayerMovement
         isEnteringGrid = true;
         isMoving = !HasReachedTarget(rb.position);
         isEnteringGrid = isMoving;
+
+        // Preview placement can interrupt an approach directly at its destination.
+        // Restore the visual pose even when no walking step is needed to finish it.
+        if (!isEnteringGrid)
+        {
+            orientationController?.RestoreOriginalRotation();
+        }
     }
 
     #endregion
